@@ -47,7 +47,7 @@ class _Server extends SampleRepo {
   @override
   Future<void> startRent({required String hid, required String stayKey, required int amount, required String note}) async {
     calls.add('rent $hid $stayKey $amount $note');
-    payments.add({'id': 'pay-rent-1', 'hostel_id': hid, 'kind': 'rent', 'amount': amount, 'note': note, 'status': 'pending', 'payer_name': 'Kiran Rao', 'created_at': DateTime.now().toUtc().toIso8601String()});
+    payments.add({'id': 'pay-rent-1', 'hostel_id': hid, 'kind': 'rent', 'amount': amount, 'note': note, 'status': 'pending', 'payer_name': 'Kiran Rao', 'created_at': DateTime(appToday.year, appToday.month, 15).toUtc().toIso8601String()});
   }
 }
 
