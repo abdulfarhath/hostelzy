@@ -57,3 +57,27 @@ test('database: dedupe by place_id and by name within 150 m; gone drafts are dro
     await c.end();
   }
 });
+
+test('F32 fetch rows → drafts', async () => {
+  const { fromFetch, rentRange, placeIdOf } = await import('./fetch-map.mjs');
+  const base = { key: 'g:abc', name: 'Sri Sai Ladies Hostel', listing_only: false, lat: 17.4483, lng: 78.3915, place_id: 'abc', osm_id: null,
+    gender: 'Women', phones: [{ number: '040 2345 6789' }, { number: '+91 98765 43210' }], rent_min: 7000, rent_max: 9000, food: true,
+    amenities: ['wifi', 'tv', 'lift', 'wifi'], owner_first_name: ' Ravi ', business_status: 'operational', kind: 'hostel', launch_zone: true };
+  const { draft: d } = fromFetch(base);
+  assert.equal(d.placeId, 'abc'); assert.equal(d.source, 'places'); assert.equal(d.area, 'Madhapur');
+  assert.equal(d.phone, '9876543210'); assert.equal(d.gender, 'Women'); assert.deepEqual([d.rentMin, d.rentMax], [7000, 9000]);
+  assert.equal(d.food, true); assert.deepEqual(d.amenities, ['Wi-Fi', 'Lift']); assert.equal(d.ownerName, 'Ravi'); assert.deepEqual(d.photos, []);
+  assert.equal(fromFetch({ ...base, listing_only: true }).skip, 'ad');
+  assert.equal(fromFetch({ ...base, lat: null }).skip, 'no_pin');
+  assert.equal(fromFetch({ ...base, lat: 12.9, lng: 77.6 }).skip, 'outside');
+  assert.equal(fromFetch({ ...base, business_status: 'closed_permanently' }).skip, 'closed');
+  assert.equal(fromFetch({ ...base, kind: 'backpacker' }).skip, 'not_pg');
+  assert.equal(fromFetch({ ...base, gender: null }).draft.gender, null);
+  assert.equal(placeIdOf({ ...base, place_id: null, osm_id: 'w12' }), 'osm:w12');
+  assert.equal(fromFetch({ ...base, place_id: null, osm_id: 'w12' }).draft.source, 'osm');
+  assert.equal(fromFetch({ ...base, place_id: null }).draft.placeId, 'hz:g:abc');
+  assert.equal(fromFetch({ ...base, place_id: null }).draft.source, 'web');
+  assert.deepEqual(rentRange(500, 9000), [null, null]);
+  assert.deepEqual(rentRange(9000, 7000), [null, null]);
+  assert.deepEqual(rentRange(8000, null), [8000, 8000]);
+});

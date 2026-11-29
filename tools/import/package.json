@@ -2,11 +2,12 @@
   "name": "hostelzy-import",
   "private": true,
   "type": "module",
-  "description": "F28: Google Places (New) and OpenStreetMap → draft hostels. Run by .github/workflows/import-hostels.yml.",
+  "description": "F28: Google Places (New) and OpenStreetMap → draft hostels. F32: the data fetch file → draft hostels (run locally). Run by .github/workflows/import-hostels.yml.",
   "engines": { "node": ">=22" },
   "scripts": {
     "osm": "node osm.mjs",
     "places": "node places.mjs",
+    "fetch": "node fetch.mjs",
     "test": "node --test test.mjs"
   },
   "dependencies": {

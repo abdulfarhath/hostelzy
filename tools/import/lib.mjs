@@ -132,10 +132,15 @@ export async function upsertDraft(client, p) {
     return 'dup';
   }
   const slug = await freeSlug(client, p.name);
+  // F32: the fetch file can also give gender, rent hint, food, amenities and the
+  // owner's first name. Gender is set only here: guard_hostel blocks a later change.
+  const gender = ['Men', 'Women', 'Co-living'].includes(p.gender) ? p.gender : genderOf(p.name);
   await client.query(
-    `insert into public.hostels (slug, name, gender, area, lat, lng, address, status, source, place_id, owner_phone_hint, source_photos, source_seen_at)
-     values ($1, $2, $3, $4, $5, $6, $7, 'draft', $8, $9, $10, $11, now())`,
-    [slug, p.name.slice(0, 80), genderOf(p.name), p.area || areaOf(p.lat, p.lng) || 'Hyderabad', p.lat, p.lng, (p.address ?? '').slice(0, 200), p.source, p.placeId, p.phone ?? '', photos]);
+    `insert into public.hostels (slug, name, gender, area, lat, lng, address, status, source, place_id, owner_phone_hint, source_photos, source_seen_at,
+       rent_min, rent_max, food, amenities, owner_name)
+     values ($1, $2, $3, $4, $5, $6, $7, 'draft', $8, $9, $10, $11, now(), $12, $13, $14, $15, $16)`,
+    [slug, p.name.slice(0, 80), gender, p.area || areaOf(p.lat, p.lng) || 'Hyderabad', p.lat, p.lng, (p.address ?? '').slice(0, 200), p.source, p.placeId, p.phone ?? '', photos,
+     p.rentMin ?? null, p.rentMax ?? null, p.food === true, p.amenities ?? [], (p.ownerName ?? '').slice(0, 40)]);
   return 'new';
 }
 
