@@ -43,7 +43,7 @@ void main() {
     final s = AppState(start: 'aTrack', role: 'owner');
     await _pump(tester, s);
     expect(find.text('Onboarding'), findsOneWidget);
-    expect(find.text('HOSTELZY TEAM · LIVE 3 OF 20 THIS MONTH'), findsOneWidget);
+    expect(find.text('GHONSLO TEAM · LIVE 3 OF 20 THIS MONTH'), findsOneWidget);
     for (final t in ['Lead 2', 'Visited 1', 'Signed up 2', 'Live 3']) {
       expect(find.text(t), findsOneWidget);
     }

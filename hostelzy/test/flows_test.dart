@@ -854,7 +854,7 @@ void main() {
     await pumpApp(tester, a);
     expect(a.dealsOf('orchid').on, isEmpty);
     expect(a.dealsPaused('orchid'), isTrue);
-    a.update(() => a.invoices.firstWhere((i) => i.ref == 'HZ-INV-0998')
+    a.update(() => a.invoices.firstWhere((i) => i.ref == 'GN-INV-0998')
       ..status = 'paid'
       ..late = 0);
     expect(a.dealsOf('orchid').on, {'monthly'});
@@ -1004,7 +1004,7 @@ void main() {
     // Founder's tracker → Add hostel (admin mode).
     final s = AppState(start: 'aTrack', role: 'owner');
     await pumpApp(tester, s);
-    expect(find.text('HOSTELZY TEAM · LIVE 3 OF 20 THIS MONTH'), findsOneWidget);
+    expect(find.text('GHONSLO TEAM · LIVE 3 OF 20 THIS MONTH'), findsOneWidget);
     await tap(tester, find.text('Add hostel'));
     expect((s.screen, s.addStep), ('aAdd', 1));
     expect(find.text('ADD HOSTEL · STEP 1 OF 7'), findsOneWidget);
@@ -2492,7 +2492,7 @@ void main() {
     expect(find.byType(HostelzyShell), findsOneWidget);
     // An owner opens a tenant's enquiry link: Today (F26: no enquiry sheet any more).
     s.update(() => s.screen = 'oRent');
-    r.go('/r?c=hz-4821');
+    r.go('/r?c=gn-4821');
     await tester.pumpAndSettle();
     expect((s.screen, s.sheet), ('oToday', null));
     expect(r.routerDelegate.currentConfiguration.uri.path, '/');

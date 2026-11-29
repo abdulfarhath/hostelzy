@@ -119,7 +119,7 @@ void main() {
     expect(find.text('No past invoices yet.'), findsOneWidget);
     expect(find.text('Free trial'), findsOneWidget);
     // Other hostels' invoices (the team's list) never show here.
-    expect(find.byKey(const ValueKey('pastInvoice-HZ-INV-0990')), findsNothing);
+    expect(find.byKey(const ValueKey('pastInvoice-GN-INV-0990')), findsNothing);
 
     s.update(() {
       s.invoices.addAll([

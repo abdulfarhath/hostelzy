@@ -57,7 +57,7 @@ extension ResidentsActions on AppState {
         ...cases,
       ];
     }
-    return Resident(name: name, bed: bed, amt: amt, status: 'Paid', note: 'Paid at move-in', phone: phone, via: m != null ? 'hz' : before ? 'before' : 'direct', since: confirmed ? 'Joined $joined' : 'Added today', ref: m != null && m.ref.startsWith('GN-') ? m.ref : null, confirmed: confirmed, advance: adv, joinAt: joinAt, lateDays: lateDays, paidOn: DateTime.fromMillisecondsSinceEpoch(joinAt));
+    return Resident(name: name, bed: bed, amt: amt, status: 'Paid', note: 'Paid at move-in', phone: phone, via: m != null ? 'hz' : before ? 'before' : 'direct', since: confirmed ? 'Joined $joined' : 'Added today', ref: m != null && (m.ref.startsWith('GN-') || m.ref.startsWith('HZ-')) ? m.ref : null, confirmed: confirmed, advance: adv, joinAt: joinAt, lateDays: lateDays, paidOn: DateTime.fromMillisecondsSinceEpoch(joinAt));
   }
 
   /// F29 Part 1 (S40): Notify: a short note pushed to one resident's phone.
