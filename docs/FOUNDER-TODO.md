@@ -30,6 +30,12 @@ One step per line. Tick them off. Updated 2026-10-02 by the Ideas chat.
    **Import hostels** → Run workflow. Without it the import still runs OpenStreetMap and prints "No key yet". Cost: Text
    Search (New) is billed per request; one full run is about 260 searches (32 areas × 4 terms × up to 2 pages) plus one
    Place Details call per draft older than 30 days; the $200 monthly free credit covers a monthly run.
+0e. **Load the data fetch into the app (F32, one-time, on your laptop).** Needs 0(a) done first (the database URL).
+   In a terminal: `cd ~/Documents/hz-data/repo/tools/import && npm ci` → test with
+   `node fetch.mjs ~/Documents/hz-data/data/fetch/2026-11-23/hostels.jsonl --dry` (counts only, about 12,000 drafts) →
+   then for real: `SUPABASE_DB_URL='<the Session pooler URI>' node fetch.mjs ~/Documents/hz-data/data/fetch/2026-11-23/hostels.jsonl`.
+   Add `--zone` to load only Madhapur · Hitech City · Kondapur · Gachibowli first. Safe to run again. Everything lands as a
+   draft in console › Listed › **To call**; nothing shows to tenants until the team presses **List**.
 0d. **Google Cloud consent screen: add the drive.file scope + the OAuth client for the app** (F29 Part 3, tenant IDs in the
    owner's Drive). Google Cloud → the Hostelzy project (same as Google sign-in) → **APIs & Services › OAuth consent screen › Data
    access › Add scope** → `https://www.googleapis.com/auth/drive.file` → Save. Then **Library → Google Drive API → Enable**. Then
