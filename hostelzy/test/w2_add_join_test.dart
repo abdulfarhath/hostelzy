@@ -314,16 +314,16 @@ void main() {
         ..pin = (17.45, 78.39)
         ..area = 'Madhapur'
         ..partner = true
-        ..partnerCode = 'hz-part-3'
+        ..partnerCode = 'gn-part-3'
         ..rent = '6000'
         ..rentMax = '8000'
         ..ownerName = 'Owner'
         ..ownerPhone = '9876501235');
       await _tap(tester, find.byKey(const ValueKey('addGo')));
       await _settle(tester);
-      expect(srv.calls.where((c) => c.startsWith('add ')).last, 'add Partner PG 9876501235 HZ-PART-3 6000-8000');
-      expect(s.partnerCodeSaved, 'HZ-PART-3');
-      expect(s.snapshot()['partnerCode'], 'HZ-PART-3');
+      expect(srv.calls.where((c) => c.startsWith('add ')).last, 'add Partner PG 9876501235 GN-PART-3 6000-8000');
+      expect(s.partnerCodeSaved, 'GN-PART-3');
+      expect(s.snapshot()['partnerCode'], 'GN-PART-3');
       expect(s.myAdd!.partner, isTrue);
       expect(find.text('₹20 when checked'), findsOneWidget);
       s.dispose();

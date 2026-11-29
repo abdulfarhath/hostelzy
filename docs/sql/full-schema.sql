@@ -6977,7 +6977,7 @@ drop policy if exists "team partners" on public.partners;
 create policy "team partners" on public.partners for all using (public.is_team()) with check (public.is_team());
 grant select, insert, update on public.partners to authenticated;
 
--- The team makes a partner code in the console: "HZ-PART-7".
+-- The team makes a partner code in the console: "GN-PART-7".
 create or replace function public.new_partner(p_name text, p_phone text, p_upi text default '') returns text
 language plpgsql security definer set search_path = ''
 as $$

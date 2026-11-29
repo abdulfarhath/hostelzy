@@ -147,7 +147,7 @@ class AddPgScreen extends StatelessWidget {
                     children: [
                       label('You are'),
                       Seg(key: const ValueKey('addWho'), opts: const [('live', 'I live here'), ('partner', 'I’m a Ghonslo partner')], cur: d.partner ? 'partner' : 'live', onPick: (v) => s.update(() => d.partner = v == 'partner')),
-                      if (d.partner) Field(key: const ValueKey('addPartnerCode'), value: d.partnerCode, placeholder: 'Partner code, like HZ-PART-7', onChanged: (v) => s.update(() => d.partnerCode = v.toUpperCase())),
+                      if (d.partner) Field(key: const ValueKey('addPartnerCode'), value: d.partnerCode, placeholder: 'Partner code, like GN-PART-7', onChanged: (v) => s.update(() => d.partnerCode = v.toUpperCase())),
                     ],
                   ),
                   if (dup != null)
