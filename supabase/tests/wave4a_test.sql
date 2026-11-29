@@ -92,7 +92,7 @@ select public.report_review('a4a30000-0000-0000-0000-000000000001', 'Abusive wor
 select test.act('authenticated', 'fb-4a-old');
 select test.fails($$select public.report_review('a4a30000-0000-0000-0000-000000000001', 'x')$$, 'edit your own review');
 select test.rows('select count(*) from public.review_reports', 0);   -- reports are private
-select test.fails($$select public.decide_review_report('a4a30000-0000-0000-0000-000000000001', true)$$, 'only the Hostelzy team');
+select test.fails($$select public.decide_review_report('a4a30000-0000-0000-0000-000000000001', true)$$, 'only the Ghonslo team');
 select test.act('authenticated', 'fb-4a-team', true);
 select test.rows($$select count(*) from public.review_reports where review_id = 'a4a30000-0000-0000-0000-000000000001' and status = 'open'$$, 1);
 select public.decide_review_report('a4a30000-0000-0000-0000-000000000001', true);
@@ -104,7 +104,7 @@ select test.act('authenticated', 'fb-4a-owner');
 select test.rows($$select count(*) from public.reviews where id = 'a4a30000-0000-0000-0000-000000000001'$$, 0);
 select test.act('authenticated', 'fb-4a-old');
 select test.rows($$select count(*) from public.reviews where id = 'a4a30000-0000-0000-0000-000000000001'$$, 1);
-select test.fails($$update public.reviews set stars = 5 where id = 'a4a30000-0000-0000-0000-000000000001'$$, 'hidden by Hostelzy');
+select test.fails($$update public.reviews set stars = 5 where id = 'a4a30000-0000-0000-0000-000000000001'$$, 'hidden by Ghonslo');
 reset role;
 select test.eq((select disputes::text from public.layouts where hostel_id = 'a4a00000-0000-0000-0000-000000000001' and room = 301 and stage = 'published'), '0');
 

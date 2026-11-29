@@ -13,7 +13,7 @@ int planTierOf(int beds) => planTiers.indexWhere((t) => beds <= t.upTo);
 /// F10: more than this many beds is the 80+ plan, with a featured spot in its area.
 const featuredBeds = 80;
 
-const planIncluded = 'Verified enquiries with booking codes · holds · residents app for rent and complaints · deals · Hostelzy score.';
+const planIncluded = 'Verified enquiries with booking codes · holds · residents app for rent and complaints · deals · Ghonslo score.';
 
 /// Reminder after 5 days late; deals paused after 15.
 const remindAfterDays = 5, pauseAfterDays = 15;
@@ -22,7 +22,7 @@ const remindAfterDays = 5, pauseAfterDays = 15;
 /// F18 (F12): the 30-day trial and first invoice run from the plan's start.
 const trialDays = 30;
 
-/// An owner's monthly Hostelzy invoice. [status]: upcoming | due | checking |
+/// An owner's monthly Ghonslo invoice. [status]: upcoming | due | checking |
 /// paid | missing (UTR not found in the bank record).
 class Invoice {
   Invoice({required this.ref, required this.hid, required this.beds, required this.amt, required this.due, this.status = 'upcoming', this.utr, this.sent, this.late = 0, this.checked, this.key});
@@ -44,11 +44,11 @@ class Invoice {
 
 /// Other owners' invoices on the founder's payments screen.
 List<Invoice> seedInvoices() => [
-  Invoice(ref: 'HZ-INV-1019', hid: 'greenview', beds: 24, amt: 499, due: DateTime(2026, 10), status: 'checking', utr: '402177100532', sent: '1 Oct, 9:02 am'),
-  Invoice(ref: 'HZ-INV-1016', hid: 'lakshmi', beds: 96, amt: 1499, due: DateTime(2026, 9, 30), status: 'checking', utr: '402099214418', sent: '30 Sep, 8:40 pm'),
-  Invoice(ref: 'HZ-INV-0998', hid: 'orchid', beds: 28, amt: 499, due: DateTime(2026, 9, 16), status: 'due', late: 15),
-  Invoice(ref: 'HZ-INV-0990', hid: 'saisri', beds: 40, amt: 999, due: DateTime(2026, 9, 20), status: 'paid', utr: '401922107781', sent: '20 Sep', checked: '21 Sep'),
-  Invoice(ref: 'HZ-INV-0987', hid: 'nest42', beds: 18, amt: 499, due: DateTime(2026, 9, 18), status: 'paid', utr: '401811902265', sent: '18 Sep', checked: '18 Sep'),
+  Invoice(ref: 'GN-INV-1019', hid: 'greenview', beds: 24, amt: 499, due: DateTime(2026, 10), status: 'checking', utr: '402177100532', sent: '1 Oct, 9:02 am'),
+  Invoice(ref: 'GN-INV-1016', hid: 'lakshmi', beds: 96, amt: 1499, due: DateTime(2026, 9, 30), status: 'checking', utr: '402099214418', sent: '30 Sep, 8:40 pm'),
+  Invoice(ref: 'GN-INV-0998', hid: 'orchid', beds: 28, amt: 499, due: DateTime(2026, 9, 16), status: 'due', late: 15),
+  Invoice(ref: 'GN-INV-0990', hid: 'saisri', beds: 40, amt: 999, due: DateTime(2026, 9, 20), status: 'paid', utr: '401922107781', sent: '20 Sep', checked: '21 Sep'),
+  Invoice(ref: 'GN-INV-0987', hid: 'nest42', beds: 18, amt: 499, due: DateTime(2026, 9, 18), status: 'paid', utr: '401811902265', sent: '18 Sep', checked: '18 Sep'),
 ];
 
 /// "4021 8834 1297".
@@ -57,7 +57,7 @@ String utrSpaced(String u) => [for (var i = 0; i < u.length; i += 4) u.substring
 // ------------------------------------------------------------ F17 payments
 
 /// A payment from a tenant or resident straight to the owner's UPI ID.
-/// Hostelzy never holds the money: the payer sends the UTR, the owner checks
+/// Ghonslo never holds the money: the payer sends the UTR, the owner checks
 /// their bank and confirms. [kind]: advance | rent. [status]: due | waiting |
 /// paid | missing (owner says it didn't arrive).
 class Payment {

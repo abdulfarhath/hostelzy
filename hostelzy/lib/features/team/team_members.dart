@@ -3,7 +3,7 @@ part of '../../state.dart';
 // F14 team members
 mixin _TeamMembersData {
 
-  /// The Hostelzy team (team mode). F24 item 29: from the server
+  /// The Ghonslo team (team mode). F24 item 29: from the server
   /// (`team_members`); the sample founder row only in the demo.
   final List<({String name, String phone, String role, bool joined})> teamMembers = [if (AppState.samples) (name: 'Founder', phone: '9000000100', role: 'Everything', joined: true)];
   String tmName = '', tmPhone = '', tmRole = 'Visits';

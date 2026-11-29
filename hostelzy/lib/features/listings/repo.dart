@@ -119,11 +119,11 @@ abstract class HostelRepo {
   Future<void> setHoldStatus(String id, String status);
 
   /// S2: the owner adds a resident on bed [bedKey]. The server matches the
-  /// phone to Hostelzy (60 days), opens a Fair Play case when added late, and
+  /// phone to Ghonslo (60 days), opens a Fair Play case when added late, and
   /// books the bed. Returns how it matched.
   /// F24 #18: [before] marks someone who lived there before the hostel went
-  /// live ("Joined before Hostelzy"); the server allows it only before
-  /// go-live, and after it for the Hostelzy team.
+  /// live ("Joined before Ghonslo"); the server allows it only before
+  /// go-live, and after it for the Ghonslo team.
   Future<({String via, int lateDays})> addStay({required String hid, String? bedKey, required String name, required String phone, required int rent, required int advance, required DateTime joinedOn, bool before = false});
 
   /// S3: owner edits. The rate card (keys from [rateKey]) and each room's
@@ -143,7 +143,7 @@ abstract class HostelRepo {
   Future<void> replyReview(String id, String reply);
 
   /// F24 4a: the author changes their own review; anyone reports one for
-  /// abuse (the Hostelzy team decides).
+  /// abuse (the Ghonslo team decides).
   Future<void> editReview(String id, {required int stars, String body = '', Map<String, int> cats = const {}, String? layout, String? advance, String? again});
   Future<void> reportReview(String id, String why);
 
@@ -203,7 +203,7 @@ abstract class HostelRepo {
   Future<void> waitForLayout(String hid, int room);
   Future<Set<String>> layoutWaits();
 
-  /// F24 item 11: "Ask Hostelzy to draw it" (staff) and the hostel's
+  /// F24 item 11: "Ask Ghonslo to draw it" (staff) and the hostel's
   /// requests, with the team's drawing once sent. Photos go up with
   /// [uploadFixPhoto]. Publishing the room closes its sent request. The team
   /// sends a drawing from the app's team mode (or the console).
@@ -296,7 +296,7 @@ abstract class HostelRepo {
 
   /// F24 item 14: the tenant's "Did you join?" for an ended hold (yes |
   /// not_yet | deciding), and the holds they already answered. Only the
-  /// Hostelzy team reads the answers.
+  /// Ghonslo team reads the answers.
   Future<void> answerJoined(String holdId, String answer);
   Future<Set<String>> joinAnswers();
   /// F24 #25: meter readings for [month] and the month before (staff: their
@@ -397,7 +397,7 @@ abstract class HostelRepo {
   Future<({String hid, bool fullCopy})?> idTarget(String token);
 
   /// The tenant's masked ID photo → the owner's Drive; returns the file id.
-  /// Nothing is kept on Hostelzy. Throws [DriveFail].
+  /// Nothing is kept on Ghonslo. Throws [DriveFail].
   Future<String> idUpload(String token, Uint8List bytes, {String mime = 'image/jpeg'});
 
   /// Owner / managers: a short-lived link to the image and the Drive page.
@@ -418,7 +418,7 @@ class DriveFail implements Exception {
   String toString() => 'DriveFail($code): $message';
 }
 
-/// F24 item 29: one person on the Hostelzy team.
+/// F24 item 29: one person on the Ghonslo team.
 typedef TeamMember = ({String name, String phone, String role, bool joined});
 
 /// The tracker's first four stages as `hostel_leads.stage` has them.

@@ -287,7 +287,7 @@ void main() {
     expect((s.screen, s.camAsked), ('scan', true));
     // another app's QR: said so, still scanning
     await _tap(tester, find.byKey(const ValueKey('fakeQr')));
-    expect(s.toast, 'Not a Hostelzy invite');
+    expect(s.toast, 'Not a Ghonslo invite');
     expect(s.screen, 'scan');
     // the poster's QR
     cam.code = 'https://abdulfarhath.github.io/hostelzy/app/j/?c=ANJ-7Q2';

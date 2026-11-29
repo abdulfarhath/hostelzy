@@ -7,7 +7,7 @@ import '../../ui/kit.dart';
 
 /// F06 board 5 + F25: the one "Add a resident" sheet (the owner's "+" tab,
 /// Residents › Add and a free bed's "Add tenant to this bed"). The number is
-/// matched live against Hostelzy enquiries, holds and bookings. One date:
+/// matched live against Ghonslo enquiries, holds and bookings. One date:
 /// in the future it's "Moves in" (a booking), today or past "Joined on".
 class AddResidentSheet extends StatelessWidget {
   const AddResidentSheet({super.key});
@@ -81,10 +81,10 @@ class AddResidentSheet extends StatelessWidget {
                   Expanded(
                     child: Rich(
                       m != null
-                          ? [sp(context, 'Joined via Hostelzy.', w: 800), sp(context, ' This number ${m.what} on Hostelzy ${s.now - m.at < 86400000 ? 'today' : 'on ${dayMon(DateTime.fromMillisecondsSinceEpoch(m.at))}'} (${m.ref}).')]
+                          ? [sp(context, 'Joined via Ghonslo.', w: 800), sp(context, ' This number ${m.what} on Ghonslo ${s.now - m.at < 86400000 ? 'today' : 'on ${dayMon(DateTime.fromMillisecondsSinceEpoch(m.at))}'} (${m.ref}).')]
                           : s.rBefore && s.canMarkBefore
-                          ? [sp(context, 'Joined before Hostelzy.', w: 800), sp(context, ' Lived here before the hostel went live on Hostelzy.')]
-                          : [sp(context, 'Direct.', w: 800), sp(context, ' No Hostelzy enquiry, hold or booking from this number in the last $matchWindowDays days.')],
+                          ? [sp(context, 'Joined before Ghonslo.', w: 800), sp(context, ' Lived here before the hostel went live on Ghonslo.')]
+                          : [sp(context, 'Direct.', w: 800), sp(context, ' No Ghonslo enquiry, hold or booking from this number in the last $matchWindowDays days.')],
                       s: 13,
                       lh: 1.4,
                     ),
@@ -114,7 +114,7 @@ class AddResidentSheet extends StatelessWidget {
             ],
           ),
           // F24 #18: before go-live, residents already living here are
-          // "Joined before Hostelzy" (never counted as joining off the app).
+          // "Joined before Ghonslo" (never counted as joining off the app).
           if (s.canMarkBefore && !s.rFuture)
             Tap(
               key: const ValueKey('rBefore'),
@@ -127,7 +127,7 @@ class AddResidentSheet extends StatelessWidget {
                   children: [
                     Container(width: 24, height: 24, alignment: Alignment.center, decoration: box(bg: s.rBefore ? p.tx : transparent, w: 2, c: p.tx), child: s.rBefore ? Ic('check', size: 16, color: p.bg) : null),
                     const SizedBox(width: 10),
-                    const Expanded(child: T('Lived here before Hostelzy', w: 800, s: 14)),
+                    const Expanded(child: T('Lived here before Ghonslo', w: 800, s: 14)),
                   ],
                 ),
               ),
@@ -145,7 +145,7 @@ class AddResidentSheet extends StatelessWidget {
             Container(
               padding: const EdgeInsets.all(12),
               color: p.sf,
-              child: const T('Came from the Hostelzy app? Use the phone number they booked with, so it counts.', s: 13, lh: 1.45),
+              child: const T('Came from the Ghonslo app? Use the phone number they booked with, so it counts.', s: 13, lh: 1.45),
             ),
           Cta(s.rFuture ? 'Book the bed' : 'Add resident', key: const ValueKey('addGo'), icon: 'check', height: 54, px: 16, fs: 15, onTap: s.addResident),
         ],

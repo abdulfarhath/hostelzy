@@ -97,7 +97,7 @@ void main() {
     await _pump(tester, o);
     expect(find.text('List your PG'), findsOneWidget);
     expect(find.text('We visit, take photos and set it up with you. 30 days free, then from ₹499 a month. No commission.'), findsOneWidget);
-    expect(find.text('WhatsApp Hostelzy'), findsOneWidget);
+    expect(find.text('WhatsApp Ghonslo'), findsOneWidget);
     o.dispose();
   });
 

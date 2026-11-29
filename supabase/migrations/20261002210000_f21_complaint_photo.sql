@@ -1,7 +1,7 @@
 -- F21 W3: a complaint can carry one photo ("Add a photo" on Help).
 -- Private bucket `complaint-photos`, path `<hostel_id>/<user id>/<name>.jpg`.
 -- The resident uploads into their own folder at a hostel they live in; the
--- resident, that hostel's staff and the Hostelzy team can read it.
+-- resident, that hostel's staff and the Ghonslo team can read it.
 
 alter table public.complaints add column if not exists photo text;
 

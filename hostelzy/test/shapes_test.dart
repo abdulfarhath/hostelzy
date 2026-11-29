@@ -15,7 +15,7 @@ import 'package:hostelzy/ui/shell.dart';
 import 'package:image/image.dart' as img;
 
 // F24 items 10 and 11: the Fan / AC layer chips (off by default, F12), room
-// shapes in "Create a layout", and "Ask Hostelzy to draw it" tracked in the
+// shapes in "Create a layout", and "Ask Ghonslo to draw it" tracked in the
 // app (request → the team's drawing → Publish v1).
 
 Future<void> _pump(WidgetTester tester, AppState state) async {
@@ -200,7 +200,7 @@ void main() {
     t.dispose();
   });
 
-  testWidgets('Custom: Ask Hostelzy to draw it, tracked in the app; the drawing comes back; Publish v1', (tester) async {
+  testWidgets('Custom: Ask Ghonslo to draw it, tracked in the app; the drawing comes back; Publish v1', (tester) async {
     final server = _Server();
     final s = AppState(start: 'oLayouts', role: 'owner');
     s.data = server;
@@ -214,7 +214,7 @@ void main() {
     await _settle(tester);
     await _tap(tester, find.byKey(const ValueKey('shape-Custom')));
     expect((s.sheet, s.lReqShape), ('layoutReq', 'Custom'));
-    expect(find.text('Ask Hostelzy to draw it'), findsWidgets);
+    expect(find.text('Ask Ghonslo to draw it'), findsWidgets);
     expect(find.textContaining('WhatsApp'), findsNothing);
     await tester.enterText(find.byKey(const ValueKey('lReqText')), 'Slanted wall near the balcony.');
     await _tap(tester, find.byKey(const ValueKey('shapePhoto')));
@@ -231,8 +231,8 @@ void main() {
     s.ownerLayout(room.n);
     await _settle(tester);
     expect(s.screen, 'oLayout');
-    expect(find.textContaining('Asked Hostelzy · 4'), findsOneWidget);
-    expect(find.text('Hostelzy is drawing it'), findsOneWidget);
+    expect(find.textContaining('Asked Ghonslo · 4'), findsOneWidget);
+    expect(find.text('Ghonslo is drawing it'), findsOneWidget);
 
     // The team sends the walls back (console): the app fits the beds inside.
     server.reqs.single
@@ -241,8 +241,8 @@ void main() {
       ..drawing = {'w': 14, 'h': 12, 'shape': 'Custom', 'outline': [[0, 0], [14, 0], [14, 8], [10, 12], [0, 12]]};
     await s.loadShapeRequests('anjani');
     await tester.pump();
-    expect(find.text('Hostelzy drew a new version · check and publish'), findsOneWidget);
-    expect(find.text('v1 · drawn by Hostelzy, ${dayMon(DateTime.now())}'), findsOneWidget);
+    expect(find.text('Ghonslo drew a new version · check and publish'), findsOneWidget);
+    expect(find.text('v1 · drawn by Ghonslo, ${dayMon(DateTime.now())}'), findsOneWidget);
     await _tap(tester, find.byKey(const ValueKey('publishDrawn')));
     await _settle(tester);
     expect(server.calls.last, 'publish anjani ${room.n} Custom');

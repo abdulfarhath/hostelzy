@@ -37,7 +37,7 @@ List<Hostel> filtered(AppState s) {
     final rs = s.rooms[h.id]!.where((r) => AppState.fits(r, s.fR)).toList();
     if (rs.isEmpty) return false;
     final from = rs.map((r) => r.rent).reduce((a, b) => a < b ? a : b);
-    // F07: a hostel with 3 strikes is removed from Hostelzy.
+    // F07: a hostel with 3 strikes is removed from Ghonslo.
     if (s.removed(h.id)) return false;
     // F18: the area picked on the map.
     if (!s.inMapArea(h)) return false;
@@ -474,7 +474,7 @@ class FiltersBtn extends StatelessWidget {
 }
 
 /// Photo-first hostel card (F21 W2): photo, save heart, rank once, a green
-/// Hostelzy price only when there's a deal, then the real cost. "Featured"
+/// Ghonslo price only when there's a deal, then the real cost. "Featured"
 /// on the one pinned on top (F26 #2).
 class HostelCard extends StatelessWidget {
   const HostelCard(this.h, {super.key, this.pinned = false, this.first = false});
@@ -488,7 +488,7 @@ class HostelCard extends StatelessWidget {
     final saved = s.saved[h.id] ?? false;
     final cost = cardCost(s, h);
     final best = s.bestQuote(h.id, f: s.fR);
-    final ribbon = cost?.hz != null ? 'Hostelzy price ${fmt(cost!.hz!)}' : best?.ribbon;
+    final ribbon = cost?.hz != null ? 'Ghonslo price ${fmt(cost!.hz!)}' : best?.ribbon;
     final free = s.freeOf(h.id).f;
     return Tap(
       // F30: a guest's opens are counted; the 4th verified hostel shows T34.

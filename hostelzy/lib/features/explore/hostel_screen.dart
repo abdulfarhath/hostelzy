@@ -130,7 +130,7 @@ class DetailScreen extends StatelessWidget {
                         crossAxisAlignment: WrapCrossAlignment.center,
                         children: [T(h.name, w: 800, s: 30, lh: 1.02, ls: -.025), if (s.visited[h.id] != null) const VerifiedBadge()],
                       ),
-                      if (s.visited[h.id] case final v?) T('Beds and prices checked by Hostelzy · $v', key: const ValueKey('verifiedLine'), s: 13, c: p.mu),
+                      if (s.visited[h.id] case final v?) T('Beds and prices checked by Ghonslo · $v', key: const ValueKey('verifiedLine'), s: 13, c: p.mu),
                       Padding(
                         padding: const EdgeInsets.only(top: 4),
                         child: Css(
@@ -150,7 +150,7 @@ class DetailScreen extends StatelessWidget {
                                   child: Row(
                                     mainAxisSize: MainAxisSize.min,
                                     children: [
-                                      for (final (i, w) in (h.reviews == 0 ? [const T('New on Hostelzy · no reviews yet')] : [const Ic('star', size: 13), T(jsNum(h.rating)), const T('·'), T('${h.reviews}'), const T('verified reviews'), T('›', c: p.ad)]).indexed) ...[if (i > 0) const SizedBox(width: 4), w],
+                                      for (final (i, w) in (h.reviews == 0 ? [const T('New on Ghonslo · no reviews yet')] : [const Ic('star', size: 13), T(jsNum(h.rating)), const T('·'), T('${h.reviews}'), const T('verified reviews'), T('›', c: p.ad)]).indexed) ...[if (i > 0) const SizedBox(width: 4), w],
                                     ],
                                   ),
                                 ),
@@ -192,11 +192,11 @@ class DetailScreen extends StatelessWidget {
                       children: [
                         Ic('shield', size: 18, color: p.tx),
                         const SizedBox(width: 10),
-                        const Expanded(child: T('Hostelzy deals are paused for this hostel. Walk-in prices shown.', s: 14, w: 700, lh: 1.35)),
+                        const Expanded(child: T('Ghonslo deals are paused for this hostel. Walk-in prices shown.', s: 14, w: 700, lh: 1.35)),
                       ],
                     ),
                   ),
-                // F21 W2: one table. The Hostelzy price sits in it, walk-in struck through.
+                // F21 W2: one table. The Ghonslo price sits in it, walk-in struck through.
                 Padding(
                   padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
                   child: Row(
@@ -390,18 +390,18 @@ class DetailScreen extends StatelessWidget {
       ? '${fmt(q.upfront)} less upfront'
       : q.moreBack > 0
       ? '${fmt(q.moreBack)} more back when you leave'
-      : 'Hostelzy deal';
+      : 'Ghonslo deal';
   return (head, parts.join(' + '));
 }
 
-/// "Hostelzy price: ₹200 off every month · ₹500 exit" (F21 W2 table footer).
+/// "Ghonslo price: ₹200 off every month · ₹500 exit" (F21 W2 table footer).
 String dealLine(Deals d) {
   final rest = [for (final id in dealMenu.where((x) => x != 'monthly' && d.on.contains(x))) dealPerk(id)];
   final parts = [if (d.on.contains('monthly')) '${fmt(monthlyOff)} off every month', ...rest, if (d.target != 'all') d.targetText];
-  return '${d.on.contains('monthly') ? 'Hostelzy price' : 'Hostelzy deal'}: ${parts.join(' · ')}';
+  return '${d.on.contains('monthly') ? 'Ghonslo price' : 'Ghonslo deal'}: ${parts.join(' · ')}';
 }
 
-/// F26 #5: navy ✓ VERIFIED, white text. Only for a hostel the Hostelzy team
+/// F26 #5: navy ✓ VERIFIED, white text. Only for a hostel the Ghonslo team
 /// visited (`visited_on`); the grey UNVERIFIED badge sits in the same spot.
 class VerifiedBadge extends StatelessWidget {
   const VerifiedBadge({super.key});

@@ -20,7 +20,7 @@ const seedRatesConfirmed = {'anjani': 12, 'saisri': 4, 'nest42': 20, 'greenview'
 
 const seedConfirmed = {'anjani': 3, 'saisri': 1, 'nest42': 0, 'greenview': 9, 'orchid': 2, 'lakshmi': 5};
 
-/// "Visited by Hostelzy" dates (sample: the hostels the founder visited).
+/// "Visited by Ghonslo" dates (sample: the hostels the founder visited).
 const seedVisited = {'anjani': '1 Oct 2026', 'saisri': '28 Sep 2026', 'nest42': '29 Sep 2026'};
 
 const amenityList = ['Wi-Fi', 'Power backup', 'Washing machine', 'Hot water', 'Parking', 'Gym', 'Lift'];

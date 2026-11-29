@@ -56,7 +56,7 @@ begin
   update public.move_requests set status = 'withdrawn' where stay_id = s.id and kind = 'vacate' and status = 'open';
   insert into public.move_requests (hostel_id, user_id, stay_id, kind, last_day, reason)
   values (s.hostel_id, public.uid(), s.id, 'vacate', p_last_day, left(trim(coalesce(p_reason, '')), 200)) returning id into rid;
-  perform public.tell_owners(s.hostel_id, s.name || ' gave notice', 'Last day ' || to_char(p_last_day, 'FMDD Mon') || '. Accept it in Hostelzy.');
+  perform public.tell_owners(s.hostel_id, s.name || ' gave notice', 'Last day ' || to_char(p_last_day, 'FMDD Mon') || '. Accept it in Ghonslo.');
   return rid;
 end $$;
 
@@ -74,7 +74,7 @@ begin
   update public.move_requests set status = 'withdrawn' where stay_id = s.id and kind = 'swap' and status = 'open';
   insert into public.move_requests (hostel_id, user_id, stay_id, kind, to_bed, to_bed_id)
   values (s.hostel_id, public.uid(), s.id, 'swap', b.label, b.id) returning id into rid;
-  perform public.tell_owners(s.hostel_id, s.name || ' asks to move to bed ' || b.label, 'Accept or say no in Hostelzy.');
+  perform public.tell_owners(s.hostel_id, s.name || ' asks to move to bed ' || b.label, 'Accept or say no in Ghonslo.');
   return rid;
 end $$;
 
@@ -113,7 +113,7 @@ begin
   end if;
   if m.kind = 'vacate' then
     perform public.set_leaving(s, m.last_day);
-    perform public.tell_resident(s, 'Notice accepted', 'Your last day is ' || to_char(m.last_day, 'FMDD Mon') || '. Your refund shows in Hostelzy after you move out.');
+    perform public.tell_resident(s, 'Notice accepted', 'Your last day is ' || to_char(m.last_day, 'FMDD Mon') || '. Your refund shows in Ghonslo after you move out.');
   else
     if m.to_bed_id is null or public.bed_busy(m.to_bed_id) then raise exception 'bed % isn''t free any more', m.to_bed; end if;
     select r.rent into nb from public.beds b join public.rooms r on r.id = b.room_id where b.id = m.to_bed_id;
@@ -158,7 +158,7 @@ begin
   if s.bed_id is not null then update public.beds set free_from = null where id = s.bed_id; end if;
   update public.move_requests set status = 'withdrawn' where stay_id = s.id and status = 'open';
   if amt > 0 then
-    perform public.tell_resident(s, 'Your refund: ' || amt, 'Due by ' || to_char(d + 7, 'FMDD Mon') || '. Hostelzy asks you when it arrives.', 'rRefund');
+    perform public.tell_resident(s, 'Your refund: ' || amt, 'Due by ' || to_char(d + 7, 'FMDD Mon') || '. Ghonslo asks you when it arrives.', 'rRefund');
   end if;
 end $$;
 
@@ -170,7 +170,7 @@ begin
   if s.refund_status is null or s.refund_status not in ('due', 'not_received', 'sent') then raise exception 'there''s no refund due'; end if;
   if u !~ '^[0-9]{12}$' then raise exception 'the UPI reference is 12 digits'; end if;
   update public.stays set refund_status = 'sent', refund_utr = u, refund_sent_at = now() where id = s.id;
-  perform public.tell_resident(s, 'Refund of ' || s.refund_amount || ' sent', 'UPI ref ' || u || '. Tell Hostelzy when you get it.', 'rRefund');
+  perform public.tell_resident(s, 'Refund of ' || s.refund_amount || ' sent', 'UPI ref ' || u || '. Tell Ghonslo when you get it.', 'rRefund');
 end $$;
 
 create or replace function public.confirm_refund(p_stay uuid, p_got boolean) returns void

@@ -12,7 +12,7 @@
 --       hostel's owner (a hostel has one owner account).
 --   go_live(hostel)                  the team: rooms, a price for every room
 --       type, the owner's account and 8 photos are there → live, "Visited by
---       Hostelzy" today, and the 30-day trial starts (owner_plans).
+--       Ghonslo" today, and the 30-day trial starts (owner_plans).
 -- Safe to run again.
 
 alter table public.hostels add column if not exists visited_on date;
@@ -84,7 +84,7 @@ language plpgsql security definer set search_path = ''
 as $$
 declare hid uuid := p_id; v_name text := trim(coalesce(p ->> 'name', '')); v_slug text; st text; rc jsonb;
 begin
-  if not public.is_team() then raise exception 'only the Hostelzy team adds hostels'; end if;
+  if not public.is_team() then raise exception 'only the Ghonslo team adds hostels'; end if;
   if v_name = '' then raise exception 'add the hostel name'; end if;
   if hid is null then
     v_slug := trim(both '-' from regexp_replace(lower(v_name), '[^a-z0-9]+', '-', 'g'));
@@ -96,7 +96,7 @@ begin
     returning id into hid;
   end if;
   select status into st from public.hostels where id = hid;
-  if st is null then raise exception 'that hostel isn''t on Hostelzy'; end if;
+  if st is null then raise exception 'that hostel isn''t on Ghonslo'; end if;
   update public.hostels set
     name = v_name,
     gender = coalesce(p ->> 'gender', gender),
@@ -129,8 +129,8 @@ language plpgsql security definer set search_path = ''
 as $$
 declare c text; abc text := 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 begin
-  if not public.is_team() then raise exception 'only the Hostelzy team links owners'; end if;
-  if not exists (select 1 from public.hostels where id = h) then raise exception 'that hostel isn''t on Hostelzy'; end if;
+  if not public.is_team() then raise exception 'only the Ghonslo team links owners'; end if;
+  if not exists (select 1 from public.hostels where id = h) then raise exception 'that hostel isn''t on Ghonslo'; end if;
   loop
     c := 'OWN-';
     for i in 1..8 loop c := c || substr(abc, 1 + floor(random() * 32)::int, 1); end loop;
@@ -164,8 +164,8 @@ language plpgsql security definer set search_path = ''
 as $$
 declare missing text;
 begin
-  if not public.is_team() then raise exception 'only the Hostelzy team puts hostels live'; end if;
-  if not exists (select 1 from public.hostels where id = h) then raise exception 'that hostel isn''t on Hostelzy'; end if;
+  if not public.is_team() then raise exception 'only the Ghonslo team puts hostels live'; end if;
+  if not exists (select 1 from public.hostels where id = h) then raise exception 'that hostel isn''t on Ghonslo'; end if;
   if not exists (select 1 from public.beds where hostel_id = h) then raise exception 'add at least one room with beds'; end if;
   select string_agg(distinct r.share || ' sharing' || case when r.ac then ' AC' else '' end, ', ') into missing
   from public.rooms r where r.hostel_id = h

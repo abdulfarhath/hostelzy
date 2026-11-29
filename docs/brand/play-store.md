@@ -1,7 +1,7 @@
 # Google Play listing pack (Brand chat, 2026-10-03)
 
 For the founder / Build when the Play Console listing is filled in (F15). App name stays
-**Hostelzy**, logo **B3-a2** (`logo.md`). Every line below describes something the app does today
+**Ghonslo**, logo **B3-a2** (`logo.md`). Every line below describes something the app does today
 (`docs/BOARD.md`, F01–F24). Nothing says "verified by OTP": sign-in is with Google and the phone
 number shows as "not verified" (DECISIONS.md, Plan B).
 
@@ -13,7 +13,7 @@ into `hostelzy/test/`, run it with `flutter test`, delete the copy, then
 
 | Field | Value |
 |---|---|
-| App name (30 max) | `Hostelzy: PGs in Hyderabad` (26) |
+| App name (30 max) | `Ghonslo: PGs in Hyderabad` (26) |
 | Short description (80 max) | `Find a PG or hostel in Hyderabad. See the room, pick your bed, hold it free.` (75) |
 | App icon | `docs/brand/assets/play-store-icon-512.png` (512 × 512) |
 | Feature graphic | `assets/play-store/feature-graphic-1024x500.png` |
@@ -25,7 +25,7 @@ into `hostelzy/test/`, run it with `flutter test`, delete the copy, then
 ### Full description (English, 4000 max)
 
 ```
-Looking for a PG or hostel in Hyderabad? Hostelzy shows you the real room before you go.
+Looking for a PG or hostel in Hyderabad? Ghonslo shows you the real room before you go.
 
 SEE THE ROOM, PICK YOUR BED
 • Every room is drawn: where the window, fan, AC, door and washroom are.
@@ -34,12 +34,12 @@ SEE THE ROOM, PICK YOUR BED
 
 KNOW THE RENT BEFORE YOU GO
 • Rent for 2, 3 and 4 sharing, AC and non-AC, in one table.
-• Hostelzy prices: some owners give a lower rent or advance to people who come through the app.
-• The advance (₹3,000) is paid straight to the owner by UPI. Hostelzy never holds your money.
+• Ghonslo prices: some owners give a lower rent or advance to people who come through the app.
+• The advance (₹3,000) is paid straight to the owner by UPI. Ghonslo never holds your money.
 
 HOLD A BED FOR FREE
 • Hold any free bed for 1 hour while you go and see it. It costs nothing.
-• Ask the owner on WhatsApp with your Hostelzy code.
+• Ask the owner on WhatsApp with your Ghonslo code.
 
 REVIEWS FROM PEOPLE WHO STAYED
 • Only residents whose stay the owner confirmed can write a review.
@@ -49,7 +49,7 @@ LIVING IN A HOSTEL?
 • Pay rent by UPI, see today's food menu, raise a complaint, message the owner.
 • Reminders for water, meals and rent, right on your phone.
 • Fix your room's layout if something has moved.
-• Stay Rewards: ₹100 off your next Hostelzy stay.
+• Stay Rewards: ₹100 off your next Ghonslo stay.
 
 RUN YOUR HOSTEL (OWNERS)
 • Today: confirm holds, check rent received, answer enquiries.

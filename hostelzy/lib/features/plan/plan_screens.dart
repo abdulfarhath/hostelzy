@@ -114,7 +114,7 @@ class _OwnerPlanScreenState extends State<OwnerPlanScreen> {
     final inv = s.invoice;
     final month = _monthNames[inv.due.month - 1];
     final utr = utrSpaced(inv.utr ?? '');
-    final upi = upiUri(id: hostelzyUpiId, name: 'Hostelzy', amt: s.invoiceAmt, note: inv.ref);
+    final upi = upiUri(id: hostelzyUpiId, name: 'Ghonslo', amt: s.invoiceAmt, note: inv.ref);
     final late = inv.status == 'due' && inv.late > 0;
     final unpaid = inv.status == 'due' || inv.status == 'missing';
     // The status card: kicker, big line, one sentence; colours by state.
@@ -124,7 +124,7 @@ class _OwnerPlanScreenState extends State<OwnerPlanScreen> {
       'paid' => (p.tx, p.bg, 'Paid', fmt(inv.amt), '$month paid${inv.checked != null ? ' on ${inv.checked}' : ''}. Thank you.'),
       'missing' => (p.ab, p.ad, 'Payment not found', fmt(inv.amt), 'We couldn’t find a payment with UPI reference $utr. Check the number in your UPI app, or pay again.'),
       _ when late => (p.ab, p.ad, '${inv.late} days late', fmt(s.invoiceAmt), inv.pausesDeals ? 'Your deals are paused until it’s paid. Your listing, holds and residents keep working.' : 'Pay by ${dayMon(inv.due.add(const Duration(days: pauseAfterDays)))} to keep your deals showing.'),
-      _ => (p.sf, p.tx, '$month invoice', fmt(s.invoiceAmt), 'Due ${dayMon(inv.due)} · pay to Hostelzy by UPI'),
+      _ => (p.sf, p.tx, '$month invoice', fmt(s.invoiceAmt), 'Due ${dayMon(inv.due)} · pay to Ghonslo by UPI'),
     };
     Widget row(String k, String v, {Color? c, Key? key}) => Container(
       key: key,
@@ -140,10 +140,10 @@ class _OwnerPlanScreenState extends State<OwnerPlanScreen> {
       ],
       if (inv.status == 'missing') ...[
         Cta('Fix the UPI reference', height: 54, px: 16, fs: 15, onTap: s.openUtr),
-        OutlineCta('WhatsApp Hostelzy', icon: 'msg', onTap: () => s.whatsapp(supportWhatsApp, 'Hi Hostelzy, about invoice ${inv.ref}: UPI reference $utr.')),
+        OutlineCta('WhatsApp Ghonslo', icon: 'msg', onTap: () => s.whatsapp(supportWhatsApp, 'Hi Ghonslo, about invoice ${inv.ref}: UPI reference $utr.')),
       ],
-      if (inv.status == 'checking') OutlineCta('WhatsApp Hostelzy', icon: 'msg', onTap: () => s.whatsapp(supportWhatsApp, 'Hi Hostelzy, about invoice ${inv.ref}: UPI reference $utr.')),
-      if (inv.status == 'paid') OutlineCta('Share receipt', icon: 'print', onTap: () => s.share('Hostelzy receipt · ${inv.ref} · ${hostelById(inv.hid).name} · ${fmt(inv.amt)} · UPI ref. $utr · paid, checked ${inv.checked ?? ''}')),
+      if (inv.status == 'checking') OutlineCta('WhatsApp Ghonslo', icon: 'msg', onTap: () => s.whatsapp(supportWhatsApp, 'Hi Ghonslo, about invoice ${inv.ref}: UPI reference $utr.')),
+      if (inv.status == 'paid') OutlineCta('Share receipt', icon: 'print', onTap: () => s.share('Ghonslo receipt · ${inv.ref} · ${hostelById(inv.hid).name} · ${fmt(inv.amt)} · UPI ref. $utr · paid, checked ${inv.checked ?? ''}')),
     ];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -393,7 +393,7 @@ class PlanBanner extends StatelessWidget {
     // F24 item 21: the server pauses the deals for tenants too (hostel_flags).
     final (icon, title, body) = inv.pausesDeals
         ? ('warn', 'Deals paused: plan ${inv.late} days late', checking ? 'We’re checking your UPI reference. Deals switch back on once it matches our bank record.' : 'Tenants see walk-in prices only. Your listing, holds and residents keep working. Pay $amt to switch deals back on.')
-        : ('clock', 'Your Hostelzy plan is ${inv.late} days late', checking ? 'We’re checking your UPI reference. Usually within a day.' : '$amt for ${_monthNames[inv.due.month - 1]}. Pay by ${dayMon(inv.due.add(const Duration(days: pauseAfterDays)))} to keep your deals showing.');
+        : ('clock', 'Your Ghonslo plan is ${inv.late} days late', checking ? 'We’re checking your UPI reference. Usually within a day.' : '$amt for ${_monthNames[inv.due.month - 1]}. Pay by ${dayMon(inv.due.add(const Duration(days: pauseAfterDays)))} to keep your deals showing.');
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
       child: Column(
@@ -463,7 +463,7 @@ class OwnerOnlyScreen extends StatelessWidget {
             children: [
               T('Only the owner can $what.', key: const ValueKey('ownerOnly'), s: 18, w: 800, lh: 1.3),
               const SizedBox(height: 8),
-              T('You manage ${h.name}: beds, residents, enquiries, complaints, food and room layouts. Ask ${h.owner.isEmpty ? 'the owner' : h.owner} about the Hostelzy plan, deals, rates or Fair Play.', s: 14, c: p.mu, lh: 1.45),
+              T('You manage ${h.name}: beds, residents, enquiries, complaints, food and room layouts. Ask ${h.owner.isEmpty ? 'the owner' : h.owner} about the Ghonslo plan, deals, rates or Fair Play.', s: 14, c: p.mu, lh: 1.45),
               const SizedBox(height: 16),
               OutlineCta('Back to Manage', onTap: back),
             ],

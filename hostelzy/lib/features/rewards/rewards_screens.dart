@@ -28,14 +28,14 @@ class RewardsScreen extends StatelessWidget {
       _ => 'Not a member yet',
     };
     final cardLine = !s.isMember
-        ? 'off your next Hostelzy stay, once you move in through Hostelzy'
+        ? 'off your next Ghonslo stay, once you move in through Ghonslo'
         : s.rewardUsed
         ? 'used on your first month here · 2-hour holds'
-        : 'off your next Hostelzy stay · 2-hour holds${trusted ? ' · Trusted badge' : ''}';
+        : 'off your next Ghonslo stay · 2-hour holds${trusted ? ' · Trusted badge' : ''}';
     // S6: on the server, only rewards that were really given.
     final friends = s.friendsJoined;
     final steps = <(bool, String, String)>[
-      (s.isMember, 'Move in through Hostelzy', s.isMember ? '${fmt(memberReward)} credit · ${s.memberSince}' : '${fmt(memberReward)} off your next stay, and 2-hour holds'),
+      (s.isMember, 'Move in through Ghonslo', s.isMember ? '${fmt(memberReward)} credit · ${s.memberSince}' : '${fmt(memberReward)} off your next stay, and 2-hour holds'),
       (
         trusted,
         'Pay rent on time for $trustedMonths months',
@@ -82,7 +82,7 @@ class RewardsScreen extends StatelessWidget {
                     ),
                   ),
                 ),
-                // F27-6: plates saved by you, your hostel and Hostelzy.
+                // F27-6: plates saved by you, your hostel and Ghonslo.
                 const PlatesSavedCard(),
                 const Padding(padding: EdgeInsets.fromLTRB(16, 18, 16, 6), child: Kicker('How to earn')),
                 Container(
@@ -263,7 +263,7 @@ class TrustedSheet extends StatelessWidget {
     final p = PalScope.of(context);
     // F24 #16: a server hold request too (its badge comes from the server).
     final req = allRequests(s).where((r) => r.id == s.trustedReq).firstOrNull;
-    final first = req == null || req.name == 'Hostelzy tenant' ? 'They' : req.name.split(' ').first;
+    final first = req == null || req.name == 'Ghonslo tenant' ? 'They' : req.name.split(' ').first;
     Widget check(String t) => Padding(
       padding: const EdgeInsets.symmetric(vertical: 2),
       child: Row(children: [Container(width: 18, height: 18, alignment: Alignment.center, color: p.tx, child: Ic('check', size: 12, color: p.bg)), const SizedBox(width: 8), T(t, s: 13)]),
@@ -273,9 +273,9 @@ class TrustedSheet extends StatelessWidget {
       child: VGap(
         gap: 4,
         children: [
-          check('6 months in Hostelzy hostels'),
+          check('6 months in Ghonslo hostels'),
           check('Rent paid on time every month'),
-          check('Signed in to Hostelzy'),
+          check('Signed in to Ghonslo'),
           Padding(
             padding: const EdgeInsets.only(top: 10),
             child: Cta('Confirm hold', icon: 'check', height: 54, px: 16, fs: 15, onTap: () {

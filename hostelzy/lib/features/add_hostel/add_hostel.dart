@@ -85,12 +85,12 @@ class MyAdd {
 const addReward = 200, partnerReward = 20, addRewardCap = 2000;
 
 /// The demo partner code (sample data only).
-const demoPartnerCode = 'HZ-PART-1';
+const demoPartnerCode = 'GN-PART-1';
 
 mixin _AddHostelData {
   AddDraft addDraft = AddDraft();
 
-  /// "Already on Hostelzy: `name`" after a duplicate add (id, name).
+  /// "Already on Ghonslo: `name`" after a duplicate add (id, name).
   (String, String)? addDup;
   bool addBusy = false;
 
@@ -260,7 +260,7 @@ extension AddHostelActions on AppState {
       update(() => addBusy = false);
       final m = '$e';
       toastMsg(m.contains('partner code')
-          ? 'That partner code isn’t valid. Check it with the Hostelzy team.'
+          ? 'That partner code isn’t valid. Check it with the Ghonslo team.'
           : m.contains('in progress')
           ? 'One hostel at a time. See Me › Your hostel.'
           : m.contains('pin')
@@ -273,7 +273,7 @@ extension AddHostelActions on AppState {
   void _submitAddSample(String name, String phone, int rent, int rentMax, String code) {
     if (code.isNotEmpty && code != demoPartnerCode) {
       update(() => addBusy = false);
-      return toastMsg('That partner code isn’t valid. Check it with the Hostelzy team.');
+      return toastMsg('That partner code isn’t valid. Check it with the Ghonslo team.');
     }
     // The demo seed never blocks trying Add a hostel in the demo APK.
     if (code.isEmpty && myAdd != null && !myAdd!.verified && myAdd!.id != 'balaji') {
@@ -311,7 +311,7 @@ extension AddHostelActions on AppState {
   void shareDup() {
     final d = addDup;
     if (d == null) return;
-    share('${d.$2} is already on Hostelzy. Owner: agree to get it verified (free): ${claimLink(d.$1)}');
+    share('${d.$2} is already on Ghonslo. Owner: agree to get it verified (free): ${claimLink(d.$1)}');
   }
 
   /// Me › Your hostel: S93.
@@ -337,7 +337,7 @@ extension AddHostelActions on AppState {
   void sendToOwner() {
     final a = myAdd;
     if (a == null) return;
-    whatsapp(a.ownerPhone, 'Your PG ${a.name} is on Hostelzy. Agree to get it verified (free): ${claimLink(a.id)}');
+    whatsapp(a.ownerPhone, 'Your PG ${a.name} is on Ghonslo. Agree to get it verified (free): ${claimLink(a.id)}');
     update(() => a.ownerAskedAt = DateTime.now());
     if (data.remote && !isSeedHostel(a.id)) {
       data.askedOwner(a.id).then((_) {}, onError: (Object e) => debugPrint('asked owner: $e'));
@@ -369,7 +369,7 @@ extension AddHostelActions on AppState {
   /// UNVERIFIED page with "Claim this hostel" open.
   void openClaimLink(String id) {
     final h = hostels.where((x) => x.id == id).firstOrNull;
-    if (h == null) return toastMsg(listState == 'loading' ? 'Loading hostels… open the link again in a moment.' : 'That hostel isn’t on Hostelzy any more.');
+    if (h == null) return toastMsg(listState == 'loading' ? 'Loading hostels… open the link again in a moment.' : 'That hostel isn’t on Ghonslo any more.');
     update(() {
       role = role == 'owner' ? 'tenant' : role;
       inFindBed = false;

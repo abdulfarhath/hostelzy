@@ -27,12 +27,12 @@ mixin _LinksData {
 
 extension LinksActions on AppState {
 
-  /// Deep link app/r/?c=HZ-…: opens owner Today for its owner (F26: the
+  /// Deep link app/r/?c=GN-… (or an old HZ-…): opens owner Today for its owner (F26: the
   /// owner's enquiry sheet is gone), or the tenant's holds. Only enquiries
   /// this account can see.
   void openEnquiryLink(String code) {
     final c = code.trim().toUpperCase();
-    if (!RegExp(r'^HZ-[0-9]{3,8}$').hasMatch(c)) return toastMsg('That link has no booking code.');
+    if (!RegExp(r'^(HZ|GN)-[0-9]{3,8}$').hasMatch(c)) return toastMsg('That link has no booking code.');
     final e = enquiries.where((x) => x.ref == c).firstOrNull;
     if (!signedIn || e == null) return toastMsg('$c: another account');
     update(() {
@@ -66,7 +66,7 @@ extension LinksActions on AppState {
     if (account == null) return toastMsg('Sign in with Google first');
     if (joining) return;
     update(() => joining = true);
-    // F24: the owner's one-time code from the Hostelzy team links their account.
+    // F24: the owner's one-time code from the Ghonslo team links their account.
     if (c.startsWith('OWN-')) {
       try {
         final h = await data.joinAsOwner(c);
@@ -79,7 +79,7 @@ extension LinksActions on AppState {
         await refreshLive();
         update(() => role = 'owner');
         tab('oToday');
-        toastMsg('You run $h on Hostelzy now.');
+        toastMsg('You run $h on Ghonslo now.');
       } on UnsupportedError {
         update(() => joining = false);
         toastMsg('Invites: sample data');
@@ -167,7 +167,7 @@ extension LinksActions on AppState {
     if (screen != 'scan') return;
     final c = inviteCodeFromQr(raw);
     if (c == null) {
-      if (_scanBad != raw) toastMsg('Not a Hostelzy invite');
+      if (_scanBad != raw) toastMsg('Not a Ghonslo invite');
       _scanBad = raw;
       return;
     }
@@ -184,10 +184,10 @@ extension LinksActions on AppState {
     final c = code.trim().toUpperCase();
     if (!RegExp(r'^[A-Z0-9]{2,6}-[A-Z0-9]{2,8}$').hasMatch(c)) return toastMsg('That link has no invite code.');
     update(() => pendingInvite = c);
-    toastMsg(c.startsWith('OWN-') ? 'Owner link saved. Sign in and pick “I run a PG”.' : 'Invite $c saved. Sign in and pick “I live in a Hostelzy PG”.');
+    toastMsg(c.startsWith('OWN-') ? 'Owner link saved. Sign in and pick “I run a PG”.' : 'Invite $c saved. Sign in and pick “I live in a Ghonslo PG”.');
   }
 
-  /// Opens another app. Nothing is sent from Hostelzy itself.
+  /// Opens another app. Nothing is sent from Ghonslo itself.
   Future<void> openLink(Uri u, String app) async {
     lastLink = u;
     try {

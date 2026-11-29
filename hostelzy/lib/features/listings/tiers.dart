@@ -3,7 +3,7 @@ part of '../../state.dart';
 // F26 #21: two listing tiers. UNVERIFIED hostels (status 'listed' on the
 // server) show a photo, name, area and an expected rent range; no beds,
 // holds, layouts or owner contact. Tenants can ask to hear when one is
-// verified, ask Hostelzy on WhatsApp, and owners can claim theirs.
+// verified, ask Ghonslo on WhatsApp, and owners can claim theirs.
 mixin _TiersData {
   /// Listed hostels this user asked "Tell me when verified" about.
   final Set<String> waitlist = {};
@@ -114,8 +114,8 @@ extension TiersActions on AppState {
     });
   }
 
-  /// "Ask Hostelzy": WhatsApp to the support number, the hostel filled in.
-  void askHostelzy(Hostel h) => whatsapp(supportWhatsApp, 'Hi Hostelzy, I have a question about ${h.name} in ${h.area}.');
+  /// "Ask Ghonslo": WhatsApp to the support number, the hostel filled in.
+  void askHostelzy(Hostel h) => whatsapp(supportWhatsApp, 'Hi Ghonslo, I have a question about ${h.name} in ${h.area}.');
 
   /// "Are you the owner? Claim this hostel ›": the claim sheet.
   void openClaim(Hostel h) {

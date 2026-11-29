@@ -4,11 +4,11 @@ class Hostel {
   final String id, name, gender, area, owner;
 
   /// F24: false for a draft the team is still onboarding (never in Explore);
-  /// [visitedOn] is "Visited by Hostelzy" from the server ("2 Oct 2026").
+  /// [visitedOn] is "Visited by Ghonslo" from the server ("2 Oct 2026").
   final bool live;
   final String visitedOn;
 
-  /// F26 #21: UNVERIFIED, listed by the Hostelzy team before a visit: name,
+  /// F26 #21: UNVERIFIED, listed by the Ghonslo team before a visit: name,
   /// area, photos and an expected rent range ([rentMin]–[rentMax]); no beds,
   /// holds, layouts or owner contact. [live] is true for it too (it is public).
   final bool listed;
@@ -63,7 +63,7 @@ class Terms {
   int dueDay(int joinDay) => dueOnJoining ? joinDay : 1;
 }
 
-/// The sample hostels plus any the Hostelzy team put live with Add hostel
+/// The sample hostels plus any the Ghonslo team put live with Add hostel
 /// (F14). In memory only until the backend (F13): [resetSampleData] trims it.
 final hostels = <Hostel>[
   const Hostel(id: 'anjani', name: 'Anjani Residency', gender: 'Men', area: 'Madhapur', from: 7600, rating: 4.4, reviews: 38, food: true, ac: true, instant: false, owner: 'Srinivas', reply: 12, mins: {'Hitec City': 6, 'Gachibowli': 14, 'Ameerpet': 24, 'JNTU': 20}, x: 40, y: 42, tags: ['3 meals a day', 'AC rooms', 'Power backup', 'Washing machine']),

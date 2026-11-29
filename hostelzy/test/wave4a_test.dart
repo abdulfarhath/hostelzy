@@ -262,14 +262,14 @@ void main() {
     await _tap(tester, find.byKey(ValueKey('report-${r.id}')));
     expect(s.sheet, 'revReport');
     expect(find.text('Report this review'), findsOneWidget);
-    await _tap(tester, find.text('Send to Hostelzy'));
+    await _tap(tester, find.text('Send to Ghonslo'));
     expect(s.toast, 'Pick what is wrong with it.');
     await _tap(tester, find.text('Abusive or rude words'));
-    await _tap(tester, find.text('Send to Hostelzy'));
+    await _tap(tester, find.text('Send to Ghonslo'));
     expect(s.sheet, isNull);
-    expect(s.toast, 'Sent to the Hostelzy team');
+    expect(s.toast, 'Sent to the Ghonslo team');
     await tester.pump();
-    expect(find.text('Reported to Hostelzy'), findsOneWidget);
+    expect(find.text('Reported to Ghonslo'), findsOneWidget);
     s.dispose();
   });
 

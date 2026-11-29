@@ -74,7 +74,7 @@ void main() {
     expect(find.byKey(const ValueKey('nearMeChip')), findsOneWidget);
     expect(find.descendant(of: find.byKey(const ValueKey('sortBtn')), matching: find.text('Price ↑')), findsOneWidget);
     expect(find.descendant(of: find.byKey(const ValueKey('filtersBtn')), matching: find.text('Filters')), findsOneWidget);
-    for (final x in ['Men', 'Women', 'Co-living', 'AC', 'Under ₹8,000', 'Hostelzy deals']) {
+    for (final x in ['Men', 'Women', 'Co-living', 'AC', 'Under ₹8,000', 'Ghonslo deals']) {
       expect(find.text(x), findsNothing, reason: x);
     }
     expect(s.sortBy, 'price');
@@ -177,8 +177,8 @@ void main() {
     final h = hostelById('anjani');
     expect(find.byKey(const ValueKey('verifiedBadge')), findsOneWidget);
     expect(find.text('VERIFIED'), findsOneWidget);
-    expect(find.text('Beds and prices checked by Hostelzy · ${s.visited['anjani']}'), findsOneWidget);
-    expect(find.textContaining('Visited by Hostelzy'), findsNothing);
+    expect(find.text('Beds and prices checked by Ghonslo · ${s.visited['anjani']}'), findsOneWidget);
+    expect(find.textContaining('Visited by Ghonslo'), findsNothing);
     // The badge is navy, white text.
     final badge = tester.widget<Container>(find.byKey(const ValueKey('verifiedBadge')));
     expect(badge.color, Pal.light.vf);

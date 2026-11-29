@@ -148,7 +148,7 @@ class OwnerRulesScreen extends StatelessWidget {
               children: [
                 Padding(
                   padding: const EdgeInsets.fromLTRB(16, 0, 16, 10),
-                  child: T('Tenants trust Hostelzy because every hostel plays by the same rules. Read them with your manager.', s: 14, c: p.mu, lh: 1.45),
+                  child: T('Tenants trust Ghonslo because every hostel plays by the same rules. Read them with your manager.', s: 14, c: p.mu, lh: 1.45),
                 ),
                 Container(height: 2, color: p.tx),
                 for (var i = 0; i < fairRules.length; i++)
@@ -161,7 +161,7 @@ class OwnerRulesScreen extends StatelessWidget {
                   child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [Kicker('If a rule is broken'), T('No fines', s: 12, w: 800)]),
                 ),
                 const Padding(padding: EdgeInsets.symmetric(horizontal: 16), child: StrikeLadder()),
-                if (s.fairAccepted) const Padding(padding: EdgeInsets.fromLTRB(16, 0, 16, 16), child: T('Accepted when you joined Hostelzy.', s: 13, w: 800)),
+                if (s.fairAccepted) const Padding(padding: EdgeInsets.fromLTRB(16, 0, 16, 16), child: T('Accepted when you joined Ghonslo.', s: 13, w: 800)),
               ],
             ),
           ),
@@ -198,7 +198,7 @@ class OwnerContact extends StatelessWidget {
               children: [
                 Container(width: 44, height: 44, color: p.sf, alignment: Alignment.center, child: T(initials(h.owner.isEmpty ? h.name : h.owner), w: 800)),
                 const SizedBox(width: 12),
-                Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [T(h.owner.isEmpty ? 'The owner' : '${h.owner}, owner', w: 800, s: 15), T(s.replyMins(h.id) == 0 ? 'Replies through Hostelzy' : 'Usually replies in ~${replyWords(s.replyMins(h.id))}', s: 12, c: p.mu)])),
+                Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [T(h.owner.isEmpty ? 'The owner' : '${h.owner}, owner', w: 800, s: 15), T(s.replyMins(h.id) == 0 ? 'Replies through Ghonslo' : 'Usually replies in ~${replyWords(s.replyMins(h.id))}', s: 12, c: p.mu)])),
               ],
             ),
           ),
@@ -218,7 +218,7 @@ class OwnerContact extends StatelessWidget {
               ],
             ),
           ),
-          if (hold == null) const Padding(padding: EdgeInsets.fromLTRB(12, 0, 12, 10), child: T('Talking through Hostelzy keeps your deal and your ₹100 reward.', s: 13, lh: 1.45)),
+          if (hold == null) const Padding(padding: EdgeInsets.fromLTRB(12, 0, 12, 10), child: T('Talking through Ghonslo keeps your deal and your ₹100 reward.', s: 13, lh: 1.45)),
           Padding(padding: const EdgeInsets.fromLTRB(12, 0, 12, 12), child: ContactButtons(hold)),
         ],
       ),
@@ -266,7 +266,7 @@ class ReportSheet extends StatelessWidget {
   Widget build(BuildContext context) {
     final s = AppScope.of(context);
     final p = PalScope.of(context);
-    const opts = ['Asked me to pay without Hostelzy', 'Offered a lower price to skip the app', 'Asked me to cancel my hold', 'Something else'];
+    const opts = ['Asked me to pay without Ghonslo', 'Offered a lower price to skip the app', 'Asked me to cancel my hold', 'Something else'];
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 14, 16, 0),
       child: VGap(
@@ -345,14 +345,14 @@ class OwnerCaseScreen extends StatelessWidget {
                       const SizedBox(width: 10),
                       Expanded(
                         child: open
-                            ? Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [T(left <= 0 ? 'The 48 hours are over' : 'Reply within $within', w: 800, s: 14, c: p.ad), const SizedBox(height: 2), T(left <= 0 ? 'You can still reply. The Hostelzy team decides.' : 'Explain or fix it by $byTxt. The Hostelzy team reads every reply before deciding.', s: 13, lh: 1.4)])
-                            : T(c.result ?? (c.status == 'decide' ? 'Reply saved. The Hostelzy team decides.' : 'Closed'), w: 800, s: 14),
+                            ? Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [T(left <= 0 ? 'The 48 hours are over' : 'Reply within $within', w: 800, s: 14, c: p.ad), const SizedBox(height: 2), T(left <= 0 ? 'You can still reply. The Ghonslo team decides.' : 'Explain or fix it by $byTxt. The Ghonslo team reads every reply before deciding.', s: 13, lh: 1.4)])
+                            : T(c.result ?? (c.status == 'decide' ? 'Reply saved. The Ghonslo team decides.' : 'Closed'), w: 800, s: 14),
                       ),
                     ],
                   ),
                 ),
                 Padding(padding: const EdgeInsets.fromLTRB(16, 0, 16, 4), child: T(c.title, w: 800, s: 17, lh: 1.3)),
-                const Padding(padding: EdgeInsets.fromLTRB(16, 0, 16, 4), child: Kicker('From Hostelzy records')),
+                const Padding(padding: EdgeInsets.fromLTRB(16, 0, 16, 4), child: Kicker('From Ghonslo records')),
                 for (final e in c.events)
                   Padding(
                     padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
@@ -452,7 +452,7 @@ class StrikeScreen extends StatelessWidget {
     final title = switch (n) {
       1 => 'Warning: strike 1 of 3',
       2 => 'Strike 2 of 3: deals hidden for 30 days',
-      _ => 'Strike 3 of 3: removed from Hostelzy',
+      _ => 'Strike 3 of 3: removed from Ghonslo',
     };
     // F24 #18: strike 2's 30 days run from the day it was given (server).
     final backOn = s.dealsBackOn(h.id) ?? appToday.add(const Duration(days: 30));
@@ -463,7 +463,7 @@ class StrikeScreen extends StatelessWidget {
       1 => fixes ? '${h.name} fixed 3 cases within 48 hours in 6 months. Three fixes count as one warning.' : 'A Fair Play case was decided against ${h.name}. This is a warning.',
       2 when back => 'Your 30 days of hidden deals ended on $until. Tenants see your deals again. Strikes still count: a third removes the hostel.',
       2 => '${fixes ? '3 fixes in 6 months count as a strike.' : 'A second case was decided against ${h.name}.'} Until $until, tenants see walk-in prices only.',
-      _ => '${h.name} is hidden from tenants. Talk to the Hostelzy team about the case.',
+      _ => '${h.name} is hidden from tenants. Talk to the Ghonslo team about the case.',
     };
     final changes = switch (n) {
       1 => [('Nothing changes for now', 'Your deals and listing stay as they are'), ('Next strike hides your deals', 'For 30 days')],
@@ -509,7 +509,7 @@ class StrikeScreen extends StatelessWidget {
             gap: 8,
             children: [
               OutlineCta('See the case', icon: 'chev', height: 50, onTap: () => s.go('oCase')),
-              Cta('Reply to Hostelzy', icon: 'msg', height: 50, px: 16, fs: 15, bg: p.tx, fg: p.bg, onTap: () => s.openWA('Hostelzy Fair Play', 'Hi Hostelzy, about my Fair Play case: ')),
+              Cta('Reply to Ghonslo', icon: 'msg', height: 50, px: 16, fs: 15, bg: p.tx, fg: p.bg, onTap: () => s.openWA('Ghonslo Fair Play', 'Hi Ghonslo, about my Fair Play case: ')),
             ],
           ),
         ),

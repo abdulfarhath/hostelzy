@@ -19,10 +19,10 @@ export async function setTeam(sa: ServiceAccount, email: string, on: boolean, f:
   };
   const found = await post('accounts:lookup', { email: [addr] });
   const user = found.users?.[0];
-  if (!user) throw new Error(`${addr} hasn't signed in to Hostelzy yet. Sign in once in the app, then run this again.`);
+  if (!user) throw new Error(`${addr} hasn't signed in to Ghonslo yet. Sign in once in the app, then run this again.`);
   const claims = JSON.parse(user.customAttributes || '{}');
   if (on) claims.team = true;
   else delete claims.team;
   await post('accounts:update', { localId: user.localId, customAttributes: JSON.stringify(claims) });
-  return on ? `${addr} is now on the Hostelzy team. They sign out and in again (or wait up to an hour).` : `${addr} is no longer on the Hostelzy team.`;
+  return on ? `${addr} is now on the Ghonslo team. They sign out and in again (or wait up to an hour).` : `${addr} is no longer on the Ghonslo team.`;
 }

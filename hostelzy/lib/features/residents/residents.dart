@@ -25,8 +25,8 @@ extension ResidentsActions on AppState {
   /// Join (or move-in) time in ms for the add-resident sheet's date.
   int get rJoinAt => now + rDays * 86400000;
 
-  /// Joined via Hostelzy: this phone enquired about, held or booked a bed at
-  /// the owner's hostel on Hostelzy within [matchWindowDays] before joining.
+  /// Joined via Ghonslo: this phone enquired about, held or booked a bed at
+  /// the owner's hostel on Ghonslo within [matchWindowDays] before joining.
   /// (On Supabase the server decides; this is the preview.)
   ({String ref, String what, int at})? matchFor(String phone, int joinAt) {
     if (phone.length != 10) return null;
@@ -46,18 +46,18 @@ extension ResidentsActions on AppState {
     final b = findBed(ownHid, bed).b;
     if (b != null) b.state = 'booked';
     final joined = dayMon(DateTime.fromMillisecondsSinceEpoch(joinAt));
-    // F06: residents who came through Hostelzy are added within 3 days of
+    // F06: residents who came through Ghonslo are added within 3 days of
     // moving in. Later counts as a Fair Play signal (F07).
     final late = m != null ? ((now - joinAt) / 86400000).floor() : 0;
     final lateDays = late > addWithinDays ? late : 0;
     if (lateDays > 0) {
       final id = 'FP-0${143 + cases.length - AppState.seedCaseCount}';
       cases = [
-        FairCase(openedAt: DateTime.now().millisecondsSinceEpoch, id: id, hid: ownHid, title: '$name added $lateDays days after moving in', signal: 'Hostelzy resident (${m!.ref}) added after the 3-day limit', status: 'new', resident: bed, events: [CaseEvent(dayMon(DateTime.fromMillisecondsSinceEpoch(m.at)), 'On Hostelzy', 'Tenant ${m.what}'), CaseEvent(joined, 'Moved in', 'Bed $bed'), CaseEvent(dayMon(appToday), 'Added by the owner', '$lateDays days later', flag: true)]),
+        FairCase(openedAt: DateTime.now().millisecondsSinceEpoch, id: id, hid: ownHid, title: '$name added $lateDays days after moving in', signal: 'Ghonslo resident (${m!.ref}) added after the 3-day limit', status: 'new', resident: bed, events: [CaseEvent(dayMon(DateTime.fromMillisecondsSinceEpoch(m.at)), 'On Ghonslo', 'Tenant ${m.what}'), CaseEvent(joined, 'Moved in', 'Bed $bed'), CaseEvent(dayMon(appToday), 'Added by the owner', '$lateDays days later', flag: true)]),
         ...cases,
       ];
     }
-    return Resident(name: name, bed: bed, amt: amt, status: 'Paid', note: 'Paid at move-in', phone: phone, via: m != null ? 'hz' : before ? 'before' : 'direct', since: confirmed ? 'Joined $joined' : 'Added today', ref: m != null && m.ref.startsWith('HZ-') ? m.ref : null, confirmed: confirmed, advance: adv, joinAt: joinAt, lateDays: lateDays, paidOn: DateTime.fromMillisecondsSinceEpoch(joinAt));
+    return Resident(name: name, bed: bed, amt: amt, status: 'Paid', note: 'Paid at move-in', phone: phone, via: m != null ? 'hz' : before ? 'before' : 'direct', since: confirmed ? 'Joined $joined' : 'Added today', ref: m != null && (m.ref.startsWith('GN-') || m.ref.startsWith('HZ-')) ? m.ref : null, confirmed: confirmed, advance: adv, joinAt: joinAt, lateDays: lateDays, paidOn: DateTime.fromMillisecondsSinceEpoch(joinAt));
   }
 
   /// F29 Part 1 (S40): Notify: a short note pushed to one resident's phone.
@@ -76,7 +76,7 @@ extension ResidentsActions on AppState {
     });
   }
 
-  /// Sends the note as a Hostelzy notification (`notify_resident` on the
+  /// Sends the note as a Ghonslo notification (`notify_resident` on the
   /// server). Sample data has no server: the note goes nowhere, and the demo
   /// says it was sent like its other sample actions. Until the server has the
   /// function, the owner is told to use WhatsApp instead.
@@ -327,7 +327,7 @@ extension ResidentsActions on AppState {
 
   /// F04: the HZ code a booking of the selected bed will get (the tenant's
   /// enquiry code for this hostel and bed, if they already have one).
-  String get peekRef => enquiries.where((x) => x.hid == hid && x.bed == bed && x.phone == myPhone).firstOrNull?.ref ?? 'HZ-$_nextRef';
+  String get peekRef => enquiries.where((x) => x.hid == hid && x.bed == bed && x.phone == myPhone).firstOrNull?.ref ?? 'GN-$_nextRef';
 
   /// Perks locked into a booking, as shown on the locked-deal card.
   List<String> lockedPerks(DealQuote q, Hostel h) => dealPerks(q, h.terms.noticeDays);
@@ -354,8 +354,8 @@ extension ResidentsActions on AppState {
     String? ref;
     if (opt == 'book') {
       // Demo build only (on the server the hold carries its own code): the
-      // booking goes on the owner's Hostelzy list so F06 matching sees it.
-      final e = Enquiry(ref: 'HZ-${_nextRef++}', name: meName.isEmpty ? 'Hostelzy user' : meName, phone: myPhone, hid: hid, bed: b.id, at: DateTime.now().millisecondsSinceEpoch, from: 'Book · Pay advance', msg: 'Booked bed ${b.id} with the advance.');
+      // booking goes on the owner's Ghonslo list so F06 matching sees it.
+      final e = Enquiry(ref: 'GN-${_nextRef++}', name: meName.isEmpty ? 'Ghonslo user' : meName, phone: myPhone, hid: hid, bed: b.id, at: DateTime.now().millisecondsSinceEpoch, from: 'Book · Pay advance', msg: 'Booked bed ${b.id} with the advance.');
       enquiries = [e, ...enquiries];
       ref = e.ref;
     }
@@ -385,7 +385,7 @@ extension ResidentsActions on AppState {
 
   /// S2: the owner adds a resident (or a booking) on the server; the list,
   /// the bed and any Fair Play case come back from it.
-  /// F24 #18: the owner may mark "Lived here before Hostelzy" only while the
+  /// F24 #18: the owner may mark "Lived here before Ghonslo" only while the
   /// hostel isn't live yet (the server checks the same).
   bool get canMarkBefore => !hostelById(ownHid).live;
 
@@ -400,9 +400,9 @@ extension ResidentsActions on AppState {
       res = await data.addStay(hid: ownHid, bedKey: b!.key, name: name, phone: phone, rent: rent, advance: advance, joinedOn: joinedOn, before: before);
     } catch (e) {
       debugPrint('add stay: $e');
-      // F24 #18: the server's reason when "before Hostelzy" isn't allowed.
-      toastMsg('$e'.contains('joined before Hostelzy')
-          ? 'Live hostel: ask the Hostelzy team'
+      // F24 #18: the server's reason when "before Ghonslo" isn't allowed.
+      toastMsg('$e'.contains('joined before Ghonslo')
+          ? 'Live hostel: ask the Ghonslo team'
           : 'Couldn’t save. Check your internet.');
       return false;
     }
@@ -417,7 +417,7 @@ extension ResidentsActions on AppState {
         ? 'Added · ${res.lateDays} days late · Fair Play check'
         : booking
         ? 'Booked bed $bedLabel'
-        : 'Added${res.via == 'hz' ? ' · came through Hostelzy' : res.via == 'before' ? ' · joined before Hostelzy' : ''} · waits for $first’s invite');
+        : 'Added${res.via == 'hz' ? ' · came through Ghonslo' : res.via == 'before' ? ' · joined before Ghonslo' : ''} · waits for $first’s invite');
     return true;
   }
 

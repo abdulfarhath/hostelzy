@@ -6,10 +6,10 @@ import '../../ui/common.dart';
 import '../../ui/kit.dart';
 import '../amenities/amenities_screens.dart';
 
-// Hostelzy team mode (Settings → Hostelzy team) and the owner's list of room
+// Ghonslo team mode (Settings → Ghonslo team) and the owner's list of room
 // layouts (Manage → Layouts).
 
-/// Team access (B7): Hostelzy team Google accounts only.
+/// Team access (B7): Ghonslo team Google accounts only.
 class TeamSheet extends StatelessWidget {
   const TeamSheet({super.key});
   @override
@@ -22,7 +22,7 @@ class TeamSheet extends StatelessWidget {
         gap: 12,
         children: [
           if (a == null)
-            const T('Sign in with your Hostelzy team Google account, then come back here.', s: 14, w: 600, lh: 1.45)
+            const T('Sign in with your Ghonslo team Google account, then come back here.', s: 14, w: 600, lh: 1.45)
           else ...[
             T('Signed in as ${a.email}', s: 14, w: 600),
             Cta(s.teamChecking ? 'Checking…' : 'Open team tools', icon: 'lock', height: 54, px: 16, fs: 15, onTap: s.checkTeam),
@@ -33,7 +33,7 @@ class TeamSheet extends StatelessWidget {
   }
 }
 
-/// Team home: every Hostelzy team tool in one place.
+/// Team home: every Ghonslo team tool in one place.
 class TeamHomeScreen extends StatelessWidget {
   const TeamHomeScreen({super.key});
   @override
@@ -59,7 +59,7 @@ class TeamHomeScreen extends StatelessWidget {
           padding: const EdgeInsets.fromLTRB(16, 12, 16, 14),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
-            children: [BackBtn(onTap: s.back), const SizedBox(width: 12), Expanded(child: PageHead(kicker: AppState.samples && !s.onServer ? 'Team tools · sample data' : 'Team tools', title: 'Hostelzy team', size: 28))],
+            children: [BackBtn(onTap: s.back), const SizedBox(width: 12), Expanded(child: PageHead(kicker: AppState.samples && !s.onServer ? 'Team tools · sample data' : 'Team tools', title: 'Ghonslo team', size: 28))],
           ),
         ),
         Expanded(
@@ -129,7 +129,7 @@ class OwnerLayoutsScreen extends StatelessWidget {
 
     ({String label, Color bg, Color fg}) state(int n) {
       final l = s.layoutOf(h.id, n);
-      // F24: an "Ask Hostelzy to draw it" request, or its drawing back.
+      // F24: an "Ask Ghonslo to draw it" request, or its drawing back.
       final q = s.shapeReqFor(h.id, n);
       if (q != null) return q.status == 'sent' ? (label: 'Drawn · publish it', bg: p.tx, fg: p.bg) : (label: 'Help requested', bg: p.ab, fg: p.ad);
       if (l == null) return (label: 'No layout', bg: p.ab, fg: p.ad);
@@ -142,7 +142,7 @@ class OwnerLayoutsScreen extends StatelessWidget {
       final l = s.layoutOf(h.id, r.n);
       // F13 S4, F24 4a: residents' 30-day reviews say the layout is wrong.
       if (l != null && l.disputes > 0) return 'Residents say this layout is wrong';
-      final note = l == null ? '' : (l.pending ? ' · Hostelzy drew a new version' : (kind(r.n) == 'draft' ? ' · changes not published' : ' · edited ${l.drawn}'));
+      final note = l == null ? '' : (l.pending ? ' · Ghonslo drew a new version' : (kind(r.n) == 'draft' ? ' · changes not published' : ' · edited ${l.drawn}'));
       return '${r.share} sharing · ${r.type}$note';
     }
 

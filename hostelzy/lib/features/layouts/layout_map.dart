@@ -10,7 +10,7 @@ import '../amenities/amenities_screens.dart';
 
 // F12 room layouts: the tenant Room tab (board 1), compare two beds (2), the
 // special states (3), the owner's approve screen (4) and request sheet (5),
-// and the Hostelzy admin editor (6, one column on the phone).
+// and the Ghonslo admin editor (6, one column on the phone).
 
 /// Draws a room on a 1-ft grid: walls, washroom (hatched), window (bar),
 /// door (gap), AC airflow (stripes) and fan reach (dashed circles). Layers

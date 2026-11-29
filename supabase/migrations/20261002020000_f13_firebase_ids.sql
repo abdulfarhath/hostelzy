@@ -1,4 +1,4 @@
--- Hostelzy F13 · schema + Row Level Security, v2: sign-in with Firebase
+-- Ghonslo F13 · schema + Row Level Security, v2: sign-in with Firebase
 -- (Google), so user ids are Firebase uids (text). This file stands alone:
 -- it first removes the v1 tables (no real data existed yet) and builds
 -- everything again. Paste it into the Supabase SQL editor and press Run.
@@ -10,7 +10,7 @@
 --                          stays, complaints, requests, reports; published
 --                          room layouts (women's PGs: not for anonymous users)
 --   owner / manager        + everything about their own hostels
---   Hostelzy team          everything. "Team" is the `team: true` Firebase custom
+--   Ghonslo team          everything. "Team" is the `team: true` Firebase custom
 --                          claim, which only the Firebase Admin SDK can set.
 --                          It never comes from the app.
 --
@@ -20,7 +20,7 @@
 -- Rules the database enforces, not just the app (DECISIONS "No fake
 -- behaviour"): a tenant can never mark their own payment paid; only the
 -- hostel's owner or manager confirms it. An owner can never mark their own
--- Hostelzy invoice paid. Reviews need a stay at that hostel.
+-- Ghonslo invoice paid. Reviews need a stay at that hostel.
 -- The last block refuses to finish if any table is missing RLS.
 
 -- ---------------------------------------------------------------- remove v1
@@ -39,7 +39,7 @@ drop function if exists public.handle_new_user(), public.is_team(), public.is_ve
 -- ---------------------------------------------------------------- helpers
 
 -- The signed-in user: the Firebase uid (text, not a uuid), and only for
--- tokens from Hostelzy's own Firebase project.
+-- tokens from Ghonslo's own Firebase project.
 create or replace function public.uid() returns text
 language sql stable security definer set search_path = ''
 as $$
@@ -48,7 +48,7 @@ as $$
          then nullif(auth.jwt() ->> 'sub', '') end
 $$;
 
--- Hostelzy team: the `team: true` custom claim, which only the Firebase Admin
+-- Ghonslo team: the `team: true` custom claim, which only the Firebase Admin
 -- SDK (server side, the founder's service account) can set. Never the app.
 create or replace function public.is_team() returns boolean
 language sql stable security definer set search_path = ''
@@ -68,7 +68,7 @@ create table public.profiles (
   email text,
   name text not null default '',
   role text not null default 'tenant' check (role in ('tenant', 'resident', 'owner')),
-  member boolean not null default false,          -- F09 Hostelzy Member
+  member boolean not null default false,          -- F09 Ghonslo Member
   ref_code text unique,                           -- F09 referral code
   created_at timestamptz not null default now()
 );
@@ -353,14 +353,14 @@ create table public.fair_cases (
   created_at timestamptz not null default now()
 );
 
--- Owners only add their reply; the Hostelzy team decides.
+-- Owners only add their reply; the Ghonslo team decides.
 create or replace function public.guard_case() returns trigger
 language plpgsql security definer set search_path = ''
 as $$
 begin
   if public.is_team() then return new; end if;
   if (to_jsonb(new) - 'owner_reply') <> (to_jsonb(old) - 'owner_reply') then
-    raise exception 'owners can only reply; the Hostelzy team decides';
+    raise exception 'owners can only reply; the Ghonslo team decides';
   end if;
   return new;
 end $$;
@@ -398,14 +398,14 @@ create table public.invoices (
   created_at timestamptz not null default now()
 );
 
--- Owners send the UTR; only the Hostelzy team marks an invoice paid.
+-- Owners send the UTR; only the Ghonslo team marks an invoice paid.
 create or replace function public.guard_invoice() returns trigger
 language plpgsql security definer set search_path = ''
 as $$
 begin
   if public.is_team() then return new; end if;
   if (to_jsonb(new) - 'utr' - 'status') <> (to_jsonb(old) - 'utr' - 'status') or new.status not in ('due', 'checking') then
-    raise exception 'only the Hostelzy team confirms an invoice';
+    raise exception 'only the Ghonslo team confirms an invoice';
   end if;
   return new;
 end $$;
@@ -517,7 +517,7 @@ begin
   if public.is_team() then return new; end if;
   if new.id <> old.id or new.slug <> old.slug or new.status <> old.status or new.gender <> old.gender
      or new.lat is distinct from old.lat or new.lng is distinct from old.lng then
-    raise exception 'ask the Hostelzy team to change this';
+    raise exception 'ask the Ghonslo team to change this';
   end if;
   return new;
 end $$;

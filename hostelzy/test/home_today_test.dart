@@ -194,7 +194,7 @@ void main() {
     expect(s.moreTab, 'residents');
     // Owner words: where a resident came from.
     expect(find.textContaining('Came from the app'), findsWidgets);
-    expect(find.textContaining('Via Hostelzy'), findsNothing);
+    expect(find.textContaining('Via Ghonslo'), findsNothing);
     await _tap(tester, find.byKey(const ValueKey('manageBack')));
     expect(s.moreTab, 'home');
     await _tap(tester, find.byKey(const ValueKey('manage-Reviews and ranking')));

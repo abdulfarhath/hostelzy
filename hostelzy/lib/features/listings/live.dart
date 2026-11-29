@@ -243,7 +243,7 @@ FairCase caseFromRow(Map<String, dynamic> r) {
 /// (their own entries, and owner credits for hostels they run).
 Rewards rewardsFrom(Map<String, dynamic>? p, List<Map<String, dynamic>> ledger, {String? me}) {
   final mine = [for (final e in ledger) if (e['user_id'] == me) e];
-  final since = p?['member_since'] == null ? '' : 'Since ${dayMon(DateTime.parse(p!['member_since'] as String).toLocal())} · first stay via Hostelzy';
+  final since = p?['member_since'] == null ? '' : 'Since ${dayMon(DateTime.parse(p!['member_since'] as String).toLocal())} · first stay via Ghonslo';
   return (
     member: p?['member'] as bool? ?? false,
     since: since,

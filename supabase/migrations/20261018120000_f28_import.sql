@@ -123,7 +123,7 @@ drop policy if exists "hz team reads self-list" on storage.objects;
 create policy "hz team reads self-list" on storage.objects for select
   using (bucket_id = 'self-list' and public.is_team());
 
--- "List your PG on Hostelzy, free": p = {hostel_name, name, phone, area,
+-- "List your PG on Ghonslo, free": p = {hostel_name, name, phone, area,
 -- rent_min, rent_max, gender, food, photos[]}. Anonymous; at most 3 a day per
 -- phone. Makes a draft (source 'web') unless a hostel with the same name in
 -- the same area already exists, then the request points at that one. Returns
@@ -186,9 +186,9 @@ language plpgsql security definer set search_path = ''
 as $$
 declare st text;
 begin
-  if not public.is_team() then raise exception 'only the Hostelzy team lists hostels'; end if;
+  if not public.is_team() then raise exception 'only the Ghonslo team lists hostels'; end if;
   select status into st from public.hostels where id = p_id and removed_at is null;
-  if st is null then raise exception 'that hostel isn''t on Hostelzy'; end if;
+  if st is null then raise exception 'that hostel isn''t on Ghonslo'; end if;
   if st = 'live' then raise exception 'this hostel is already verified'; end if;
   if p_rent_min is null or p_rent_max is null or p_rent_min < 1000 or p_rent_max < p_rent_min or p_rent_max > 100000 then raise exception 'add the expected rent range'; end if;
   if p_gender is null or p_gender not in ('Men', 'Women', 'Co-living') then raise exception 'pick Men, Women or Co-living'; end if;
@@ -209,9 +209,9 @@ language plpgsql security definer set search_path = ''
 as $$
 declare st text;
 begin
-  if not public.is_team() then raise exception 'only the Hostelzy team removes hostels'; end if;
+  if not public.is_team() then raise exception 'only the Ghonslo team removes hostels'; end if;
   select status into st from public.hostels where id = p_id;
-  if st is null then raise exception 'that hostel isn''t on Hostelzy'; end if;
+  if st is null then raise exception 'that hostel isn''t on Ghonslo'; end if;
   if st = 'live' then raise exception 'this hostel is verified: pause it in Hostels'; end if;
   update public.hostels set status = 'draft', removed_at = now(), call_after = null where id = p_id;
   update public.self_list_requests set status = 'done' where hostel_id = p_id and status = 'new';
@@ -224,7 +224,7 @@ create or replace function public.call_later(p_id uuid) returns void
 language plpgsql security definer set search_path = ''
 as $$
 begin
-  if not public.is_team() then raise exception 'only the Hostelzy team'; end if;
+  if not public.is_team() then raise exception 'only the Ghonslo team'; end if;
   update public.hostels set call_after = now() + interval '3 days' where id = p_id and status = 'draft';
 end $$;
 revoke execute on function public.call_later(uuid) from public, anon;
@@ -235,7 +235,7 @@ create or replace function public.rent_confirmed(p_id uuid) returns void
 language plpgsql security definer set search_path = ''
 as $$
 begin
-  if not public.is_team() then raise exception 'only the Hostelzy team confirms rents'; end if;
+  if not public.is_team() then raise exception 'only the Ghonslo team confirms rents'; end if;
   if not exists (select 1 from public.hostels where id = p_id and status = 'listed' and rent_min is not null) then
     raise exception 'that hostel isn''t listed with a rent';
   end if;

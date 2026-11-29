@@ -162,7 +162,7 @@ class OwnerPhotosScreen extends StatelessWidget {
                     lh: 1.45,
                     child: const Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [Padding(padding: EdgeInsets.only(top: 1), child: Ic('camera', size: 16)), SizedBox(width: 8), Expanded(child: T('Daylight, from the door, whole room in view. Blurry or dark photos get retaken on the Hostelzy visit. No people’s faces.'))],
+                      children: [Padding(padding: EdgeInsets.only(top: 1), child: Ic('camera', size: 16)), SizedBox(width: 8), Expanded(child: T('Daylight, from the door, whole room in view. Blurry or dark photos get retaken on the Ghonslo visit. No people’s faces.'))],
                     ),
                   ),
                 ),

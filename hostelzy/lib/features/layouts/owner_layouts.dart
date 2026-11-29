@@ -4,7 +4,7 @@ part of '../../state.dart';
 mixin _OwnerLayoutsData {
 
   /// DECISIONS 2026-10-02: owners edit and publish their own layouts; the
-  /// Hostelzy team can still draw one for them. True while the owner edits.
+  /// Ghonslo team can still draw one for them. True while the owner edits.
   bool edOwner = false;
 
   /// Room layouts list filter: all | live | draft | none.
@@ -20,7 +20,7 @@ mixin _OwnerLayoutsData {
 extension OwnerLayoutsActions on AppState {
 
   /// Owner taps a room: its layout, or "Create a layout" when it has none.
-  /// F24: a room Hostelzy is drawing opens its status ([create]: draw anyway).
+  /// F24: a room Ghonslo is drawing opens its status ([create]: draw anyway).
   void ownerLayout(int n, {bool create = false}) {
     if (layoutOf(ownHid, n) != null || (!create && shapeReqFor(ownHid, n) != null)) return openLayout(n);
     final r = rooms[ownHid]!.firstWhere((x) => x.n == n);

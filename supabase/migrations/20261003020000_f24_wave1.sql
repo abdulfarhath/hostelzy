@@ -14,7 +14,7 @@
 --   fair_cases.tenant_photo / owner_photo, bucket `case-photos`, case_photo():
 --       the tenant's proof (attached by the team) and the owner's photo with
 --       their reply. Private: the hostel's staff and the team.
--- The ₹ per unit is the owner's own number, not a Hostelzy amount.
+-- The ₹ per unit is the owner's own number, not a Ghonslo amount.
 -- Safe to run again.
 
 -- ================================================================ electricity by meter
@@ -72,7 +72,7 @@ begin
     if amt is not null and amt is distinct from old_each then
       insert into public.push_outbox (user_id, title, body, data)
       select s.user_id, 'Electricity for ' || to_char(m, 'FMMonth') || ': ₹' || amt,
-        u || ' units ÷ ' || ppl || ' · ₹' || trim(to_char(p_rate, 'FM999990.##')) || '/unit. It’s on your rent in Hostelzy.', '{"screen":"rPay"}'::jsonb
+        u || ' units ÷ ' || ppl || ' · ₹' || trim(to_char(p_rate, 'FM999990.##')) || '/unit. It’s on your rent in Ghonslo.', '{"screen":"rPay"}'::jsonb
       from public.stays s join public.beds b on b.id = s.bed_id
       where b.room_id = rm.id and s.left_on is null and s.user_id is not null and s.confirmed;
     end if;

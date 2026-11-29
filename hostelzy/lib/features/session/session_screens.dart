@@ -123,7 +123,7 @@ class LoginScreen extends StatelessWidget {
     final s = AppScope.of(context);
     final p = PalScope.of(context);
     final (title, sub) = switch (s.afterSignIn) {
-      'owner' => ('Sign in to list your PG', 'So the Hostelzy team knows who to call. No passwords, no codes.'),
+      'owner' => ('Sign in to list your PG', 'So the Ghonslo team knows who to call. No passwords, no codes.'),
       'resident' => ('Sign in to join your PG', 'So your owner knows it’s you. No passwords, no codes.'),
       'book' || 'hold' => ('Sign in to hold a bed', 'So owners know who’s coming. No passwords, no codes.'),
       _ => ('Sign in', 'With your Google account. No passwords, no codes.'),
@@ -364,7 +364,7 @@ class RoleScreen extends StatelessWidget {
 
 /// F18: roles that need someone else first (design "Real app v2":
 /// ResidentGate, OwnerGate). Residents are added by their owner; owners are
-/// set up in person by the Hostelzy team. Never sample data instead.
+/// set up in person by the Ghonslo team. Never sample data instead.
 class RoleGateScreen extends StatelessWidget {
   const RoleGateScreen({super.key});
   @override
@@ -394,15 +394,15 @@ class RoleGateScreen extends StatelessWidget {
           ],
         ),
       ];
-      // F24: an owner who got a sign-in link from the Hostelzy team.
+      // F24: an owner who got a sign-in link from the Ghonslo team.
       if (s.pendingInvite?.startsWith('OWN-') ?? false) {
         body.insert(0, Container(
           key: const ValueKey('ownerJoin'),
           padding: const EdgeInsets.all(12),
           decoration: box(w: 2, c: p.tx),
           child: VGap(gap: 8, children: [
-            const T('Your owner link from Hostelzy', w: 800, s: 15),
-            Cta(s.joining ? 'Linking…' : 'Run my PG on Hostelzy', key: const ValueKey('ownerJoinGo'), height: 50, px: 14, fs: 15, onTap: s.joinInvite),
+            const T('Your owner link from Ghonslo', w: 800, s: 15),
+            Cta(s.joining ? 'Linking…' : 'Run my PG on Ghonslo', key: const ValueKey('ownerJoinGo'), height: 50, px: 14, fs: 15, onTap: s.joinInvite),
           ]),
         ));
       }
@@ -421,14 +421,14 @@ class RoleGateScreen extends StatelessWidget {
       ));
       foot = [
         Cta('Request a visit', onTap: s.requestVisit, height: 54, px: 16, fs: 15),
-        OutlineCta('WhatsApp Hostelzy', icon: 'msg', onTap: () => s.whatsapp(supportWhatsApp, 'Hi Hostelzy, I run a PG and want to list it.')),
+        OutlineCta('WhatsApp Ghonslo', icon: 'msg', onTap: () => s.whatsapp(supportWhatsApp, 'Hi Ghonslo, I run a PG and want to list it.')),
       ];
     } else {
       final num = s.phone.length == 10 ? '+91 ${phoneSpaced(s.phone)}' : null;
       final code = s.inviteDraft.isEmpty ? s.pendingInvite ?? '' : s.inviteDraft;
       final mgr = code.toUpperCase().startsWith('MGR');
       body = [
-        T('Your owner gives you a code, or scan the Hostelzy poster at your PG.', s: 15, c: p.mu, lh: 1.5),
+        T('Your owner gives you a code, or scan the Ghonslo poster at your PG.', s: 15, c: p.mu, lh: 1.5),
         // C: type the code (filled in when the invite link opened the app).
         Row(
           children: [
@@ -449,7 +449,7 @@ class RoleGateScreen extends StatelessWidget {
             children: [
               const T('No code?', w: 800, s: 14),
               T(num == null ? 'Ask your owner to add you with your mobile number. Add it in Settings first.' : 'Ask your owner to add you with $num.', s: 14, c: p.mu, lh: 1.4),
-              Cta('Send my number on WhatsApp', icon: 'msg', height: 46, px: 16, fs: 14, bg: p.tx, fg: p.bg, onTap: () => s.whatsapp('', 'Hi, please add me as a resident on Hostelzy. My number is ${num ?? ''}${s.meName.isEmpty ? '' : ' (${s.meName})'}.')),
+              Cta('Send my number on WhatsApp', icon: 'msg', height: 46, px: 16, fs: 14, bg: p.tx, fg: p.bg, onTap: () => s.whatsapp('', 'Hi, please add me as a resident on Ghonslo. My number is ${num ?? ''}${s.meName.isEmpty ? '' : ' (${s.meName})'}.')),
             ],
           ),
         ),
@@ -504,7 +504,7 @@ class CameraSheet extends StatelessWidget {
       child: VGap(
         gap: 12,
         children: [
-          T('Only to read the QR on your PG’s Hostelzy poster. Nothing is recorded or saved, and nobody sees your camera.', s: 15, c: p.mu, lh: 1.5),
+          T('Only to read the QR on your PG’s Ghonslo poster. Nothing is recorded or saved, and nobody sees your camera.', s: 15, c: p.mu, lh: 1.5),
           Tap(
             key: const ValueKey('allowCamera'),
             onTap: s.allowCamera,
@@ -543,7 +543,7 @@ class ScanScreen extends StatelessWidget {
         gap: 8,
         children: [
           Ic('lock', size: 24, color: p.tx),
-          T(denied ? 'The camera is off for Hostelzy' : 'The camera didn’t start', w: 800, s: 17, align: TextAlign.center),
+          T(denied ? 'The camera is off for Ghonslo' : 'The camera didn’t start', w: 800, s: 17, align: TextAlign.center),
           if (denied) T('Camera blocked in your phone’s Settings', s: 13, c: p.mu, lh: 1.45, align: TextAlign.center),
         ],
       ),
@@ -573,7 +573,7 @@ class ScanScreen extends StatelessWidget {
                       child: s.scanner.view(s.scannedQr, error),
                     ),
                   ),
-                  T('Point it at the QR on the Hostelzy poster at your PG. The code fills in by itself and your owner gets the request.', s: 14, c: p.mu, lh: 1.5),
+                  T('Point it at the QR on the Ghonslo poster at your PG. The code fills in by itself and your owner gets the request.', s: 14, c: p.mu, lh: 1.5),
                 ],
               ),
             ),

@@ -163,7 +163,7 @@ class _HostelzyAppState extends State<HostelzyApp> with WidgetsBindingObserver {
   Widget build(BuildContext context) {
     return MaterialApp.router(
       routerConfig: router,
-      title: 'Hostelzy',
+      title: 'Ghonslo',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         fontFamily: 'Archivo',

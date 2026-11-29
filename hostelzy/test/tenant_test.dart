@@ -124,7 +124,7 @@ void main() {
     // F26 #7: WhatsApp opens straight away with a ready message (no enquiry sheet).
     await _tap(tester, find.text('Tell Srinivas on WhatsApp'));
     expect(s.sheet, isNull);
-    expect(Uri.decodeFull(s.lastLink.toString()), contains('I held bed ${h.bed} at Anjani Residency on Hostelzy.'));
+    expect(Uri.decodeFull(s.lastLink.toString()), contains('I held bed ${h.bed} at Anjani Residency on Ghonslo.'));
 
     // Owner confirms: still held, now with "owner confirmed".
     s.setHold(h.id, 'confirmed');
@@ -156,7 +156,7 @@ void main() {
     expect(b.sheet, 'payAdv');
     expect(find.text('Pay to Srinivas'), findsOneWidget);
     expect(find.text('Pay with a UPI app'), findsOneWidget);
-    expect(find.text('Hostelzy never holds your money. It goes straight to the owner.'), findsNothing); // F31
+    expect(find.text('Ghonslo never holds your money. It goes straight to the owner.'), findsNothing); // F31
     b.update(() => b.sheet = null);
     await tester.pump();
     expect(find.text('PAY TO BOOK'), findsOneWidget);

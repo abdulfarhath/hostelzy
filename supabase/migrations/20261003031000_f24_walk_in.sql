@@ -2,7 +2,7 @@
 --   hold_walk_in(bed) → when it ends
 --       The hostel's staff (or the team) keep a free (or free-soon) bed for
 --       someone who walked in. The bed shows as held to every tenant, so
---       nobody can hold it on Hostelzy meanwhile. Like a free hold it ends
+--       nobody can hold it on Ghonslo meanwhile. Like a free hold it ends
 --       after 1 hour (DECISIONS F04) and the bed goes back to what it was.
 --   release_walk_in(bed)  the same people end it early.
 --   expire_walk_ins()     the server ends them; every minute with pg_cron,
@@ -33,7 +33,7 @@ declare b record; until timestamptz := now() + interval '1 hour';
 begin
   if public.uid() is null then raise exception 'sign in first'; end if;
   select x.id, x.hostel_id, x.state into b from public.beds x where x.id = p_bed;
-  if b.id is null then raise exception 'that bed isn''t on Hostelzy'; end if;
+  if b.id is null then raise exception 'that bed isn''t on Ghonslo'; end if;
   if not (public.is_staff(b.hostel_id) or public.is_team()) then raise exception 'only this hostel''s owner or manager can hold a bed for a walk-in'; end if;
   perform public.expire_walk_ins();
   update public.beds set state = 'held', walk_in_before = state, walk_in_until = until
@@ -50,7 +50,7 @@ declare b record;
 begin
   if public.uid() is null then raise exception 'sign in first'; end if;
   select x.id, x.hostel_id, x.walk_in_until into b from public.beds x where x.id = p_bed;
-  if b.id is null then raise exception 'that bed isn''t on Hostelzy'; end if;
+  if b.id is null then raise exception 'that bed isn''t on Ghonslo'; end if;
   if not (public.is_staff(b.hostel_id) or public.is_team()) then raise exception 'only this hostel''s owner or manager can release it'; end if;
   update public.beds set state = coalesce(walk_in_before, 'free'), walk_in_until = null, walk_in_before = null
   where id = p_bed and walk_in_until is not null and state = 'held';

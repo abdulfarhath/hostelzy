@@ -70,7 +70,7 @@ select test.act('authenticated', 'fb-w2-owner');
 select test.fails($$select public.hold_walk_in('a3200000-0000-0000-0000-000000000002')$$, 'isn''t free');
 select test.eq((public.hold_walk_in('a3200000-0000-0000-0000-000000000001') > now() + interval '59 minutes')::text, 'true');
 select test.fails($$select public.hold_walk_in('a3200000-0000-0000-0000-000000000001')$$, 'isn''t free');
--- tenants see it held and can't hold it on Hostelzy
+-- tenants see it held and can't hold it on Ghonslo
 select test.act('authenticated', 'fb-w2-tenant');
 select test.eq((select state from public.beds where id = 'a3200000-0000-0000-0000-000000000001'), 'held');
 select test.fails($$insert into public.holds (hostel_id, bed_id, opt) values ('a3000000-0000-0000-0000-000000000001', 'a3200000-0000-0000-0000-000000000001', 'free')$$, 'not free');
@@ -115,7 +115,7 @@ select test.eq((select string_agg(user_id || ':' || kind, ' ') from public.push_
 delete from public.push_outbox;
 update public.beds set state = 'held' where id = 'a3200000-0000-0000-0000-000000000001';
 update public.beds set state = 'free' where id = 'a3200000-0000-0000-0000-000000000001';
-select test.eq((select string_agg(user_id || ' · ' || title || ' · ' || body, ' | ') from public.push_outbox where kind = 'beds'), 'fb-w2-hunter · A bed is free in Ameerpet · Wave Two PG: bed 204-A is free now. Hold it free for 1 hour on Hostelzy.');
+select test.eq((select string_agg(user_id || ' · ' || title || ' · ' || body, ' | ') from public.push_outbox where kind = 'beds'), 'fb-w2-hunter · A bed is free in Ameerpet · Wave Two PG: bed 204-A is free now. Hold it free for 1 hour on Ghonslo.');
 -- at most one a day
 update public.beds set state = 'free' where id = 'a3200000-0000-0000-0000-000000000003';
 select test.rows($$select count(*) from public.push_outbox where kind = 'beds'$$, 1);
@@ -132,8 +132,8 @@ select test.fails($$update public.profiles set searched_areas = '{a,b,c,d,e,f}' 
 
 -- ================================================================ 29. team
 select test.act('authenticated', 'fb-w2-owner');
-select test.fails($$select public.team_hello()$$, 'for the Hostelzy team only');
-select test.fails($$select * from public.team_tracker()$$, 'for the Hostelzy team only');
+select test.fails($$select public.team_hello()$$, 'for the Ghonslo team only');
+select test.fails($$select * from public.team_tracker()$$, 'for the Ghonslo team only');
 select test.rows($$select count(*) from public.team_members$$, 0);
 reset role;
 insert into public.profiles (id, name, email, phone) values ('fb-w2-founder', 'Farhath', 'f@example.com', '9059790014'), ('fb-w2-helper', 'Sana', 's@example.com', '98480 22338');

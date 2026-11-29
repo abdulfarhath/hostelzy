@@ -84,7 +84,7 @@ class BedSheet extends StatelessWidget {
         KV('Rent', '${fmt(r.rent)} a month', keyWidth: 110),
         if (res != null) KV('Since', [res.since.replaceFirst('Joined ', '').replaceFirst('Added ', ''), ?via].join(' · '), keyWidth: 110),
         KV('Advance', '${fmt(terms.advance)} · ${fmt(terms.maintenance)} kept on exit', keyWidth: 110),
-        if (deal != null) KV('Hostelzy deal', 'Price fixed · ${deal.join(' · ')}', keyWidth: 110),
+        if (deal != null) KV('Ghonslo deal', 'Price fixed · ${deal.join(' · ')}', keyWidth: 110),
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 14, 16, 4),
           child: VGap(

@@ -9,7 +9,7 @@ import '../../ui/kit.dart';
 // F30: the sign-in wall after 3 verified hostel pages (T34).
 
 /// F30 (T34 `signInWall`): shown instead of the hostel page when a guest
-/// opens their 4th verified hostel on this phone. The Hostelzy mark, the
+/// opens their 4th verified hostel on this phone. The Ghonslo mark, the
 /// title with the live verified count, the 3 hostels already opened, red
 /// **Continue with Google** (the sample sign-in path in builds without
 /// Google), **Not now** back to Explore. No helper lines (F31 Rule A).
@@ -128,7 +128,7 @@ class WhereScreen extends StatelessWidget {
                   }(),
                 if (hostels.isNotEmpty) group('Hostels'),
                 for (final h in browsable) row('home', h.name, '${h.gender} · ${h.area}', () => s.pickWhereHostel(h.id), key: ValueKey('hostel-${h.id}')),
-                if (lms.isEmpty && areas.isEmpty && hostels.isEmpty) Padding(padding: const EdgeInsets.all(16), child: T('Nothing called “${s.whereQ.trim()}” on Hostelzy yet.', s: 14, c: p.mu)),
+                if (lms.isEmpty && areas.isEmpty && hostels.isEmpty) Padding(padding: const EdgeInsets.all(16), child: T('Nothing called “${s.whereQ.trim()}” on Ghonslo yet.', s: 14, c: p.mu)),
               ],
             ),
           ),
@@ -153,7 +153,7 @@ class SignInSheet extends StatelessWidget {
         children: [
           T(switch (s.afterSignIn) {
             'verify' => 'So we know who to tell. We ask only once.',
-            'claim' => 'So the Hostelzy team knows who to call. We ask only once.',
+            'claim' => 'So the Ghonslo team knows who to call. We ask only once.',
             'add' => 'So we know who added it and who to pay. We ask only once.',
             'join' => 'So your owner knows it’s you. We ask only once.',
             _ => 'So $owner knows who’s coming. We ask only once.',

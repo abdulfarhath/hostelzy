@@ -60,7 +60,7 @@ class RefundSheet extends StatelessWidget {
             ],
           ),
           Cta('Mark ${fmt(r.amt)} refunded', key: const ValueKey('refundGo'), icon: 'check', height: 54, px: 16, fs: 15, opacity: ok ? 1 : .4, onTap: s.sendRefund),
-          T('$first confirms in the app. If they say it didn’t come, Hostelzy asks you for this UPI reference. Due by ${dayMon(r.due)}, 7 days after they left.${late ? ' It’s late now.' : ''}', s: 13, c: late ? p.ad : p.mu, lh: 1.45),
+          T('$first confirms in the app. If they say it didn’t come, Ghonslo asks you for this UPI reference. Due by ${dayMon(r.due)}, 7 days after they left.${late ? ' It’s late now.' : ''}', s: 13, c: late ? p.ad : p.mu, lh: 1.45),
         ],
       ),
     );

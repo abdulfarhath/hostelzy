@@ -68,7 +68,7 @@ void main() {
     expect(s.moreTab, 'rates');
     expect(find.text('Room type'), findsOneWidget);
     expect(find.text('3 sharing AC'), findsOneWidget);
-    // The Hostelzy price is the walk-in price less the monthly deal.
+    // The Ghonslo price is the walk-in price less the monthly deal.
     final v = s.rateDraft![rateKey(false, 3)]!;
     expect(find.text(fmt(v - monthlyOff)), findsWidgets);
     // A type not offered yet can be added.
@@ -202,12 +202,12 @@ void main() {
     expect(find.textContaining('Your deals are paused until it’s paid'), findsOneWidget);
     l15.dispose();
 
-    // Checking: one action, WhatsApp Hostelzy.
+    // Checking: one action, WhatsApp Ghonslo.
     final c = AppState(start: 'oPayStatus', role: 'owner', plan: 'checking');
     await _pump(tester, c);
     expect(find.text('CHECKING YOUR PAYMENT'), findsOneWidget);
     expect(find.textContaining('UPI reference 4021 8834 1297'), findsOneWidget);
-    await _tap(tester, find.text('WhatsApp Hostelzy'));
+    await _tap(tester, find.text('WhatsApp Ghonslo'));
     expect(c.lastLink.toString(), contains('wa.me/919059790014'));
     c.dispose();
 

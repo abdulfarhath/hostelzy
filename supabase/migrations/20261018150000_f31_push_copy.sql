@@ -4,8 +4,8 @@
 --   decide_layout_fix    "Room N is live for tenants now. Thanks for helping." → "Room N is live"
 --                        "Thanks for telling them about Room N."           → "Room N"
 --   send_shape_drawing   "Check it and publish. Tenants see it straight away." → "Room N · ready to publish"
---   save_meter           "…/unit. It’s on your rent in Hostelzy."          → "…/unit"
---   decide_signup        "Your owner approved you. Open Hostelzy to see your stay." → "Your stay is open"
+--   save_meter           "…/unit. It’s on your rent in Ghonslo."          → "…/unit"
+--   decide_signup        "Your owner approved you. Open Ghonslo to see your stay." → "Your stay is open"
 --   join_with_invite     "Approve them in Manage → Residents"             → "Manage → Residents"
 -- Safe to run again.
 
@@ -65,7 +65,7 @@ language plpgsql security definer set search_path = ''
 as $$
 declare q record; o jsonb := p_drawing -> 'outline'; w double precision; h double precision;
 begin
-  if not public.is_team() then raise exception 'only the Hostelzy team draws'; end if;
+  if not public.is_team() then raise exception 'only the Ghonslo team draws'; end if;
   select * into q from public.shape_requests where id = p_id;
   if q is null or q.status not in ('requested', 'drawing', 'sent') then raise exception 'that request isn''t open any more'; end if;
   w := (p_drawing ->> 'w')::double precision; h := (p_drawing ->> 'h')::double precision;
@@ -83,7 +83,7 @@ begin
   end if;
   update public.shape_requests set status = 'sent', drawing = p_drawing, sent_by = public.uid(), sent_at = now() where id = p_id;
   insert into public.push_outbox (user_id, title, body, data)
-  select st.user_id, 'Hostelzy drew room ' || q.room, 'Room ' || q.room || ' · ready to publish', jsonb_build_object('screen', 'oLayout', 'room', q.room)
+  select st.user_id, 'Ghonslo drew room ' || q.room, 'Room ' || q.room || ' · ready to publish', jsonb_build_object('screen', 'oLayout', 'room', q.room)
   from public.hostel_staff st where st.hostel_id = q.hostel_id;
 end $$;
 

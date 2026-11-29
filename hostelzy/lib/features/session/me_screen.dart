@@ -26,7 +26,7 @@ class MeScreen extends StatelessWidget {
       else if (!isOwner) ('Add a hostel', '${fmt(addReward)} when verified', s.openAddPg),
       ('Reminders', s.remSummary[0].toUpperCase() + s.remSummary.substring(1), s.openReminders),
       ('Settings', '', () => s.go('settings')),
-      ('Help on WhatsApp', '', () => s.whatsapp(supportWhatsApp, 'Hi Hostelzy, I need help with the app.')),
+      ('Help on WhatsApp', '', () => s.whatsapp(supportWhatsApp, 'Hi Ghonslo, I need help with the app.')),
     ];
     Widget row((String, String, VoidCallback) r) => Tap(
       key: ValueKey('me-${r.$1}'),
@@ -96,7 +96,7 @@ class MeScreen extends StatelessWidget {
           ),
           Padding(
             padding: const EdgeInsets.all(16),
-            child: T('Hostelzy $appVersion · Made in Hyderabad', s: 12, c: p.mu),
+            child: T('Ghonslo $appVersion · Made in Hyderabad', s: 12, c: p.mu),
           ),
         ],
       ),

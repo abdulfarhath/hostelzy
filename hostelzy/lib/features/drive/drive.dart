@@ -4,7 +4,7 @@ part of '../../state.dart';
 // owner connects once (sheet H50 `drive`, from Manage › Tenant IDs); the
 // tenant's ID photo then goes from their phone to the owner's Drive through
 // the server (`id-upload`), and the owner and managers see it (`id-view`).
-// Hostelzy keeps only the Drive file id (DECISIONS 2026-10-18).
+// Ghonslo keeps only the Drive file id (DECISIONS 2026-10-18).
 mixin _DriveData {
   /// `drive_status` for the hostel in Manage; null until loaded.
   DriveStatus? driveStatus;
@@ -84,7 +84,7 @@ extension DriveActions on AppState {
     }
   }
 
-  /// "Disconnect": the server revokes Hostelzy's access at Google and forgets
+  /// "Disconnect": the server revokes Ghonslo's access at Google and forgets
   /// the token. The files stay in the owner's Drive.
   Future<void> disconnectDrive() async {
     if (driveBusy || managerHere) return;

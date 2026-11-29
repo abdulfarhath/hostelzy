@@ -6,7 +6,7 @@ import { callScript, csv, rentAgeLine, callLaterLabel, claimAddedLine, partnerLi
 test('F28 To call: the 6-line call script names the hostel', () => {
   const s = callScript({ name: 'Sri Balaji PG' });
   assert.equal(s.length, 6);
-  assert.match(s[0], /Hostelzy.*Sri Balaji PG/);
+  assert.match(s[0], /Ghonslo.*Sri Balaji PG/);
   assert.match(s[1], /free/i);
   assert.match(s[2], /rent/i);
   assert.match(s[3], /men, women/i);

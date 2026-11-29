@@ -59,7 +59,7 @@ class UnverifiedCard extends StatelessWidget {
                   child: Stack(
                     children: [
                       Positioned.fill(child: LoadPhotos(h.id, child: photos.isEmpty ? const SizedBox() : PhotoImg(photos.first.url))),
-                      Positioned(left: 8, bottom: 8, child: Container(color: p.bg, padding: const EdgeInsets.symmetric(vertical: 3, horizontal: 6), child: T(photos.isEmpty ? 'No photos yet' : '1 / ${photos.length} · by the Hostelzy team', s: 12, c: p.mu))),
+                      Positioned(left: 8, bottom: 8, child: Container(color: p.bg, padding: const EdgeInsets.symmetric(vertical: 3, horizontal: 6), child: T(photos.isEmpty ? 'No photos yet' : '1 / ${photos.length} · by the Ghonslo team', s: 12, c: p.mu))),
                     ],
                   ),
                 ),
@@ -117,7 +117,7 @@ class UnverifiedScreen extends StatelessWidget {
                         ),
                       ),
                       Positioned(left: 16, top: 12, child: BackBtn(onTap: s.back, bg: p.bg)),
-                      Positioned(left: 8, bottom: 8, child: Container(color: p.bg, padding: const EdgeInsets.symmetric(vertical: 3, horizontal: 6), child: T(photos.isEmpty ? 'No photos yet' : '1 / ${photos.length} · by the Hostelzy team', s: 12, c: p.mu))),
+                      Positioned(left: 8, bottom: 8, child: Container(color: p.bg, padding: const EdgeInsets.symmetric(vertical: 3, horizontal: 6), child: T(photos.isEmpty ? 'No photos yet' : '1 / ${photos.length} · by the Ghonslo team', s: 12, c: p.mu))),
                     ],
                   ),
                 ),
@@ -136,7 +136,7 @@ class UnverifiedScreen extends StatelessWidget {
                             crossAxisAlignment: WrapCrossAlignment.center,
                             children: [T(h.name, w: 800, s: 30, lh: 1.05, ls: -.025), const UnverifiedBadge()],
                           ),
-                          T('Listed by the Hostelzy team · not checked yet', s: 13, c: p.mu),
+                          T('Listed by the Ghonslo team · not checked yet', s: 13, c: p.mu),
                         ],
                       ),
                       Container(
@@ -162,7 +162,7 @@ class UnverifiedScreen extends StatelessWidget {
                         child: const T('No free beds, holds or owner contact yet. When our team checks this hostel, you’ll see its beds and can hold one.', s: 14, lh: 1.45),
                       ),
                       if (s.claimed.contains(h.id))
-                        T('Claim sent. The Hostelzy team will call you.', s: 14, w: 800, c: p.mu)
+                        T('Claim sent. The Ghonslo team will call you.', s: 14, w: 800, c: p.mu)
                       else
                         Tap(
                           key: const ValueKey('claimLink'),
@@ -186,7 +186,7 @@ class UnverifiedScreen extends StatelessWidget {
                 Cta('We’ll tell you when it’s verified', key: const ValueKey('tellMe'), icon: 'check', height: 52, px: 16, fs: 15, bg: p.sf, fg: p.tx, border: p.tx, onTap: () => s.tellWhenVerified(h))
               else
                 Cta('Tell me when verified', key: const ValueKey('tellMe'), icon: 'bell', height: 52, px: 16, fs: 15, onTap: () => s.tellWhenVerified(h)),
-              OutlineCta('Ask Hostelzy', icon: 'msg', onTap: () => s.askHostelzy(h)),
+              OutlineCta('Ask Ghonslo', icon: 'msg', onTap: () => s.askHostelzy(h)),
             ],
           ),
         ),
@@ -221,13 +221,13 @@ class ClaimSheet extends StatelessWidget {
       child: VGap(
         gap: 10,
         children: [
-          T('Tell us who you are. The Hostelzy team calls you to check, then helps you verify the hostel so tenants can hold beds.', s: 14, c: p.mu, lh: 1.45),
+          T('Tell us who you are. The Ghonslo team calls you to check, then helps you verify the hostel so tenants can hold beds.', s: 14, c: p.mu, lh: 1.45),
           const T('Your name', w: 800, s: 13),
           Field(key: const ValueKey('claimName'), value: s.claimName, placeholder: 'Your full name', onChanged: (v) => s.update(() => s.claimName = v)),
           const T('Your phone', w: 800, s: 13),
           Field(key: const ValueKey('claimPhone'), value: s.claimPhone, numeric: true, placeholder: '10 digits', onChanged: (v) => s.update(() => s.claimPhone = v.replaceAll(RegExp(r'\D'), ''))),
           const SizedBox(height: 4),
-          Cta('Send to Hostelzy', key: const ValueKey('sendClaim'), height: 54, px: 16, fs: 15, onTap: s.sendClaim),
+          Cta('Send to Ghonslo', key: const ValueKey('sendClaim'), height: 54, px: 16, fs: 15, onTap: s.sendClaim),
         ],
       ),
     );

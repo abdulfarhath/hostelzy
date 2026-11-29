@@ -7,7 +7,7 @@ import '../../ui/kit.dart';
 
 /// F22 Area 2 (boards `notice` and `swap`): one job each, the action at the
 /// bottom. On the server notice and moves go to the owner on WhatsApp
-/// (nothing pretends to be saved on Hostelzy).
+/// (nothing pretends to be saved on Ghonslo).
 class MoveScreen extends StatelessWidget {
   const MoveScreen({super.key});
   @override
@@ -98,7 +98,7 @@ class MoveScreen extends StatelessWidget {
                 T('Your last day is $lastDay.', w: 800, s: 28, lh: 1.05),
                 T(
                   key: const ValueKey('noticeStatus'),
-                  n?.status == 'accepted' ? 'Accepted by $owner. Your bed shows "free soon" on Hostelzy.' : 'Sent to $owner. They accept it in Hostelzy, then your bed shows "free soon".',
+                  n?.status == 'accepted' ? 'Accepted by $owner. Your bed shows "free soon" on Ghonslo.' : 'Sent to $owner. They accept it in Ghonslo, then your bed shows "free soon".',
                   s: 14,
                   c: p.mu,
                 ),
@@ -106,7 +106,7 @@ class MoveScreen extends StatelessWidget {
                   'Tell $owner on WhatsApp',
                   icon: 'msg',
                   height: 48,
-                  onTap: () => s.whatsapp(s.stayOwnerPhone, 'Hi $owner, this is $who$from. I gave notice on Hostelzy: my last day is $lastDay.'),
+                  onTap: () => s.whatsapp(s.stayOwnerPhone, 'Hi $owner, this is $who$from. I gave notice on Ghonslo: my last day is $lastDay.'),
                 ),
               ],
             ),
@@ -117,8 +117,8 @@ class MoveScreen extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 TimelineStep(t: 'Notice given', d: n != null && n.at > 0 ? dayMon(DateTime.fromMillisecondsSinceEpoch(n.at)) : 'Today, ${dayMon(appToday)}', bg: p.tx, bd: p.tx),
-                TimelineStep(t: '$owner accepts it', d: n?.status == 'accepted' ? 'Done' : 'In Hostelzy', bg: n?.status == 'accepted' ? p.tx : transparent, bd: n?.status == 'accepted' ? p.tx : p.tk),
-                TimelineStep(t: '${fmt(terms.refund)} back to your UPI', d: 'Advance minus ${fmt(terms.maintenance)} maintenance, within 7 days of leaving. Hostelzy asks you when it arrives.', bg: transparent, bd: p.tk),
+                TimelineStep(t: '$owner accepts it', d: n?.status == 'accepted' ? 'Done' : 'In Ghonslo', bg: n?.status == 'accepted' ? p.tx : transparent, bd: n?.status == 'accepted' ? p.tx : p.tk),
+                TimelineStep(t: '${fmt(terms.refund)} back to your UPI', d: 'Advance minus ${fmt(terms.maintenance)} maintenance, within 7 days of leaving. Ghonslo asks you when it arrives.', bg: transparent, bd: p.tk),
               ],
             ),
           ),

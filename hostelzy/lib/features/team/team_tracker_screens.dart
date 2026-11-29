@@ -6,12 +6,12 @@ import '../../ui/common.dart';
 import '../../ui/kit.dart';
 import '../onboarding/add_hostel_screen.dart';
 
-// F14 onboarding: the Add hostel wizard in Hostelzy admin mode (boards 1–6),
+// F14 onboarding: the Add hostel wizard in Ghonslo admin mode (boards 1–6),
 // the Visited badge and availability on the hostel page (7), add a manager
 // (8), the hostel switcher (9), "Still N free beds?" (10) and the founder's
 // onboarding tracker (11, one column on the phone).
 
-/// F22 Area 4: the header of every Hostelzy team tool (back, kicker, title).
+/// F22 Area 4: the header of every Ghonslo team tool (back, kicker, title).
 class TeamHead extends StatelessWidget {
   const TeamHead({super.key, required this.kicker, required this.title, this.onBack});
   final String kicker, title;
@@ -267,7 +267,7 @@ class TrackerScreen extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        TeamHead(kicker: 'Hostelzy team · live $live of 20 this month', title: 'Onboarding'),
+        TeamHead(kicker: 'Ghonslo team · live $live of 20 this month', title: 'Onboarding'),
         Seg(
           opts: [for (var i = 0; i < tabs.length; i++) ('$i', '${tabs[i].$1} ${inCl.where((l) => tabs[i].$2.contains(l.stage)).length}')],
           cur: '$tab',

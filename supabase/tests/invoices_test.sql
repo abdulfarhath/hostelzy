@@ -10,7 +10,7 @@ insert into public.invoices (ref, hostel_id, beds, amount, due) values ('HZ-INV-
 select test.act('authenticated', 'fb-sai');
 select test.rows($$select count(*) from public.invoices where ref = 'HZ-INV-9001'$$, 1);
 update public.invoices set utr = '998877665544', status = 'checking' where ref = 'HZ-INV-9001';
-select test.fails($$update public.invoices set status = 'paid' where ref = 'HZ-INV-9001'$$, 'only the Hostelzy team');
+select test.fails($$update public.invoices set status = 'paid' where ref = 'HZ-INV-9001'$$, 'only the Ghonslo team');
 -- someone else's owner can't see it
 select test.act('authenticated', 'fb-other');
 select test.rows($$select count(*) from public.invoices where ref = 'HZ-INV-9001'$$, 0);

@@ -39,7 +39,7 @@ extension FairPlayActions on AppState {
   bool removed(String hid) => (strikes[hid] ?? 0) >= 3;
 
   /// The owner's one line for their strikes: "Warning", "Deals hidden until
-  /// 2 Nov", "Deals back since 2 Nov", "Removed from Hostelzy".
+  /// 2 Nov", "Deals back since 2 Nov", "Removed from Ghonslo".
   String strikeLine(String hid) {
     final n = strikes[hid] ?? 0;
     final back = dealsBackOn(hid);
@@ -88,7 +88,7 @@ extension FairPlayActions on AppState {
     }
   }
 
-  /// "Change Teja to Via Hostelzy": fixed within 48 h, case closed, no strike.
+  /// "Change Teja to Via Ghonslo": fixed within 48 h, case closed, no strike.
   void fixCase(FairCase c) {
     final key = c.key;
     if (onServer && key != null) {
@@ -129,7 +129,7 @@ extension FairPlayActions on AppState {
     if (fpReply.trim().isEmpty) return toastMsg('Add your reply or a fix');
     final key = c.key;
     final photo = fpPhoto;
-    final saved = photo == null ? 'Reply saved. The Hostelzy team reads it before deciding.' : 'Reply and photo saved. The Hostelzy team reads them before deciding.';
+    final saved = photo == null ? 'Reply saved. The Ghonslo team reads it before deciding.' : 'Reply and photo saved. The Ghonslo team reads them before deciding.';
     if (onServer && key != null) {
       final text = fpReply.trim();
       final uid = account?.uid;
@@ -176,7 +176,7 @@ extension FairPlayActions on AppState {
   }
 
   /// "Did you join?": yes | not_yet | deciding (F07, F24 item 14). On the
-  /// server it is a Fair Play signal only the Hostelzy team reads.
+  /// server it is a Fair Play signal only the Ghonslo team reads.
   void answerJoined(String a) {
     final h = endedHold;
     if (onServer && h != null) {
@@ -186,7 +186,7 @@ extension FairPlayActions on AppState {
           joinAnswer = a;
           sheet = null;
         });
-        toastMsg(a == 'yes' ? 'Thanks. Only the Hostelzy team sees your answer. Your ₹100 Member reward unlocks once the owner confirms your stay.' : 'Thanks. Only the Hostelzy team sees your answer.');
+        toastMsg(a == 'yes' ? 'Thanks. Only the Ghonslo team sees your answer. Your ₹100 Member reward unlocks once the owner confirms your stay.' : 'Thanks. Only the Ghonslo team sees your answer.');
       }, onError: (Object e) {
         debugPrint('did you join: $e');
         toastMsg('Couldn’t save. Check your internet.');
@@ -232,7 +232,7 @@ extension FairPlayActions on AppState {
     final why = reportWhy;
     if (why == null) return toastMsg('Pick what happened.');
     if (onServer) {
-      // S5: a private report to the Hostelzy team about the hostel of the ended hold.
+      // S5: a private report to the Ghonslo team about the hostel of the ended hold.
       final hid = endedHold?.hid;
       if (hid == null) return toastMsg('Hold a bed there first');
       final note = reportNote.trim();

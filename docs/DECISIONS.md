@@ -19,8 +19,8 @@ Older entries that were later replaced are marked **(replaced)**.
 | Layouts | **Owners draw and publish their own layouts** (the team helps on request, 48 h). An AC room needs an AC unit. Fan/AC coverage only when the layer is on. Residents can suggest fixes, the owner approves. **Every layout and the building view are open to everyone, no hold needed** (founder, 2026-10-05); **guests see 3 hostels, then sign in** (F30, 2026-10-18). Never gates, CCTV, exits or residents' names |
 | Listings | Two tiers: **UNVERIFIED** (team-listed: photos, name, rent range, no beds/holds) and **✓ VERIFIED** (full checklist: rooms, a price for every type, linked owner, 8 photos, team visit). Availability confirmed every 3 days |
 | Design | One job per screen, plain words, Archivo, red `#ec3013` for actions, green only for savings. **No explanations anywhere; everything in priority order** (F31, 2026-10-18). Design = app 1:1 (`SCREENS.md`) |
-| Web | Public pages at farhath.me/hostelzy/app/ until hostelzy.in. The site root farhath.me/hostelzy/ stays the old prototype |
-| Brand | Name Hostelzy. Logo B3-a2 "Full room" |
+| Web | Public pages at farhath.me/hostelzy/app/ until **ghonslo.in** is live (F33); old links then redirect. The site root farhath.me/hostelzy/ stays the old prototype |
+| Brand | **Name Ghonslo** (founder, 2026-11-29; was Hostelzy). Domain ghonslo.in. New logo to come (Brand chat); B3-a2 until then |
 | Approvals | Standing approval: chats decide and merge. Founder only for accounts, keys, payments and changes to money amounts. **2026-10-18 run: full delegation, prototype-first suspended, the founder tests the final APK** (see the log) |
 
 
@@ -163,7 +163,7 @@ decisions yourself"). Delegated decisions are marked *(Ideas chat)*; the founder
   domain), and anything that changes `DECISIONS.md` business rules.
 
 **Name, logo, accounts** — founder, 2026-10-02
-- **Name stays "Hostelzy"** for now; the founder may rename later. No rename work until then.
+- **(replaced 2026-11-29: name = Ghonslo, see the log)** **Name stays "Hostelzy"** for now; the founder may rename later. No rename work until then.
 - Founder: "take your own decisions and keep building". The Ideas chat decides open product
   questions from here and records them here.
 - **(replaced by "Logo final" B3-a2)** **Logo: concept C "H made of beds"** (7 bed blocks form an H, the middle one red = your bed),
@@ -346,6 +346,13 @@ decisions yourself"). Delegated decisions are marked *(Ideas chat)*; the founder
 - **2026-10-18 (hub, wave 2 extras):** payouts are recorded (`reward_payouts`; console lists what is due and marks paid);
   a partner's ₹20 is granted by the team's "checked" tick; the owner can approve a joining tenant only with an ID received
   (Drive file or the WhatsApp tick); the adder alone can see the owner phone they typed.
+
+- **2026-11-29 (founder): rename to Ghonslo.** "Hostelzy" is one letter from Hostelz.com (live hostel app since 2002).
+  Ghonslo = ghonsla, a bird's nest: the safe home you come back to. The founder buys **.in** domains, not .com: ghonslo.in
+  + ghonsla.in (the spelling people type). Users see "Ghonslo" everywhere; internal names stay (Firebase project
+  `hostelzy`, Dart package, repo, DB names). New codes start `GN-` (enquiry, hold, partner, invoice); old `HZ-` codes stay
+  valid. Android app id becomes `in.ghonslo.app` before the first Play Store upload. Spec: `features/F33-rename-ghonslo.md`.
+  Lawyer IP India check still to do; if it fails, pick again from `brand/names.md` Round 5.
 
 ## Open (not decided yet)
 See the "Open questions" list in `BOARD.md`.

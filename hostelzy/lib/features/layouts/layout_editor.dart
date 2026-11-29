@@ -361,7 +361,7 @@ extension LayoutEditorActions on AppState {
   }
 
   /// Admin: send the new version to the owner for approval. F24: when the
-  /// owner asked Hostelzy to draw this room, the drawing answers that request
+  /// owner asked Ghonslo to draw this room, the drawing answers that request
   /// (the owner publishes it from Room layouts; tenants keep the live one).
   void sendLayoutToOwner(RoomLayout l) {
     final req = shapeReqFor(l.hid, l.room);

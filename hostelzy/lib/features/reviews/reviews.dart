@@ -47,7 +47,7 @@ mixin _ReviewsData {
   String lm = 'Hitec City', fG = 'Any', fS = 'Any', fB = 'Any';
   bool fFood = false;
 
-  /// F21 W2: only hostels with a Hostelzy deal.
+  /// F21 W2: only hostels with a Ghonslo deal.
   bool fDeals = false;
 
   /// F28 Part 1: Filters › Verified only: UNVERIFIED (listed) hostels hidden.
@@ -83,8 +83,8 @@ mixin _ReviewsData {
   List<Signup> signups = List.of(seedSignups);
   String rName = '', rPhone = '', rJoin = 'Today', rFee = '', rAdv = '';
 
-  /// F24 #18: "Lived here before Hostelzy" on Add resident (only before the
-  /// hostel goes live; after that the Hostelzy team marks it).
+  /// F24 #18: "Lived here before Ghonslo" on Add resident (only before the
+  /// hostel goes live; after that the Ghonslo team marks it).
   bool rBefore = false;
   String? rBed;
   int rPickBack = 3;
@@ -338,7 +338,7 @@ extension ReviewsActions on AppState {
   /// When strike 2's hidden deals come back (null when not known).
   DateTime? dealsBackOn(String hid) => (strikes[hid] ?? 0) == 2 ? standing[hid]?.until : null;
 
-  /// Walk-in vs Hostelzy quote for a room type ([ac], [share]) at [hid].
+  /// Walk-in vs Ghonslo quote for a room type ([ac], [share]) at [hid].
   DealQuote quote(String hid, bool ac, int share) {
     final h = hostelById(hid);
     final d = dealsOf(hid);
@@ -372,7 +372,7 @@ extension ReviewsActions on AppState {
   void publishDeals() {
     final on = Set.of(dealDraft ?? dealsOf(ownHid).on);
     final d = Deals(on: on, target: dealTarget, confirmed: dayMon(appToday)), hid = ownHid;
-    final msg = on.isEmpty ? 'Deals removed. Tenants see walk-in prices.' : 'Deals published. Tenants who book through Hostelzy get them.';
+    final msg = on.isEmpty ? 'Deals removed. Tenants see walk-in prices.' : 'Deals published. Tenants who book through Ghonslo get them.';
     if (onServer) {
       _write(() => data.saveDeals(hid, d)).then((ok) {
         if (!ok) return;

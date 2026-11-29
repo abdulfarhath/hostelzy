@@ -96,7 +96,7 @@ class _Server extends SampleRepo {
 Future<AppState> _onServer(WidgetTester tester, _Server server, {String start = 'aAdd', String role = 'owner'}) async {
   final s = AppState(start: start, role: role);
   s.data = server;
-  s.update(() => s.account = (uid: 'fb-hq', name: 'Hostelzy team', email: 'hq@gmail.com'));
+  s.update(() => s.account = (uid: 'fb-hq', name: 'Ghonslo team', email: 'hq@gmail.com'));
   await s.startLive();
   await _pump(tester, s);
   return s;
@@ -200,7 +200,7 @@ void main() {
     await _settle(tester);
     expect(server.calls.last, 'join OWN-ABCD2345');
     expect((s.role, s.screen, s.pendingInvite), ('owner', 'oToday', null));
-    expect(s.toast, 'You run Sri Sai Annex on Hostelzy now.');
+    expect(s.toast, 'You run Sri Sai Annex on Ghonslo now.');
     s.dispose();
   });
 

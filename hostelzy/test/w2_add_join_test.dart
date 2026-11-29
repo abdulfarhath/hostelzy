@@ -158,7 +158,7 @@ void main() {
       await _settle(tester);
       expect(s.addDup, isNotNull);
       expect(find.byKey(const ValueKey('addDup')), findsOneWidget);
-      expect(find.textContaining('Already on Hostelzy: Anjani Residency'), findsOneWidget);
+      expect(find.textContaining('Already on Ghonslo: Anjani Residency'), findsOneWidget);
       expect(hostels.length, before);
       expect(s.screen, 'addHostel');
       // Same owner phone as a sample owner: also a duplicate.
@@ -181,11 +181,11 @@ void main() {
       expect((h.rentMin, h.rentMax), (7500, 7500));
       expect(h.area, 'Madhapur');
       expect(s.myAdd!.step, 1);
-      expect(find.text('Your hostel on Hostelzy'), findsOneWidget);
+      expect(find.text('Your hostel on Ghonslo'), findsOneWidget);
       expect(find.byKey(const ValueKey('myAddCard')), findsOneWidget);
       expect(find.text('Unverified'.toUpperCase()), findsOneWidget);
       expect(find.byKey(const ValueKey('honestLine')), findsOneWidget);
-      expect(find.text('Paid only when the owner agrees and Hostelzy verifies the hostel.'), findsOneWidget);
+      expect(find.text('Paid only when the owner agrees and Ghonslo verifies the hostel.'), findsOneWidget);
       for (var i = 1; i <= 5; i++) {
         expect(find.byKey(ValueKey('addStep-$i')), findsOneWidget);
       }
@@ -194,7 +194,7 @@ void main() {
       await _tap(tester, find.byKey(const ValueKey('sendToOwner')));
       expect(s.lastLink.toString(), startsWith('https://wa.me/919898989898?text='));
       final msg = Uri.decodeComponent(s.lastLink!.query.substring(5));
-      expect(msg, 'Your PG New Nest PG is on Hostelzy. Agree to get it verified (free): https://farhath.me/hostelzy/app/r/?h=${h.id}&claim=1');
+      expect(msg, 'Your PG New Nest PG is on Ghonslo. Agree to get it verified (free): https://farhath.me/hostelzy/app/r/?h=${h.id}&claim=1');
       expect(s.myAdd!.step, 2);
       await tester.pump();
       expect(find.byKey(const ValueKey('askedWait')), findsOneWidget);
@@ -314,16 +314,16 @@ void main() {
         ..pin = (17.45, 78.39)
         ..area = 'Madhapur'
         ..partner = true
-        ..partnerCode = 'hz-part-3'
+        ..partnerCode = 'gn-part-3'
         ..rent = '6000'
         ..rentMax = '8000'
         ..ownerName = 'Owner'
         ..ownerPhone = '9876501235');
       await _tap(tester, find.byKey(const ValueKey('addGo')));
       await _settle(tester);
-      expect(srv.calls.where((c) => c.startsWith('add ')).last, 'add Partner PG 9876501235 HZ-PART-3 6000-8000');
-      expect(s.partnerCodeSaved, 'HZ-PART-3');
-      expect(s.snapshot()['partnerCode'], 'HZ-PART-3');
+      expect(srv.calls.where((c) => c.startsWith('add ')).last, 'add Partner PG 9876501235 GN-PART-3 6000-8000');
+      expect(s.partnerCodeSaved, 'GN-PART-3');
+      expect(s.snapshot()['partnerCode'], 'GN-PART-3');
       expect(s.myAdd!.partner, isTrue);
       expect(find.text('₹20 when checked'), findsOneWidget);
       s.dispose();
@@ -350,7 +350,7 @@ void main() {
       expect(s.lastJoinToken, startsWith('DEMO-'));
       expect(s.lastLink.toString(), startsWith('https://wa.me/?text='));
       final msg = Uri.decodeComponent(s.lastLink!.query.substring(5));
-      expect(msg, 'Hi Ravi! Join Anjani Residency on Hostelzy for bed $bed. Fill your details here (2 min): https://farhath.me/hostelzy/app/j/?t=${s.lastJoinToken}');
+      expect(msg, 'Hi Ravi! Join Anjani Residency on Ghonslo for bed $bed. Fill your details here (2 min): https://farhath.me/hostelzy/app/j/?t=${s.lastJoinToken}');
       expect(s.toast, 'Link made · bed $bed · 7 days');
       s.dispose();
     });

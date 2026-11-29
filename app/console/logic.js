@@ -57,7 +57,7 @@ export const CASE_TABS = [
 ];
 
 /** F07 / DECISIONS: what strike n means. The server writes the same words. */
-export const strikeWords = (n) => (n <= 1 ? 'warning' : n === 2 ? 'deals hidden for 30 days' : 'removed from Hostelzy');
+export const strikeWords = (n) => (n <= 1 ? 'warning' : n === 2 ? 'deals hidden for 30 days' : 'removed from Ghonslo');
 
 /** The team's strike button: the next strike and what it does. */
 export const strikeButton = (n) => (n >= 3 ? 'Removed already' : `Strike ${n + 1} · ${strikeWords(n + 1)}`);
@@ -65,7 +65,7 @@ export const strikeButton = (n) => (n >= 3 ? 'Removed already' : `Strike ${n + 1
 /** A hostel's strikes now, from fair_standing(): strike 2 hides deals for 30 days, then they come back. */
 export function standingLine(st, now = Date.now()) {
   if (!st || !st.n) return 'No strikes';
-  if (st.removed) return `${st.n} strikes · removed from Hostelzy`;
+  if (st.removed) return `${st.n} strikes · removed from Ghonslo`;
   if (st.n === 2 && st.hidden_until) {
     return new Date(st.hidden_until).getTime() > now ? `2 strikes · deals hidden until ${dayMon(st.hidden_until)}` : `2 strikes · deals back since ${dayMon(st.hidden_until)}`;
   }
@@ -175,7 +175,7 @@ export function helpStatus(req, now = Date.now()) {
 /** F24 Wave 4c: why go_live() said no, in the team's words. */
 export function goLiveWords(message) {
   const m = String(message || '');
-  for (const k of ['add at least one room', 'add a price for', 'link the owner', 'add 8 photos', 'drop the map pin', 'only the Hostelzy team']) {
+  for (const k of ['add at least one room', 'add a price for', 'link the owner', 'add 8 photos', 'drop the map pin', 'only the Ghonslo team']) {
     const i = m.indexOf(k);
     if (i >= 0) {
       const w = m.slice(i).split(/[\n}]/)[0].trim().replace(/\.$/, '');
@@ -202,7 +202,7 @@ export const listedPhotoPath = (hostelId, now = Date.now(), rnd = Math.random())
 /** F26 #21: why list_hostel() said no, in plain words. */
 export function listWords(message) {
   const m = String(message || '');
-  for (const k of ['add a photo first', 'add the expected rent range', 'add the hostel name', 'already verified', 'isn’t in Hyderabad', 'isn\'t in Hyderabad', 'only the Hostelzy team']) {
+  for (const k of ['add a photo first', 'add the expected rent range', 'add the hostel name', 'already verified', 'isn’t in Hyderabad', 'isn\'t in Hyderabad', 'only the Ghonslo team']) {
     if (m.includes(k)) return `Not listed: ${k === 'isn\'t in Hyderabad' || k === 'isn’t in Hyderabad' ? 'the map pin isn’t in Hyderabad' : k}.`;
   }
   return 'Couldn’t save: ' + m;
@@ -217,7 +217,7 @@ export const SOURCE_WORDS = { places: 'Google Places', osm: 'OpenStreetMap', web
 export function callScript(h) {
   const name = h?.name || 'your PG';
   return [
-    `Hi, I'm calling from Hostelzy, a free app where tenants in Hyderabad find PGs. Is this ${name}?`,
+    `Hi, I'm calling from Ghonslo, a free app where tenants in Hyderabad find PGs. Is this ${name}?`,
     'Listing is free. Tenants see your name, area and photos, and call you only after they hold a bed.',
     'What is your rent a month, lowest to highest?',
     'Is it for men, women, or both (co-living)?',
@@ -263,7 +263,7 @@ export const partnerLine = (p) => `${p.listed ?? 0} listed · ${rupees(p.due ?? 
 export function w3Words(message) {
   const m = String(message || '');
   if (/does not exist|could not find|schema cache/i.test(m)) return 'Needs the F28 SQL.';
-  for (const k of ['add the expected rent range', 'pick Men, Women or Co-living', 'already verified', 'isn\'t on Hostelzy', 'isn\'t listed with a rent', 'pause it in Hostels', 'only the Hostelzy team']) {
+  for (const k of ['add the expected rent range', 'pick Men, Women or Co-living', 'already verified', 'isn\'t on Ghonslo', 'isn\'t listed with a rent', 'pause it in Hostels', 'only the Ghonslo team']) {
     if (m.includes(k)) return `Not done: ${k}.`;
   }
   return 'Couldn’t save: ' + m;

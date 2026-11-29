@@ -4,7 +4,7 @@
 /// Shown in Settings. Keep in step with `version:` in pubspec.yaml.
 const appVersion = '1.0.0', appBuild = 1;
 
-/// Hostelzy's public web pages (repo `app/`, GitHub Pages). DECISIONS
+/// Ghonslo's public web pages (repo `app/`, GitHub Pages). DECISIONS
 /// 2026-10-02 "Web address for now": switching to hostelzy.in is this line.
 const webBase = 'https://farhath.me/hostelzy/app';
 
@@ -20,11 +20,11 @@ String inviteLink(String code) => '$webBase/j/?c=${Uri.encodeQueryComponent(code
 /// A link as people read it: no https://.
 String shortLink(String url) => url.replaceFirst(RegExp(r'^https?://'), '');
 
-/// Hostelzy's WhatsApp support number, 10 digits (the +91 is added when the
+/// Ghonslo's WhatsApp support number, 10 digits (the +91 is added when the
 /// link opens). DECISIONS 2026-10-02 "Payments contact + login SMS".
 const supportWhatsApp = '9059790014';
 
-/// Hostelzy's own UPI ID: owners pay their plan invoices here (F10).
+/// Ghonslo's own UPI ID: owners pay their plan invoices here (F10).
 const hostelzyUpiId = '9059790014@axl';
 
 /// Remote switches (from the backend, F13). Until then they never trigger in

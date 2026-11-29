@@ -53,7 +53,7 @@ begin
   if u is null then raise exception 'sign in first'; end if;
   if exists (select 1 from public.hostel_staff s join public.hostels h on h.id = s.hostel_id
              where s.user_id = u and s.role = 'owner' and h.status <> 'draft') then
-    raise exception 'Owners: ask Hostelzy to close or hand over your hostel first.';
+    raise exception 'Owners: ask Ghonslo to close or hand over your hostel first.';
   end if;
   perform set_config('hz.deleting', 'on', true);
 

@@ -27,7 +27,7 @@ select test.act('anon', null);
 select test.fails('select public.delete_my_account()', 'permission denied');
 -- an owner of a live hostel is asked to hand it over first
 select test.act('authenticated', 'fb-del-owner');
-select test.fails('select public.delete_my_account()', 'Owners: ask Hostelzy');
+select test.fails('select public.delete_my_account()', 'Owners: ask Ghonslo');
 
 -- the tenant deletes: identity gone, others' records kept without it
 select test.act('authenticated', 'fb-del');

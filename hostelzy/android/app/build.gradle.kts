@@ -36,7 +36,7 @@ android {
         versionCode = flutter.versionCode
         versionName = flutter.versionName
         if (demo) applicationIdSuffix = ".demo"
-        manifestPlaceholders["appLabel"] = if (demo) "Hostelzy Demo" else "Hostelzy"
+        manifestPlaceholders["appLabel"] = if (demo) "Ghonslo Demo" else "Ghonslo"
         manifestPlaceholders["linkScheme"] = if (demo) "hostelzy-demo" else "hostelzy"
         // F24: https links open only the real app, never the demo.
         manifestPlaceholders["appLinkHost"] = if (demo) "demo.invalid" else "farhath.me"

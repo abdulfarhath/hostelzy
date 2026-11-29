@@ -54,6 +54,7 @@ Kept out by Build until confirmed: Building view, owner corridor floor plan, men
 | F29 Ask to join · ID in the owner's Drive · contact buttons for all | ✅ Built · Part 1 wave 1 (#152) · Parts 2–3 waves 2 + 4 (#155): S94 join form, H48 Ask to join, H49 review, H50 Drive, Notify SQL | 1, 2, 4 |
 | SQL + functions ship themselves (CI) | 🔨 Building | 0 |
 | F31 No explanations · priority order (whole app) | ✅ Built · Wave 5 (#155): Rule A copy, Rule B orders, H41 retired | 5 |
+| F33 Rename Hostelzy → Ghonslo (`features/F33-rename-ghonslo.md`) | 🔨 Text + `GN-` codes on `feature/f33-rename-ghonslo`; app id waits for FOUNDER-TODO 0f, domain for 0g, logo for Brand, canvas for Design | — |
 Full register: `docs/IDEAS.md`. Hub answers: `docs/QUESTIONS.md`.
 
 ## Ideas (not planned yet)

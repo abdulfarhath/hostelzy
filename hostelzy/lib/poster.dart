@@ -11,7 +11,7 @@ Future<Uint8List> residentPoster({required String hostel, required String link})
   final bold = pw.Font.ttf(await rootBundle.load('assets/fonts/Archivo-ExtraBold.ttf'));
   const ink = PdfColor.fromInt(0xFF201E1D), red = PdfColor.fromInt(0xFFEC3013), mu = PdfColor.fromInt(0xFF605D5D);
   pw.TextStyle st(double size, {bool b = false, PdfColor c = ink}) => pw.TextStyle(font: b ? bold : regular, fontSize: size, color: c);
-  final doc = pw.Document(title: 'Join $hostel on Hostelzy', author: 'Hostelzy');
+  final doc = pw.Document(title: 'Join $hostel on Ghonslo', author: 'Ghonslo');
   doc.addPage(
     pw.Page(
       pageFormat: PdfPageFormat.a4,
@@ -21,7 +21,7 @@ Future<Uint8List> residentPoster({required String hostel, required String link})
         children: [
           pw.Row(mainAxisAlignment: pw.MainAxisAlignment.spaceBetween, children: [pw.Text('hostelzy', style: st(22, b: true)), pw.Text(hostel.toUpperCase(), style: st(11, c: mu))]),
           pw.SizedBox(height: 28),
-          pw.Text('Join your hostel on Hostelzy', style: st(44, b: true)),
+          pw.Text('Join your hostel on Ghonslo', style: st(44, b: true)),
           pw.SizedBox(height: 24),
           pw.Center(
             child: pw.Container(
@@ -46,7 +46,7 @@ Future<Uint8List> residentPoster({required String hostel, required String link})
             child: pw.Text('Scan  >  Sign in with Google, one tap  >  Confirm your bed', style: st(18, b: true, c: PdfColors.white)),
           ),
           pw.Spacer(),
-          pw.Text('Hostelzy never asks for your password or UPI PIN.', style: st(12, b: true)),
+          pw.Text('Ghonslo never asks for your password or UPI PIN.', style: st(12, b: true)),
         ],
       ),
     ),

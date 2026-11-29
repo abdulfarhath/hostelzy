@@ -180,14 +180,14 @@ extension HoldsActions on AppState {
     final bytes = await residentPoster(hostel: hostelById(ownHid).name, link: link);
     lastPosterBytes = bytes.length;
     try {
-      await SharePlus.instance.share(ShareParams(files: [XFile.fromData(bytes, mimeType: 'application/pdf', name: 'hostelzy-poster.pdf')], text: 'Hostelzy resident poster (A4)'));
+      await SharePlus.instance.share(ShareParams(files: [XFile.fromData(bytes, mimeType: 'application/pdf', name: 'hostelzy-poster.pdf')], text: 'Ghonslo resident poster (A4)'));
     } catch (_) {
       toastMsg('Sharing isn’t available here.');
     }
   }
 
-  /// "Find a PG on Hostelzy with my code …" (F09).
-  String get referralText => 'I found my PG on Hostelzy: see the exact bed before you visit. Use my code $referralCode when you join a hostel through Hostelzy and we both get ${fmt(referralReward)} after your first month.'; 
+  /// "Find a PG on Ghonslo with my code …" (F09).
+  String get referralText => 'I found my PG on Ghonslo: see the exact bed before you visit. Use my code $referralCode when you join a hostel through Ghonslo and we both get ${fmt(referralReward)} after your first month.'; 
 
   void setHold(String id, String status) => update(() => holds = holds.map((h) => h.id == id ? h.withStatus(status) : h).toList());
 
@@ -205,7 +205,7 @@ extension HoldsActions on AppState {
   String holdWaText(Hold h) {
     final hh = hostelById(h.hid);
     final hi = hh.owner.isEmpty ? 'Hi' : 'Hi ${hh.owner}';
-    return '$hi, I held bed ${h.bed} at ${hh.name} on Hostelzy.${h.ref == null ? '' : ' Booking code ${h.ref}.'}';
+    return '$hi, I held bed ${h.bed} at ${hh.name} on Ghonslo.${h.ref == null ? '' : ' Booking code ${h.ref}.'}';
   }
 
   /// F26 #7: WhatsApp / call the owner, only while [h] is live.

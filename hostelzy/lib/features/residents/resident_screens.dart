@@ -237,10 +237,10 @@ class StayScreen extends StatelessWidget {
               child: VGap(
                 gap: 10,
                 children: [
-                  T('Your stay isn’t on Hostelzy yet. Once ${s.stayOwner} adds you, it shows here.', s: 14, c: p.mu, lh: 1.45),
+                  T('Your stay isn’t on Ghonslo yet. Once ${s.stayOwner} adds you, it shows here.', s: 14, c: p.mu, lh: 1.45),
                   // W2 (F28 Part 2): add the hostel yourself.
                   if (s.myAdd != null)
-                    OutlineCta('Your hostel on Hostelzy', key: const ValueKey('addMyHostel'), icon: 'chev', onTap: s.openMyAdd)
+                    OutlineCta('Your hostel on Ghonslo', key: const ValueKey('addMyHostel'), icon: 'chev', onTap: s.openMyAdd)
                   else
                     Cta('Add my hostel', key: const ValueKey('addMyHostel'), icon: 'plus', height: 52, px: 16, fs: 15, onTap: s.openAddPg),
                 ],

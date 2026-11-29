@@ -15,7 +15,7 @@ begin
     select h.name into hn from public.hostels h where h.id = new.hostel_id;
     insert into public.push_outbox (user_id, title, body, data) values (new.tenant_id,
       case when new.status = 'held' then 'Bed ' || coalesce(bed, '') || ' is kept for you' else 'Bed ' || coalesce(bed, '') || ' wasn’t kept' end,
-      case when new.status = 'held' then coalesce(hn, 'The owner') || ' confirmed your hold. Go and see it.' else coalesce(hn, 'The owner') || ' couldn’t keep it. Pick another bed in Hostelzy.' end,
+      case when new.status = 'held' then coalesce(hn, 'The owner') || ' confirmed your hold. Go and see it.' else coalesce(hn, 'The owner') || ' couldn’t keep it. Pick another bed in Ghonslo.' end,
       '{"screen":"holds"}');
   end if;
   return new;

@@ -1,7 +1,7 @@
 // F29 Part 3: the tenant's ID photo, masked on the phone, to the owner's
 // Google Drive. Camera → the tenant drags a black bar over the first 8
 // digits ("Cover the first 8 digits") → preview → upload through `id-upload`
-// (the image is never kept on Hostelzy). With the owner's "Full copy needed
+// (the image is never kept on Ghonslo). With the owner's "Full copy needed
 // (police file)" switch on, there is no bar. Used by S94 `joinForm` (wave 2).
 
 import 'dart:typed_data';

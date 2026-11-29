@@ -79,7 +79,7 @@ void main() {
     expect(find.text('90000 00101'), findsOneWidget);
     expect(find.text('YOU HELD 204-D'), findsOneWidget);
     await _tap(tester, find.byKey(const ValueKey('contact-WhatsApp')));
-    expect(Uri.decodeFull(s.lastLink.toString()), 'https://wa.me/919000000101?text=Hi Srinivas, I held bed 204-D at Anjani Residency on Hostelzy. Booking code ${h.ref}.');
+    expect(Uri.decodeFull(s.lastLink.toString()), 'https://wa.me/919000000101?text=Hi Srinivas, I held bed 204-D at Anjani Residency on Ghonslo. Booking code ${h.ref}.');
     await _tap(tester, find.byKey(const ValueKey('contact-Call')));
     expect(s.lastLink.toString(), 'tel:+919000000101');
 
@@ -209,9 +209,9 @@ void main() {
     await _tap(tester, find.text('Tell me when verified'));
     expect(s.waitlist, {'balaji'});
     expect(find.text('We’ll tell you when it’s verified'), findsOneWidget);
-    // Ask Hostelzy: WhatsApp to support with the hostel filled in.
-    await _tap(tester, find.text('Ask Hostelzy'));
-    expect(Uri.decodeFull(s.lastLink.toString()), 'https://wa.me/919059790014?text=Hi Hostelzy, I have a question about Sri Balaji Men’s PG in Madhapur.');
+    // Ask Ghonslo: WhatsApp to support with the hostel filled in.
+    await _tap(tester, find.text('Ask Ghonslo'));
+    expect(Uri.decodeFull(s.lastLink.toString()), 'https://wa.me/919059790014?text=Hi Ghonslo, I have a question about Sri Balaji Men’s PG in Madhapur.');
     // Claim this hostel (H44).
     await _tap(tester, find.byKey(const ValueKey('claimLink')));
     expect(s.sheet, 'claim');
@@ -223,7 +223,7 @@ void main() {
     await _tap(tester, find.byKey(const ValueKey('sendClaim')));
     expect(s.sheet, isNull);
     expect(s.claimed, {'balaji'});
-    expect(find.text('Claim sent. The Hostelzy team will call you.'), findsOneWidget);
+    expect(find.text('Claim sent. The Ghonslo team will call you.'), findsOneWidget);
     s.dispose();
   });
 

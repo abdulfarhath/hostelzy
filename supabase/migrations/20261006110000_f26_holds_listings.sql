@@ -150,7 +150,7 @@ as $$
 declare hid uuid := p_id; v_name text := trim(coalesce(p ->> 'name', '')); v_slug text; st text;
   v_min int := (p ->> 'rent_min')::int; v_max int := (p ->> 'rent_max')::int;
 begin
-  if not public.is_team() then raise exception 'only the Hostelzy team lists hostels'; end if;
+  if not public.is_team() then raise exception 'only the Ghonslo team lists hostels'; end if;
   if v_name = '' then raise exception 'add the hostel name'; end if;
   if v_min is null or v_max is null or v_min < 1000 or v_max < v_min or v_max > 100000 then raise exception 'add the expected rent range'; end if;
   if p ? 'lat' and ((p ->> 'lat')::double precision not between 17.0 and 18.0 or (p ->> 'lng')::double precision not between 78.0 and 79.0) then
@@ -166,7 +166,7 @@ begin
     returning id into hid;
   end if;
   select status into st from public.hostels where id = hid;
-  if st is null then raise exception 'that hostel isn''t on Hostelzy'; end if;
+  if st is null then raise exception 'that hostel isn''t on Ghonslo'; end if;
   if st = 'live' then raise exception 'this hostel is already verified'; end if;
   update public.hostels set
     name = v_name,
@@ -244,8 +244,8 @@ language plpgsql security definer set search_path = ''
 as $$
 declare missing text; hn text;
 begin
-  if not public.is_team() then raise exception 'only the Hostelzy team puts hostels live'; end if;
-  if not exists (select 1 from public.hostels where id = h) then raise exception 'that hostel isn''t on Hostelzy'; end if;
+  if not public.is_team() then raise exception 'only the Ghonslo team puts hostels live'; end if;
+  if not exists (select 1 from public.hostels where id = h) then raise exception 'that hostel isn''t on Ghonslo'; end if;
   if not exists (select 1 from public.beds where hostel_id = h) then raise exception 'add at least one room with beds'; end if;
   select string_agg(distinct r.share || ' sharing' || case when r.ac then ' AC' else '' end, ', ') into missing
   from public.rooms r where r.hostel_id = h
@@ -260,7 +260,7 @@ begin
   on conflict (hostel_id) do nothing;
   update public.hostel_leads set stage = 'data_complete', next_step = '', updated_at = now() where hostel_id = h;
   insert into public.push_outbox (user_id, title, body, data, kind)
-  select w.user_id, hn || ' is verified', 'See its free beds and hold one on Hostelzy.',
+  select w.user_id, hn || ' is verified', 'See its free beds and hold one on Ghonslo.',
     jsonb_build_object('kind', 'beds', 'screen', 'detail', 'hostel', h), 'waitlist'
   from public.verify_waitlist w where w.hostel_id = h and w.notified_at is null;
   update public.verify_waitlist set notified_at = now() where hostel_id = h and notified_at is null;

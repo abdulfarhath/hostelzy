@@ -9,7 +9,7 @@ insert into public.fair_cases (ref, hostel_id, title, signal, resident) values
   ('FP-9001', 'e0000000-0000-0000-0000-000000000001', 'Larry added late', 'Signal', 'Late Larry'),
   ('FP-9002', 'e0000000-0000-0000-0000-000000000001', 'Report', 'Tenant report', null);
 
--- the owner fixes FP-9001: Larry is Via Hostelzy, the case closes; another owner can't
+-- the owner fixes FP-9001: Larry is Via Ghonslo, the case closes; another owner can't
 select test.act('authenticated', 'fb-other');
 select test.fails($$select public.fix_case((select id from public.fair_cases where ref = 'FP-9001'))$$, 'only this hostel');
 select test.act('authenticated', 'fb-sai');

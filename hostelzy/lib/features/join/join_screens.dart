@@ -121,7 +121,7 @@ class JoinFormScreen extends StatelessWidget {
             child: Container(
               padding: const EdgeInsets.all(14),
               decoration: box(bg: p.ab, w: 2, c: p.ad),
-              child: T(i.taken ? 'This bed was just taken, ask your owner.' : i.status == 'approved' ? 'You’re already in. Pick “I live in a Hostelzy PG” to see your stay.' : 'This link isn’t valid any more. Ask ${i.owner} for a new one.', w: 800, s: 15, c: p.ad, lh: 1.4),
+              child: T(i.taken ? 'This bed was just taken, ask your owner.' : i.status == 'approved' ? 'You’re already in. Pick “I live in a Ghonslo PG” to see your stay.' : 'This link isn’t valid any more. Ask ${i.owner} for a new one.', w: 800, s: 15, c: p.ad, lh: 1.4),
             ),
           ),
         ],

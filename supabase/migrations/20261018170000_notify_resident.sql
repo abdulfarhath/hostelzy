@@ -1,5 +1,5 @@
 -- F29 Part 1 · Notify (S40): the owner or a manager sends a current resident a
--- short note as a Hostelzy notification. The app has called this RPC since wave 1.
+-- short note as a Ghonslo notification. The app has called this RPC since wave 1.
 create or replace function public.notify_resident(p_stay uuid, p_note text) returns void
 language plpgsql security definer set search_path = ''
 as $$

@@ -29,7 +29,7 @@ function fakeGoogle(users: Record<string, { localId: string; customAttributes?: 
 test('add keeps other claims; remove takes only team away', async () => {
   const sa = await account();
   const g = fakeGoogle({ 'asha@gmail.com': { localId: 'u1', customAttributes: '{"beta":true}' } });
-  assert.match(await setTeam(sa, ' Asha@Gmail.com ', true, g.f, 0), /now on the Hostelzy team/);
+  assert.match(await setTeam(sa, ' Asha@Gmail.com ', true, g.f, 0), /now on the Ghonslo team/);
   assert.deepEqual(g.updates[0], { localId: 'u1', customAttributes: '{"beta":true,"team":true}' });
   const g2 = fakeGoogle({ 'asha@gmail.com': { localId: 'u1', customAttributes: '{"beta":true,"team":true}' } });
   await setTeam(sa, 'asha@gmail.com', false, g2.f, 0);
@@ -38,6 +38,6 @@ test('add keeps other claims; remove takes only team away', async () => {
 
 test('someone who never signed in, or not an email, is refused', async () => {
   const sa = await account();
-  await assert.rejects(setTeam(sa, 'new@gmail.com', true, fakeGoogle({}).f, 0), /hasn't signed in to Hostelzy yet/);
+  await assert.rejects(setTeam(sa, 'new@gmail.com', true, fakeGoogle({}).f, 0), /hasn't signed in to Ghonslo yet/);
   await assert.rejects(setTeam(sa, 'not-an-email', true, fakeGoogle({}).f, 0), /Not an email address/);
 });

@@ -122,7 +122,7 @@ test('without the secrets every function says not_ready (the app shows "Not avai
   assert.equal(w.calls.length, 0);
 });
 
-test('drive-connect: the owner’s code → refresh token → Hostelzy / <hostel> / Tenant IDs → stored encrypted with the key', async () => {
+test('drive-connect: the owner’s code → refresh token → Ghonslo / <hostel> / Tenant IDs → stored encrypted with the key', async () => {
   const w = world();
   const r = await connectHandler(post('https://x/fn', OWNER, { hostel_id: H, code: '4/abc' }), env(), w.f, 1000);
   assert.deepEqual(await r.json(), { connected: true, files: 0, full_copy: false });
@@ -132,7 +132,7 @@ test('drive-connect: the owner’s code → refresh token → Hostelzy / <hostel
   assert.match(ex.body as string, /client_secret=csec/);
   // Three nested folders, then the row.
   const made = w.calls.filter((c) => c.url.startsWith('https://www.googleapis.com/drive/v3/files?fields=id')).map((c) => JSON.parse(c.body as string));
-  assert.deepEqual(made.map((m) => m.name), ['Hostelzy', 'Sai Residency', 'Tenant IDs']);
+  assert.deepEqual(made.map((m) => m.name), ['Ghonslo', 'Sai Residency', 'Tenant IDs']);
   assert.deepEqual(made.map((m) => m.parents?.[0]), [undefined, 'fold-1', 'fold-2']);
   assert.deepEqual(w.log, [`put ${H} fb-owner rt-1 fold-3 k-secret`]);
   // Connecting again finds the same folders instead of making new ones.

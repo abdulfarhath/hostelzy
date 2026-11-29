@@ -6,7 +6,7 @@ import '../../ui/common.dart';
 import '../../ui/kit.dart';
 
 // F14 after go-live: Manage → Rooms (add or remove a room or a whole floor,
-// never one with a resident or a hold) and the Hostelzy team's members.
+// never one with a resident or a hold) and the Ghonslo team's members.
 
 class OwnerRoomsScreen extends StatelessWidget {
   const OwnerRoomsScreen({super.key});
@@ -108,7 +108,7 @@ class AddRoomSheet extends StatelessWidget {
   }
 }
 
-/// Team mode: the Hostelzy team's members.
+/// Team mode: the Ghonslo team's members.
 class TeamMembersScreen extends StatelessWidget {
   const TeamMembersScreen({super.key});
   @override
@@ -120,7 +120,7 @@ class TeamMembersScreen extends StatelessWidget {
       children: [
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 12, 16, 14),
-          child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [BackBtn(onTap: s.back), const SizedBox(width: 12), const Expanded(child: PageHead(kicker: 'Hostelzy team', title: 'Team members', size: 28))]),
+          child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [BackBtn(onTap: s.back), const SizedBox(width: 12), const Expanded(child: PageHead(kicker: 'Ghonslo team', title: 'Team members', size: 28))]),
         ),
         Expanded(
           child: Scroll(

@@ -16,7 +16,7 @@ insert into public.beds (id, hostel_id, room_id, letter) values
 select test.act('authenticated', 'fb-booker');
 insert into public.holds (hostel_id, bed_id, opt) values ('e0000000-0000-0000-0000-000000000001', 'e2000000-0000-0000-0000-00000000000a', 'advance');
 create temp table h1 as select id, ref, status, expires_at from public.holds where bed_id = 'e2000000-0000-0000-0000-00000000000a';
-select test.eq((select (ref ~ '^HZ-[0-9]+$')::text || ' ' || status || ' ' || (expires_at is null)::text from h1), 'true waiting true');
+select test.eq((select (ref ~ '^GN-[0-9]+$')::text || ' ' || status || ' ' || (expires_at is null)::text from h1), 'true waiting true');
 insert into public.payments (hostel_id, hold_id, kind, amount, note) select 'e0000000-0000-0000-0000-000000000001', id, 'advance', 3000, ref from h1;
 -- a second hold on the same bed is refused
 select test.act('authenticated', 'fb-other');

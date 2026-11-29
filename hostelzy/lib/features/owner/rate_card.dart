@@ -12,7 +12,7 @@ import '../payments/payments_sheets.dart';
 // ------------------------------------------------------------ F16 rate card
 
 /// F16 rate card, F22 Area 3 `rates`: one table (room type / walk-in /
-/// Hostelzy price), one UPI ID, "Rooms and floors ›", then which rooms have
+/// Ghonslo price), one UPI ID, "Rooms and floors ›", then which rooms have
 /// AC. Saved with the Save button under it (OwnerManageScreen).
 class RateCard extends StatelessWidget {
   const RateCard({super.key});
@@ -33,7 +33,7 @@ class RateCard extends StatelessWidget {
       children: [
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 0, 16, 6),
-          child: Css(s: 13, c: p.mu, child: const Row(children: [Expanded(child: T('Room type')), SizedBox(width: 10), SizedBox(width: priceW, child: T('Walk-in')), SizedBox(width: 10), SizedBox(width: hzW, child: T('Hostelzy'))])),
+          child: Css(s: 13, c: p.mu, child: const Row(children: [Expanded(child: T('Room type')), SizedBox(width: 10), SizedBox(width: priceW, child: T('Walk-in')), SizedBox(width: 10), SizedBox(width: hzW, child: T('Ghonslo'))])),
         ),
         Container(
           decoration: BoxDecoration(border: Border(top: bs(2, p.tx))),
@@ -67,7 +67,7 @@ class RateCard extends StatelessWidget {
                           ),
                         ),
                         const SizedBox(width: 10),
-                        // F03: the Hostelzy price is the walk-in price minus any monthly deal.
+                        // F03: the Ghonslo price is the walk-in price minus any monthly deal.
                         () {
                           final off = deal.covers(t.ac) && deal.on.contains('monthly');
                           return SizedBox(width: hzW, child: T(fmt(off ? v - monthlyOff : v), w: 800, s: 15, c: off ? p.gn : p.tx));

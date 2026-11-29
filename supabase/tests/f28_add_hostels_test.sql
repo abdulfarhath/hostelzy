@@ -24,7 +24,7 @@ select test.fails($$select public.add_hostel(pg_temp.p('{"name":"X"}'))$$, 'host
 select test.fails($$select public.add_hostel(pg_temp.p('{"lat":12.9}'))$$, 'pin');
 select test.fails($$select public.add_hostel(pg_temp.p('{"owner_phone":"12345"}'))$$, '10 digits');
 select test.fails($$select public.add_hostel(pg_temp.p('{"rent":500}'))$$, 'rent');
-select test.fails($$select public.add_hostel(pg_temp.p('{"partner_code":"HZ-PART-99","rent_min":7000,"rent_max":9000}'))$$, 'partner code');
+select test.fails($$select public.add_hostel(pg_temp.p('{"partner_code":"GN-PART-99","rent_min":7000,"rent_max":9000}'))$$, 'partner code');
 
 -- ------------------------------------------------------------ dedupe
 -- same owner phone as the live hostel's owner (profile)
@@ -111,16 +111,16 @@ select test.eq((public.my_added_hostel() ->> 'name'), 'Second PG');
 select test.act('authenticated', 'fb-f28-adder');
 select test.blocked($$select public.new_partner('Partner P', '9876528003', 'pp@upi')$$);
 select test.act('authenticated', 'fb-f28-team', true);
-select test.eq(public.new_partner('Partner P', '9876528003', 'pp@upi'), 'HZ-PART-1');
-select test.eq(public.new_partner('Partner Q', '9876528004'), 'HZ-PART-2');
+select test.eq(public.new_partner('Partner P', '9876528003', 'pp@upi'), 'GN-PART-1');
+select test.eq(public.new_partner('Partner Q', '9876528004'), 'GN-PART-2');
 select test.act('authenticated', 'fb-f28-partner');
-select test.fails($$select public.add_hostel(pg_temp.p('{"partner_code":"HZ-PART-1","owner_phone":"9876528040","lat":17.4100,"lng":78.3600}'))$$, 'rent');
-select test.eq((public.add_hostel(pg_temp.p('{"name":"Partner PG One","partner_code":"hz-part-1","rent_min":7000,"rent_max":9000,"owner_phone":"9876528040","lat":17.4100,"lng":78.3600}')) ->> 'duplicate'), 'false');
+select test.fails($$select public.add_hostel(pg_temp.p('{"partner_code":"GN-PART-1","owner_phone":"9876528040","lat":17.4100,"lng":78.3600}'))$$, 'rent');
+select test.eq((public.add_hostel(pg_temp.p('{"name":"Partner PG One","partner_code":"gn-part-1","rent_min":7000,"rent_max":9000,"owner_phone":"9876528040","lat":17.4100,"lng":78.3600}')) ->> 'duplicate'), 'false');
 -- a partner can have many in progress
-select test.eq((public.add_hostel(pg_temp.p('{"name":"Partner PG Two","partner_code":"HZ-PART-1","rent_min":6000,"rent_max":8000,"owner_phone":"9876528041","lat":17.4150,"lng":78.3650}')) ->> 'duplicate'), 'false');
+select test.eq((public.add_hostel(pg_temp.p('{"name":"Partner PG Two","partner_code":"GN-PART-1","rent_min":6000,"rent_max":8000,"owner_phone":"9876528041","lat":17.4150,"lng":78.3650}')) ->> 'duplicate'), 'false');
 reset role;
 select set_config('request.jwt.claims', '', false);
-select test.rows($$select count(*) from public.hostels where added_by = 'fb-f28-partner' and source = 'partner' and partner_code = 'HZ-PART-1' and rent_min = 7000 and rent_max = 9000$$, 1);
+select test.rows($$select count(*) from public.hostels where added_by = 'fb-f28-partner' and source = 'partner' and partner_code = 'GN-PART-1' and rent_min = 7000 and rent_max = 9000$$, 1);
 select set_config('hz.f28p', (select id::text from public.hostels where name = 'Partner PG One'), false);
 -- no ₹20 until the team ticks "checked"
 select test.act('authenticated', 'fb-f28-partner');
@@ -130,14 +130,14 @@ select test.fails($$select public.check_partner_hostel(current_setting('hz.f28a'
 select public.check_partner_hostel(current_setting('hz.f28p')::uuid);
 select public.check_partner_hostel(current_setting('hz.f28p')::uuid);
 select test.rows($$select count(*) from public.reward_ledger where kind = 'hostel_listed' and user_id = 'fb-f28-partner' and amount = 20$$, 1);
-select test.eq((select listed || ' ' || checked || ' ' || due || ' ' || paid from public.partners_due() where code = 'HZ-PART-1'), '2 1 20 0');
+select test.eq((select listed || ' ' || checked || ' ' || due || ' ' || paid from public.partners_due() where code = 'GN-PART-1'), '2 1 20 0');
 -- console › Payments: both payouts due, with the UPI id to pay
 select test.rows($$select count(*) from public.payouts_due()$$, 2);
 select test.eq((select upi from public.payouts_due() where kind = 'hostel_added'), 'asha@upi');
 select test.eq((select upi || ' ' || who from public.payouts_due() where kind = 'hostel_listed'), 'pp@upi Partner P');
 select public.mark_payout_paid((select ledger_id from public.payouts_due() where kind = 'hostel_listed'), 'UTR123');
 select test.rows($$select count(*) from public.payouts_due()$$, 1);
-select test.eq((select due || ' ' || paid from public.partners_due() where code = 'HZ-PART-1'), '0 20');
+select test.eq((select due || ' ' || paid from public.partners_due() where code = 'GN-PART-1'), '0 20');
 select test.act('authenticated', 'fb-f28-partner');
 select test.blocked($$select public.mark_payout_paid((select id from public.reward_ledger where kind = 'hostel_added' limit 1), 'x')$$);
 select test.blocked($$select * from public.partners_due()$$);

@@ -1,4 +1,4 @@
--- F24 item 14: "Did you join?" answers, for the Hostelzy team only.
+-- F24 item 14: "Did you join?" answers, for the Ghonslo team only.
 \set ON_ERROR_STOP 1
 set client_min_messages = warning;
 \o /dev/null

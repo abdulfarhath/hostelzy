@@ -5,7 +5,7 @@ import '../../state.dart';
 import '../../ui/common.dart';
 import '../../ui/kit.dart';
 
-// F08 verified reviews and the Hostelzy rank: resident review forms (boards 1–2),
+// F08 verified reviews and the Ghonslo rank: resident review forms (boards 1–2),
 // the tenant's Reviews screen (3), the owner's ranking (5) and replies (6).
 
 /// A row of [n] small stars, filled up to [filled].
@@ -141,7 +141,7 @@ class ReviewCard extends StatelessWidget {
                     ),
                   const Spacer(),
                   if (s.reportedReviews.contains(r.id))
-                    T('Reported to Hostelzy', s: 12, c: p.mu)
+                    T('Reported to Ghonslo', s: 12, c: p.mu)
                   else
                     Tap(
                       key: ValueKey('report-${r.id}'),
@@ -486,7 +486,7 @@ class RankSheet extends StatelessWidget {
       child: VGap(
         gap: 10,
         children: [
-          const T('Hostels are ranked by what residents and Hostelzy can check, never by who pays.', s: 14, lh: 1.45),
+          const T('Hostels are ranked by what residents and Ghonslo can check, never by who pays.', s: 14, lh: 1.45),
           for (final k in rankWeights.keys) Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [T(rankLabel[k]!, s: 14), T('${(rankWeights[k]! * 100).round()}%', w: 800, s: 14)]),
           // F24 item 20 (DECISIONS F10): the 80+ bed plan's featured spot, said plainly.
         ],
@@ -496,7 +496,7 @@ class RankSheet extends StatelessWidget {
 }
 
 /// F08 board 6, F24 4a (`revReport`): the owner reports a review that breaks
-/// the rules. The Hostelzy team reads it and hides the review if it does.
+/// the rules. The Ghonslo team reads it and hides the review if it does.
 class ReviewReportSheet extends StatelessWidget {
   const ReviewReportSheet({super.key});
   @override
@@ -523,7 +523,7 @@ class ReviewReportSheet extends StatelessWidget {
                 ),
               ),
             ),
-          Cta('Send to Hostelzy', height: 54, px: 16, fs: 15, onTap: s.sendReviewReport),
+          Cta('Send to Ghonslo', height: 54, px: 16, fs: 15, onTap: s.sendReviewReport),
         ],
       ),
     );

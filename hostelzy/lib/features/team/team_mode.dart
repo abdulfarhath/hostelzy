@@ -3,7 +3,7 @@ part of '../../state.dart';
 // team mode
 mixin _TeamModeData {
 
-  /// Hostelzy team tools are open on this phone. B7: only for Google
+  /// Ghonslo team tools are open on this phone. B7: only for Google
   /// accounts with the Firebase `team` claim (the passcode is gone).
   bool teamUnlocked = false;
 
@@ -18,14 +18,14 @@ extension TeamModeActions on AppState {
     update(() => sheet = 'team');
   }
 
-  /// Asks Firebase whether this Google account is on the Hostelzy team.
+  /// Asks Firebase whether this Google account is on the Ghonslo team.
   Future<void> checkTeam() async {
     if (account == null) return toastMsg('Team Google account needed');
     if (teamChecking) return;
     update(() => teamChecking = true);
     final ok = await signIn.isTeam();
     update(() => teamChecking = false);
-    if (!ok) return toastMsg('${account!.email} isn’t a Hostelzy team account.');
+    if (!ok) return toastMsg('${account!.email} isn’t a Ghonslo team account.');
     update(() {
       teamUnlocked = true;
       sheet = null;

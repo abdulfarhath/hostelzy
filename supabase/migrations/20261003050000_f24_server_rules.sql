@@ -1,5 +1,5 @@
 -- F24 Wave 3a: server rules (items 17, 19, 20, 21).
---   17. Owner-only areas (DECISIONS F14): the plan and its invoices, Hostelzy
+--   17. Owner-only areas (DECISIONS F14): the plan and its invoices, Ghonslo
 --       credits, deals, rates (the rate card and a room's rent / AC) and Fair
 --       Play cases and strikes belong to the owner. Managers keep beds,
 --       residents, enquiries, complaints, menus and layouts.
@@ -178,7 +178,7 @@ create or replace function public.invoice_push() returns trigger
 language plpgsql security definer set search_path = ''
 as $$
 begin
-  perform public.notify_owner(new.hostel_id, 'New Hostelzy invoice: ₹' || new.amount,
+  perform public.notify_owner(new.hostel_id, 'New Ghonslo invoice: ₹' || new.amount,
     new.ref || ' · due ' || to_char(new.due, 'FMDD Mon') || '. Pay by UPI from Manage › Your plan.',
     jsonb_build_object('screen', 'oPlan', 'kind', 'plan', 'ref', new.ref));
   return new;
@@ -206,7 +206,7 @@ begin
       update public.invoices set pushed = pushed || array[5, 15] where id = i.id;
       n := n + 1;
     elsif late < 15 and not (5 = any(i.pushed)) then
-      perform public.notify_owner(i.hostel_id, 'Your Hostelzy plan is ' || late || ' days late',
+      perform public.notify_owner(i.hostel_id, 'Your Ghonslo plan is ' || late || ' days late',
         'Pay ₹' || i.amount || ' by ' || to_char(i.due + 15, 'FMDD Mon') || ' to keep your deals showing.',
         jsonb_build_object('screen', 'oPlan', 'kind', 'plan', 'ref', i.ref));
       update public.invoices set pushed = pushed || 5 where id = i.id;

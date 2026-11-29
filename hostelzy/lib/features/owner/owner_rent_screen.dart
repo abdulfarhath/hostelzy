@@ -25,7 +25,7 @@ String rentReminder(AppState s, Resident r) {
       ? 'is late'
       : 'is due';
   final upi = s.ownerUpi[s.ownHid]?.id ?? '';
-  return 'Hi ${r.name.split(' ').first}, $month rent ${fmt(r.amt)} for bed ${r.bed} $when. Pay in the Hostelzy app${upi.isEmpty ? '' : ' or by UPI to $upi'}.';
+  return 'Hi ${r.name.split(' ').first}, $month rent ${fmt(r.amt)} for bed ${r.bed} $when. Pay in the Ghonslo app${upi.isEmpty ? '' : ' or by UPI to $upi'}.';
 }
 
 /// F29 Part 1: the thanks for a paid row, with the month the rent came in
