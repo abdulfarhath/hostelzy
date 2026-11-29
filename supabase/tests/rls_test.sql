@@ -168,7 +168,7 @@ select test.blocked($$insert into public.push_tokens (token, user_id) values ('x
 select test.act('anon', null);
 select test.rows('select count(*) from public.push_tokens', 0);
 
--- ------------------------------------------------------------ Hostelzy team
+-- ------------------------------------------------------------ Ghonslo team
 select test.act('authenticated', 'fb-team', true);
 select test.rows('select count(*) from public.hostels', 2);
 select test.rows('select count(*) from public.fair_reports', 1);

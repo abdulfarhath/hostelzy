@@ -8,7 +8,7 @@ import 'package:hostelzy/state.dart';
 import 'package:hostelzy/ui/common.dart' show BackBtn;
 import 'package:hostelzy/ui/shell.dart';
 
-// F22 Area 4: the Hostelzy team's tools. Add hostel (one wizard frame, rooms
+// F22 Area 4: the Ghonslo team's tools. Add hostel (one wizard frame, rooms
 // as floor cards, the go-live checklist), the onboarding tracker by stage,
 // owner payments (match, then tap) and Fair Play cases (decide inline).
 

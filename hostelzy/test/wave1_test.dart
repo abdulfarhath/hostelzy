@@ -184,7 +184,7 @@ void main() {
       await tester.pump();
     }
     expect(s.meterOff, isTrue);
-    expect(find.textContaining('starts after Hostelzy’s next server update'), findsOneWidget);
+    expect(find.textContaining('starts after Ghonslo’s next server update'), findsOneWidget);
     s.dispose();
   });
 
@@ -254,7 +254,7 @@ void main() {
     final s = AppState(start: 'oCase', role: 'owner');
     await _pump(tester, s);
     expect(find.text('Photo from Teja'.toUpperCase()), findsOneWidget);
-    expect(find.text('Shown only to you and the Hostelzy team.'), findsNothing); // F31
+    expect(find.text('Shown only to you and the Ghonslo team.'), findsNothing); // F31
     expect(find.text('Add a photo to your reply'), findsOneWidget);
     await _tap(tester, find.byKey(const ValueKey('casePhoto')));
     expect(s.toast, 'Photo: sample data');
@@ -274,7 +274,7 @@ void main() {
     }
     expect(server.calls.where((x) => x.startsWith('upload') || x.startsWith('casePhoto') || x.startsWith('reply')).toList(), ['upload saisri fb-owner 10', 'casePhoto case-1 saisri/fb-owner/1.jpg', 'reply case-1 He walked in himself.']);
     expect(o.fpPhoto, isNull);
-    expect(o.toast, 'Reply and photo saved. The Hostelzy team reads them before deciding.');
+    expect(o.toast, 'Reply and photo saved. The Ghonslo team reads them before deciding.');
     o.dispose();
   });
 

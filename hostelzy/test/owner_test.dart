@@ -72,7 +72,7 @@ void main() {
     expect((s.sheet, s.rBed), ('addR', free.id));
     expect(find.text('Add a resident'), findsOneWidget);
     expect(find.text('+91'), findsOneWidget);
-    expect(find.text('Came from the Hostelzy app? Use the phone number they booked with, so it counts.'), findsOneWidget);
+    expect(find.text('Came from the Ghonslo app? Use the phone number they booked with, so it counts.'), findsOneWidget);
     await tester.enterText(find.descendant(of: find.byKey(const ValueKey('addName')), matching: find.byType(EditableText)), 'Kiran Kumar');
     await tester.enterText(find.descendant(of: find.byKey(const ValueKey('addPhone')), matching: find.byType(EditableText)), '9876500021');
     await tester.pump();

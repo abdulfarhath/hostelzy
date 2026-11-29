@@ -52,9 +52,9 @@ extension PlanActions on AppState {
   String? ownerOnlyWhat(String screen, String moreTab) {
     if (!managerHere) return null;
     return switch (screen) {
-      'oPlan' || 'oInvoice' || 'oPayStatus' => 'see the Hostelzy plan and its invoices',
+      'oPlan' || 'oInvoice' || 'oPayStatus' => 'see the Ghonslo plan and its invoices',
       'oCase' || 'oStrike' => 'see and answer Fair Play checks',
-      'oMore' when moreTab == 'deals' => 'change Hostelzy deals',
+      'oMore' when moreTab == 'deals' => 'change Ghonslo deals',
       'oMore' when moreTab == 'rates' => 'change rates, AC rooms and the UPI ID',
       _ => null,
     };

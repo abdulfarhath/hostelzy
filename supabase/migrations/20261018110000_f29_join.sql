@@ -10,7 +10,7 @@
 --   decide_join(id, approve, note)                                   (staff; approve = a stay)
 --   ask_id_again(id) → tenant phone                                  (staff; a push + the WhatsApp text)
 --   expire_join_tokens()   pg_cron, hourly
--- Hostelzy never stores the ID image or number: Drive gets the file (wave 4),
+-- Ghonslo never stores the ID image or number: Drive gets the file (wave 4),
 -- the WhatsApp path stores only the tick. The Drive option shows only when
 -- owner_drive (wave 4) has a row: join_request_info returns drive = false
 -- until then (Build 4 wiring point).
@@ -163,7 +163,7 @@ begin
     values (j.hostel_id, j.bed_id, j.tenant_id, j.tenant_name, j.tenant_phone, j.fee, j.advance, j.tenant_date, true);
     update public.join_requests set status = 'approved', decided_at = now(), note = trim(coalesce(p_note, '')) where id = j.id;
     insert into public.push_outbox (user_id, title, body, data)
-    values (j.tenant_id, 'You’re in. Welcome to ' || hn, 'Bed ' || public.bed_label(j.bed_id) || ' · open Hostelzy to see your stay.', jsonb_build_object('screen', 'rHome', 'kind', 'join'));
+    values (j.tenant_id, 'You’re in. Welcome to ' || hn, 'Bed ' || public.bed_label(j.bed_id) || ' · open Ghonslo to see your stay.', jsonb_build_object('screen', 'rHome', 'kind', 'join'));
   else
     update public.join_requests set status = 'declined', decided_at = now(), note = trim(coalesce(p_note, '')) where id = j.id;
     insert into public.push_outbox (user_id, title, body, data)

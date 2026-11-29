@@ -57,13 +57,13 @@ language plpgsql security definer set search_path = ''
 as $$
 declare c text; n int;
 begin
-  if not public.is_team() then raise exception 'only the Hostelzy team adds partners'; end if;
+  if not public.is_team() then raise exception 'only the Ghonslo team adds partners'; end if;
   if length(trim(coalesce(p_name, ''))) < 2 then raise exception 'add the partner''s name'; end if;
   if coalesce(p_phone, '') !~ '^[6-9][0-9]{9}$' then raise exception 'the partner''s phone needs 10 digits'; end if;
   select count(*) into n from public.partners;
   loop
     n := n + 1;
-    c := 'HZ-PART-' || n;
+    c := 'GN-PART-' || n;
     exit when not exists (select 1 from public.partners where code = c);
   end loop;
   insert into public.partners (code, name, phone, upi) values (c, trim(p_name), p_phone, trim(coalesce(p_upi, '')));
@@ -124,7 +124,7 @@ begin
     on conflict (event_key) do nothing;
     if found then
       insert into public.push_outbox (user_id, title, body, data)
-      values (new.added_by, new.name || ' is verified', '₹200 is yours. Hostelzy pays it by UPI' || case when m > date_trunc('month', (now() at time zone 'Asia/Kolkata'))::date then ' in ' || to_char(m, 'Month') else '' end || '. Open Your hostel to add your UPI ID.',
+      values (new.added_by, new.name || ' is verified', '₹200 is yours. Ghonslo pays it by UPI' || case when m > date_trunc('month', (now() at time zone 'Asia/Kolkata'))::date then ' in ' || to_char(m, 'Month') else '' end || '. Open Your hostel to add your UPI ID.',
         jsonb_build_object('screen', 'myAdd', 'hostel', new.id));
     end if;
   end if;
@@ -141,9 +141,9 @@ language plpgsql security definer set search_path = ''
 as $$
 declare h record; m date;
 begin
-  if not public.is_team() then raise exception 'only the Hostelzy team checks listings'; end if;
+  if not public.is_team() then raise exception 'only the Ghonslo team checks listings'; end if;
   select * into h from public.hostels where id = p_hostel;
-  if h.id is null then raise exception 'that hostel isn''t on Hostelzy'; end if;
+  if h.id is null then raise exception 'that hostel isn''t on Ghonslo'; end if;
   if h.source <> 'partner' or h.partner_code is null then raise exception 'not a partner listing'; end if;
   if h.status not in ('listed', 'live') then raise exception 'list it first'; end if;
   m := public.reward_cap_month(20);
@@ -195,7 +195,7 @@ create or replace function public.mark_payout_paid(p_ledger uuid, p_utr text def
 language plpgsql security definer set search_path = ''
 as $$
 begin
-  if not public.is_team() then raise exception 'only the Hostelzy team marks payouts'; end if;
+  if not public.is_team() then raise exception 'only the Ghonslo team marks payouts'; end if;
   if not exists (select 1 from public.reward_ledger where id = p_ledger and kind in ('hostel_added', 'hostel_listed')) then raise exception 'no such payout'; end if;
   insert into public.reward_payouts (ledger_id, utr) values (p_ledger, trim(coalesce(p_utr, ''))) on conflict (ledger_id) do nothing;
 end $$;
@@ -258,7 +258,7 @@ $$;
 -- "Add a hostel" (S92). p: name, gender, lat, lng, area, rent (resident) or
 -- rent_min + rent_max (partner), share, food, owner_name, owner_phone,
 -- partner_code. Returns {duplicate: false, hostel_id} or, when the same
--- owner phone or the same name within 150 m is already on Hostelzy,
+-- owner phone or the same name within 150 m is already on Ghonslo,
 -- {duplicate: true, hostel_id, name} and makes nothing.
 create or replace function public.add_hostel(p jsonb) returns jsonb
 language plpgsql security definer set search_path = ''
@@ -333,7 +333,7 @@ end $$;
 revoke execute on function public.asked_owner(uuid) from public, anon;
 grant execute on function public.asked_owner(uuid) to authenticated;
 
--- S93 "Your hostel on Hostelzy": the adder's latest hostel and its steps.
+-- S93 "Your hostel on Ghonslo": the adder's latest hostel and its steps.
 -- Added ✓ → Owner asked (owner_asked_at) → Owner agreed (a claim for it) →
 -- Verified (live) → ₹200 paid (reward_payouts). Null when nothing was added.
 -- The owner's phone comes back only to the adder (they typed it).

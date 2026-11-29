@@ -841,7 +841,7 @@ class RenderCssRow extends RenderBox with ContainerRenderObjectMixin<RenderBox, 
   bool hitTestChildren(BoxHitTestResult result, {required Offset position}) => defaultHitTestChildren(result, position: position);
 }
 
-/// The Hostelzy room mark (logo B3-a2). [mono] paints it in one colour, for
+/// The Ghonslo room mark (logo B3-a2). [mono] paints it in one colour, for
 /// the red Welcome screen where the red bed would disappear.
 class BrandMark extends StatelessWidget {
   const BrandMark({super.key, required this.size, this.mono});

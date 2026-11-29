@@ -31,7 +31,7 @@ extension MyStayActions on AppState {
   /// "Anjani Residency · Room 204 · Bed B"
   String get stayLine => [stayHostel.name, if (stayRoom.isNotEmpty) 'Room $stayRoom', if (stayBedLetter.isNotEmpty) 'Bed $stayBedLetter'].join(' · ');
 
-  /// The owner's WhatsApp number, when Hostelzy has it (never a sample on the server).
+  /// The owner's WhatsApp number, when Ghonslo has it (never a sample on the server).
   String get stayOwnerPhone => ownerWa(stayHostel.id);
 
   /// This month's rent payment: the sample in demo builds; on the server the
@@ -59,7 +59,7 @@ extension MyStayActions on AppState {
     final existing = myRentPay;
     if (existing != null) return payByUpi(existing);
     final st = myStay;
-    if (st == null || st.key == null) return toastMsg('Stay not on Hostelzy yet');
+    if (st == null || st.key == null) return toastMsg('Stay not on Ghonslo yet');
     if (st.rent <= 0) return toastMsg('Rent not set yet');
     // F24 #25: this month's electricity share goes on the same payment.
     final ok = await _write(() => data.startRent(hid: st.hid, stayKey: st.key!, amount: st.rent + myElectricity, note: rentNote));

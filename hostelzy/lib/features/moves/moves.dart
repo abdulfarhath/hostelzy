@@ -82,16 +82,16 @@ extension MoveActions on AppState {
     if (to == null) return;
     if (onServer) {
       final key = findBed(stayHostel.id, to).b?.key;
-      if (key == null) return toastMsg('That bed isn’t on Hostelzy yet.');
+      if (key == null) return toastMsg('That bed isn’t on Ghonslo yet.');
       if (!await _moveWrite(() => data.askMove(key))) return;
       update(() => swapSent = true);
-      return toastMsg('Sent. $stayOwner accepts it in Hostelzy.');
+      return toastMsg('Sent. $stayOwner accepts it in Ghonslo.');
     }
     update(() {
       swapSent = true;
       moves = [MoveReq(id: 'm${_nowMs()}', hid: stayHostel.id, stayKey: '', kind: 'swap', status: 'open', name: meName, bed: myStay?.bed ?? '', toBed: to, at: _nowMs()), ...moves.where((m) => m.kind != 'swap')];
     });
-    toastMsg('Sent. $stayOwner accepts it in Hostelzy.');
+    toastMsg('Sent. $stayOwner accepts it in Ghonslo.');
   }
 
   Future<void> withdrawMove(MoveReq m) async {

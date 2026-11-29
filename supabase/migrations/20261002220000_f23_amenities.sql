@@ -126,7 +126,7 @@ as $$
 declare me text := public.uid(); n int;
 begin
   if me is null then raise exception 'sign in first'; end if;
-  if not exists (select 1 from public.hostels h where h.id = p_hostel) then raise exception 'that hostel isn''t on Hostelzy'; end if;
+  if not exists (select 1 from public.hostels h where h.id = p_hostel) then raise exception 'that hostel isn''t on Ghonslo'; end if;
   if public.is_staff(p_hostel) or public.is_team() then
     role := 'staff';
     select p.name into name from public.profiles p where p.id = me;

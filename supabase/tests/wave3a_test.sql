@@ -118,9 +118,9 @@ insert into public.invoices (ref, hostel_id, beds, amount, due) values
   ('HZ-INV-W3-1', 'a5000000-0000-0000-0000-000000000001', 8, 499, (now() at time zone 'Asia/Kolkata')::date - 6),
   ('HZ-INV-W3-2', 'a5000000-0000-0000-0000-000000000002', 81, 1499, (now() at time zone 'Asia/Kolkata')::date - 16);
 -- only the owners hear about the invoice, not the manager
-select test.rows($$select count(*) from public.push_outbox where title = 'New Hostelzy invoice: ₹499' and user_id = 'fb-w3-owner' and data ->> 'kind' = 'plan' and kind is null$$, 1);
+select test.rows($$select count(*) from public.push_outbox where title = 'New Ghonslo invoice: ₹499' and user_id = 'fb-w3-owner' and data ->> 'kind' = 'plan' and kind is null$$, 1);
 select test.rows($$select count(*) from public.push_outbox where user_id = 'fb-w3-mgr'$$, 0);
-select test.rows($$select count(*) from public.push_outbox where title = 'New Hostelzy invoice: ₹1,499' or title = 'New Hostelzy invoice: ₹1499'$$, 1);
+select test.rows($$select count(*) from public.push_outbox where title = 'New Ghonslo invoice: ₹1,499' or title = 'New Ghonslo invoice: ₹1499'$$, 1);
 -- a manager can't read the invoice; the owner can
 select test.act('authenticated', 'fb-w3-mgr');
 select test.rows($$select count(*) from public.invoices where hostel_id = 'a5000000-0000-0000-0000-000000000001'$$, 0);
@@ -152,7 +152,7 @@ insert into public.stays (hostel_id, user_id, name, confirmed, joined_on, rent) 
 insert into public.payments (hostel_id, payer_id, kind, amount, status) values ('a5000000-0000-0000-0000-000000000001', 'fb-w3-paid', 'rent', 8000, 'waiting');
 delete from public.push_outbox;
 select public.money_pushes();
-select test.rows($$select count(*) from public.push_outbox where user_id = 'fb-w3-owner' and title = 'Your Hostelzy plan is 6 days late' and data ->> 'screen' = 'oPlan'$$, 1);
+select test.rows($$select count(*) from public.push_outbox where user_id = 'fb-w3-owner' and title = 'Your Ghonslo plan is 6 days late' and data ->> 'screen' = 'oPlan'$$, 1);
 select test.rows($$select count(*) from public.push_outbox where user_id = 'fb-w3-big' and title = 'Deals paused: plan 16 days late'$$, 1);
 select test.rows($$select count(*) from public.push_outbox where user_id = 'fb-w3-mgr'$$, 0);
 select test.rows($$select count(*) from public.push_outbox where user_id = 'fb-w3-res' and title = 'Rent due today' and kind = 'rent' and body = '₹8000 to Wave Three PG. Pay by UPI from Pay rent.'$$, 1);
@@ -161,7 +161,7 @@ select test.eq((select count(*)::text from public.push_outbox where user_id = 'f
 select test.rows($$select count(*) from public.push_outbox where user_id = 'fb-w3-paid'$$, 0);
 -- twice in a day: nothing new
 select public.money_pushes();
-select test.rows($$select count(*) from public.push_outbox where title like 'Your Hostelzy plan%' or title like 'Deals paused%'$$, 2);
+select test.rows($$select count(*) from public.push_outbox where title like 'Your Ghonslo plan%' or title like 'Deals paused%'$$, 2);
 select test.rows($$select count(*) from public.push_outbox where title = 'Rent due today' and user_id = 'fb-w3-res'$$, 1);
 -- the Rent switch off: closed, never sent
 update public.stays set rent_reminded_on = null;

@@ -46,7 +46,7 @@ insert into public.profiles (id, phone, name, member) values ('fb-b5-tenant', '9
 select test.act('authenticated', 'fb-b5-tenant');
 insert into public.enquiries (hostel_id, ref, name, phone) values ('b5000000-0000-0000-0000-000000000001', 'HZ-1', 'Kiran', '9111111111');
 select test.server();
-select test.eq((select ref ~ '^HZ-[0-9]{4,}$' and ref <> 'HZ-1' from public.enquiries where phone = '9111111111')::text, 'true');   -- not the app's 'HZ-1'
+select test.eq((select ref ~ '^GN-[0-9]{4,}$' and ref <> 'HZ-1' from public.enquiries where phone = '9111111111')::text, 'true');   -- not the app's 'HZ-1'
 
 -- ------------------------------------------------------------ 2. hold rules
 select test.act('authenticated', 'fb-b5-tenant');
@@ -56,11 +56,11 @@ select test.fails($$insert into public.holds (hostel_id, bed_id, opt) values ('1
 insert into public.holds (hostel_id, bed_id, opt) values ('b5000000-0000-0000-0000-000000000001', 'b5200000-0000-0000-0000-00000000000b', 'advance');
 select test.fails($$insert into public.holds (hostel_id, bed_id, opt) values ('b5000000-0000-0000-0000-000000000001', 'b5200000-0000-0000-0000-00000000000c', 'free')$$, 'hold 2 beds');
 select test.server();
-select test.eq((select ref ~ '^HZ-[0-9]{4,}$' and ref <> 'HZ-FAKE' from public.holds where bed_id = 'b5200000-0000-0000-0000-00000000000a')::text, 'true');
+select test.eq((select ref ~ '^GN-[0-9]{4,}$' and ref <> 'HZ-FAKE' from public.holds where bed_id = 'b5200000-0000-0000-0000-00000000000a')::text, 'true');
 select test.eq((select state from public.beds where id = 'b5200000-0000-0000-0000-00000000000a'), 'held');
 select test.eq((select round(extract(epoch from expires_at - started_at) / 60)::text from public.holds where bed_id = 'b5200000-0000-0000-0000-00000000000a'), '60');
 select test.eq((select coalesce(expires_at::text, 'none') from public.holds where bed_id = 'b5200000-0000-0000-0000-00000000000b'), 'none');
--- a Hostelzy Member's free hold lasts 2 hours
+-- a Ghonslo Member's free hold lasts 2 hours
 select test.act('authenticated', 'fb-b5-member');
 insert into public.holds (hostel_id, bed_id, opt) values ('b5000000-0000-0000-0000-000000000001', 'b5200000-0000-0000-0000-00000000000c', 'free');
 select test.server();
@@ -86,7 +86,7 @@ update public.enquiries set created_at = now() - interval '10 days' where phone 
 select test.act('authenticated', 'fb-owner-b5');
 -- the owner says "direct", but this phone enquired 10 days before joining
 insert into public.stays (hostel_id, name, phone, via, joined_on) values ('b5000000-0000-0000-0000-000000000001', 'Kiran', '9111111111', 'direct', current_date - 2);
--- no Hostelzy history: the owner can't claim "hz" either
+-- no Ghonslo history: the owner can't claim "hz" either
 insert into public.stays (hostel_id, name, phone, via, joined_on) values ('b5000000-0000-0000-0000-000000000001', 'Walk-in', '9333333333', 'hz', current_date);
 select test.server();
 select test.eq((select via || ' ' || ref || ' ' || late_days from public.stays where phone = '9111111111'), 'hz ' || (select ref from public.enquiries where phone = '9111111111') || ' 0');
@@ -102,7 +102,7 @@ update public.enquiries set created_at = now() - interval '10 days' where phone 
 -- added 6 days after moving in: late, and a case opens
 insert into public.stays (hostel_id, name, phone, joined_on) values ('b5000000-0000-0000-0000-000000000001', 'Kiran late', '9111111111', current_date - 6);
 select test.eq((select late_days::text from public.stays where name = 'Kiran late'), '6');
-select test.eq((select signal from public.fair_cases where hostel_id = 'b5000000-0000-0000-0000-000000000001'), 'Hostelzy resident (' || (select ref from public.enquiries where phone = '9111111111') || ') added after the 3-day limit');
+select test.eq((select signal from public.fair_cases where hostel_id = 'b5000000-0000-0000-0000-000000000001'), 'Ghonslo resident (' || (select ref from public.enquiries where phone = '9111111111') || ') added after the 3-day limit');
 select test.eq((select ref ~ '^FP-[0-9]{4}$' from public.fair_cases where hostel_id = 'b5000000-0000-0000-0000-000000000001')::text, 'true');
 -- a booked HZ hold with nobody added after 3 days opens one case, once
 insert into public.profiles (id, phone, name) values ('fb-b5-booker', '9444444444', 'Ravi');
@@ -126,7 +126,7 @@ select public.invoice_sweep();
 select test.eq((select status from public.owner_plans where hostel_id = 'b5000000-0000-0000-0000-000000000001'), 'overdue');
 -- an owner's request is never "server", so it still can't mark it paid
 select test.act('authenticated', 'fb-owner-b5');
-select test.fails($$update public.invoices set status = 'paid'$$, 'only the Hostelzy team');
+select test.fails($$update public.invoices set status = 'paid'$$, 'only the Ghonslo team');
 select test.server();
 update public.invoices set status = 'paid' where hostel_id = 'b5000000-0000-0000-0000-000000000001';
 select public.invoice_sweep();

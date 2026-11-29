@@ -4,7 +4,7 @@ part of '../../state.dart';
 // (H48 `askJoin`) and sends a WhatsApp link; the tenant opens it, signs in and
 // fills S94 `joinForm` (name, phone, date, ID sent to the owner on WhatsApp);
 // the owner reviews in Today › Joining (H49 `joinReview`) and approves: the
-// same path as "Add a resident". Hostelzy never stores the ID image or number.
+// same path as "Add a resident". Ghonslo never stores the ID image or number.
 // The Drive option (wave 4) is hidden until `owner_drive` has a row.
 
 /// H48: what the owner picks.
@@ -174,14 +174,14 @@ extension JoinActions on AppState {
       sheet = null;
     });
     final who = d.name.trim().isEmpty ? 'Hi!' : 'Hi ${d.name.trim().split(' ').first}!';
-    whatsapp('', '$who Join ${h.name} on Hostelzy for bed ${d.bed}. Fill your details here (2 min): ${joinLink(token)}');
+    whatsapp('', '$who Join ${h.name} on Ghonslo for bed ${d.bed}. Fill your details here (2 min): ${joinLink(token)}');
     toastMsg('Link made · bed ${d.bed} · 7 days');
   }
 
   /// Deep link `app/j/?t=<token>`: sign in, then S94.
   Future<void> openJoinLink(String token) async {
     final t = token.trim().toUpperCase();
-    if (!RegExp(r'^[A-Z0-9-]{6,24}$').hasMatch(t)) return toastMsg('That link isn’t a Hostelzy join link.');
+    if (!RegExp(r'^[A-Z0-9-]{6,24}$').hasMatch(t)) return toastMsg('That link isn’t a Ghonslo join link.');
     if (!needSignIn('join', () => openJoinLink(t))) return;
     JoinInfo? info;
     if (data.remote && !t.startsWith('DEMO-')) {
@@ -217,7 +217,7 @@ extension JoinActions on AppState {
   }
 
   /// S94 "Send ID on WhatsApp": the photo goes from the tenant's phone to the
-  /// owner's WhatsApp; Hostelzy keeps only the tick.
+  /// owner's WhatsApp; Ghonslo keeps only the tick.
   void sendIdOnWhatsApp() {
     final i = joinInfo;
     if (i == null) return;

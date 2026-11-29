@@ -232,7 +232,7 @@ class LocalReminders implements Reminders {
     if (kIsWeb || defaultTargetPlatform != TargetPlatform.android) return NoReminders();
     try {
       tzdata.initializeTimeZones();
-      // Hostelzy is a Hyderabad app: reminders follow India time.
+      // Ghonslo is a Hyderabad app: reminders follow India time.
       tz.setLocalLocation(tz.getLocation('Asia/Kolkata'));
       final r = LocalReminders();
       await r._n.initialize(settings: _init, onDidReceiveNotificationResponse: r._tap, onDidReceiveBackgroundNotificationResponse: reminderAction);

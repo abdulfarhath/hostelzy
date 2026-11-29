@@ -5,7 +5,7 @@ import '../../state.dart';
 import '../../ui/common.dart';
 import '../../ui/kit.dart';
 
-// F03 Hostelzy deals: the owner's deal picker (board 4). F21 W2: the tenant's
+// F03 Ghonslo deals: the owner's deal picker (board 4). F21 W2: the tenant's
 // side is folded into the hostel page's price table (screens_tenant.dart).
 
 /// F03 board 4, F22 Area 3 `deals`: up to 3 switches; the ones on are green.
@@ -43,7 +43,7 @@ class OwnerDeals extends StatelessWidget {
       children: [
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 0, 16, 10),
-          child: T('Pick up to $maxDeals. Tenants who book through Hostelzy see the green price and find you in Best deals; walk-ins don’t get them. ${on.length} of $maxDeals on.', s: 14, c: p.mu, lh: 1.4),
+          child: T('Pick up to $maxDeals. Tenants who book through Ghonslo see the green price and find you in Best deals; walk-ins don’t get them. ${on.length} of $maxDeals on.', s: 14, c: p.mu, lh: 1.4),
         ),
         if (h.ac && h.hasNon)
           Padding(

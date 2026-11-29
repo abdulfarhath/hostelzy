@@ -32,14 +32,14 @@ as $$
 declare me text := public.uid(); r text;
 begin
   if me is null or not public.is_verified() then raise exception 'sign in first'; end if;
-  if not public.is_live(p_hostel) then raise exception 'this hostel isn''t on Hostelzy yet'; end if;
+  if not public.is_live(p_hostel) then raise exception 'this hostel isn''t on Ghonslo yet'; end if;
   select e.ref into r from public.enquiries e
   where e.hostel_id = p_hostel and e.tenant_id = me and coalesce(e.bed, '') = coalesce(p_bed, '') and e.dup_of is null
     and (not e.contacted or e.created_at > now() - interval '60 days')
   order by (not e.contacted) desc, e.created_at desc limit 1;
   if r is not null then return r; end if;
   insert into public.enquiries (hostel_id, tenant_id, ref, name, phone, bed, source, msg)
-  values (p_hostel, me, 'new', coalesce(nullif(btrim(p_name), ''), 'Hostelzy user'), coalesce(p_phone, ''), p_bed, coalesce(p_source, ''), coalesce(p_msg, ''))
+  values (p_hostel, me, 'new', coalesce(nullif(btrim(p_name), ''), 'Ghonslo user'), coalesce(p_phone, ''), p_bed, coalesce(p_source, ''), coalesce(p_msg, ''))
   returning ref into r;
   return r;
 end $$;
@@ -71,7 +71,7 @@ begin
     return new;
   end if;
   if old.author_id = public.uid() then
-    if old.hidden then raise exception 'this review was hidden by Hostelzy'; end if;
+    if old.hidden then raise exception 'this review was hidden by Ghonslo'; end if;
     if (to_jsonb(new) - mine) <> (to_jsonb(old) - mine) then raise exception 'you can change only your stars and words'; end if;
     new.edited_at := now();
     return new;
@@ -182,7 +182,7 @@ create or replace function public.decide_review_report(p_review uuid, p_hide boo
 language plpgsql security definer set search_path = ''
 as $$
 begin
-  if not public.is_team() then raise exception 'only the Hostelzy team decides reports'; end if;
+  if not public.is_team() then raise exception 'only the Ghonslo team decides reports'; end if;
   update public.reviews set hidden = p_hide, hidden_why = case when p_hide then 'Reported for abuse' end where id = p_review;
   update public.review_reports set status = case when p_hide then 'hidden' else 'kept' end, decided_at = now()
   where review_id = p_review and status = 'open';

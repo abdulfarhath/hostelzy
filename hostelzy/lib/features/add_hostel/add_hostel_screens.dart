@@ -9,7 +9,7 @@ import '../../ui/kit.dart';
 import '../explore/unverified_screen.dart' show UnverifiedBadge;
 import '../photos/photos_screens.dart' show LoadPhotos, PhotoImg;
 
-// F28 Part 2: S92 "Add a hostel", S93 "Your hostel on Hostelzy", and the
+// F28 Part 2: S92 "Add a hostel", S93 "Your hostel on Ghonslo", and the
 // Explore row "Can't find your PG? Add it".
 
 /// Explore: the end-of-list row and the empty state's row.
@@ -146,7 +146,7 @@ class AddPgScreen extends StatelessWidget {
                     gap: 6,
                     children: [
                       label('You are'),
-                      Seg(key: const ValueKey('addWho'), opts: const [('live', 'I live here'), ('partner', 'I’m a Hostelzy partner')], cur: d.partner ? 'partner' : 'live', onPick: (v) => s.update(() => d.partner = v == 'partner')),
+                      Seg(key: const ValueKey('addWho'), opts: const [('live', 'I live here'), ('partner', 'I’m a Ghonslo partner')], cur: d.partner ? 'partner' : 'live', onPick: (v) => s.update(() => d.partner = v == 'partner')),
                       if (d.partner) Field(key: const ValueKey('addPartnerCode'), value: d.partnerCode, placeholder: 'Partner code, like HZ-PART-7', onChanged: (v) => s.update(() => d.partnerCode = v.toUpperCase())),
                     ],
                   ),
@@ -158,7 +158,7 @@ class AddPgScreen extends StatelessWidget {
                       child: VGap(
                         gap: 8,
                         children: [
-                          T('Already on Hostelzy: ${dup.$2}. Ask your owner to verify it instead.', w: 800, s: 14, c: p.ad, lh: 1.4),
+                          T('Already on Ghonslo: ${dup.$2}. Ask your owner to verify it instead.', w: 800, s: 14, c: p.ad, lh: 1.4),
                           OutlineCta('Share the link with your owner', key: const ValueKey('addDupShare'), icon: 'msg', height: 46, fs: 14, onTap: s.shareDup),
                         ],
                       ),
@@ -231,7 +231,7 @@ class MyAddScreen extends StatelessWidget {
       children: [
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
-          child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [BackBtn(onTap: s.back), const SizedBox(width: 12), Expanded(child: PageHead(kicker: a == null ? 'Me' : a.area, title: 'Your hostel on Hostelzy', size: 26))]),
+          child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [BackBtn(onTap: s.back), const SizedBox(width: 12), Expanded(child: PageHead(kicker: a == null ? 'Me' : a.area, title: 'Your hostel on Ghonslo', size: 26))]),
         ),
         if (a == null)
           Expanded(
@@ -259,7 +259,7 @@ class MyAddScreen extends StatelessWidget {
                     const Kicker('Where it stands'),
                     _Steps(a),
                     if (a.removed)
-                      T('Removed by the Hostelzy team · no payout', s: 13, c: p.ad, w: 800, lh: 1.4)
+                      T('Removed by the Ghonslo team · no payout', s: 13, c: p.ad, w: 800, lh: 1.4)
                     else if (a.stillWaiting)
                       T('Still waiting · 60 days · you can ask again', key: const ValueKey('stillWaiting'), s: 13, c: p.mu, lh: 1.4)
                     else if (a.queued && a.payMonth != null)
@@ -287,7 +287,7 @@ class MyAddScreen extends StatelessWidget {
                         ),
                       ),
                     // The one honest line the spec asks for (F28 Part 2 step 3).
-                    T(a.partner ? '${fmt(partnerReward)} when checked' : 'Paid only when the owner agrees and Hostelzy verifies the hostel.', key: const ValueKey('honestLine'), s: 13, c: p.mu, lh: 1.45),
+                    T(a.partner ? '${fmt(partnerReward)} when checked' : 'Paid only when the owner agrees and Ghonslo verifies the hostel.', key: const ValueKey('honestLine'), s: 13, c: p.mu, lh: 1.45),
                   ],
                 ),
               ),

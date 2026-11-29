@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Hostelzy: the founder's WhatsApp sender for listed hostels (F28 28-60). Separate SIM. Read README.md first.",
+  "description": "Ghonslo: the founder's WhatsApp sender for listed hostels (F28 28-60). Separate SIM. Read README.md first.",
   "scripts": {
     "start": "node send.mjs",
     "dry": "node send.mjs --dry"

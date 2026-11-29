@@ -87,7 +87,7 @@ extension AmenityActions on AppState {
     _ => a.qty > 1 ? '${a.qty} on this floor' : 'On this floor',
   };
 
-  /// Owners and managers of [hid], the Hostelzy team, and its residents can
+  /// Owners and managers of [hid], the Ghonslo team, and its residents can
   /// change the list; tenants only see it.
   bool canEditAmenities(String hid) => (role == 'owner' && ownHid == hid) || teamUnlocked || isResidentOf(hid);
   bool isResidentOf(String hid) => role == 'resident' && myStay?.hid == hid;

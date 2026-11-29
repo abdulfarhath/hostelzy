@@ -7,7 +7,7 @@ import '../../ui/common.dart';
 import '../../ui/kit.dart';
 import '../session/settings_screens.dart' show SquareSwitch;
 
-// F20 Reminders (design "Hostelzy · F20 Reminders"): Me → Reminders (Main),
+// F20 Reminders (design "Ghonslo · F20 Reminders"): Me → Reminders (Main),
 // the water sheet (Water), add a reminder (Add), the first-time offer (Offer)
 // and the Today card on resident Home and Explore (Home, HomeTenant).
 
@@ -172,7 +172,7 @@ class RemindersScreen extends StatelessWidget {
                       gap: 8,
                       children: [
                         T('Notifications are off', w: 800, s: 15, c: p.ad),
-                        const T('Reminders can’t ring until you turn them on for Hostelzy.', s: 13),
+                        const T('Reminders can’t ring until you turn them on for Ghonslo.', s: 13),
                         Cta('Turn on notifications', icon: 'bell', height: 44, fs: 14, onTap: s.enablePush),
                       ],
                     ),

@@ -260,7 +260,7 @@ void main() {
     final n = s.enquiries.length;
     await tap(tester, find.text('Tell Srinivas on WhatsApp'));
     expect(s.enquiries.length, n);
-    expect(Uri.decodeFull(s.lastLink.toString()), contains('Hi Srinivas, I held bed ${s.holds.single.bed} at Anjani Residency on Hostelzy.'));
+    expect(Uri.decodeFull(s.lastLink.toString()), contains('Hi Srinivas, I held bed ${s.holds.single.bed} at Anjani Residency on Ghonslo.'));
     s.dispose();
   });
 
@@ -354,11 +354,11 @@ void main() {
     await tester.enterText(find.byType(EditableText).at(1), 'Rahul Varma');
     await tester.enterText(find.byType(EditableText).at(2), '90000 00001');
     await tester.pump();
-    expect(find.textContaining('Joined via Hostelzy.'), findsOneWidget);
+    expect(find.textContaining('Joined via Ghonslo.'), findsOneWidget);
     expect(find.textContaining('($ref)'), findsOneWidget);
     await tester.enterText(find.byType(EditableText).at(2), '9000000000');
     await tester.pump();
-    expect(find.textContaining('No Hostelzy enquiry, hold or booking from this number in the last 60 days.'), findsOneWidget);
+    expect(find.textContaining('No Ghonslo enquiry, hold or booking from this number in the last 60 days.'), findsOneWidget);
     await tester.enterText(find.byType(EditableText).at(2), '9000000001');
     await tester.pump();
     await tap(tester, find.text('Add resident').last);
@@ -429,7 +429,7 @@ void main() {
     expect(s.fR, 'Any');
     await tester.pump();
 
-    // Hostel page: sharing × type grid, the Hostelzy price with walk-in struck through.
+    // Hostel page: sharing × type grid, the Ghonslo price with walk-in struck through.
     await tap(tester, find.text('Anjani Residency'));
     expect(find.text('Not offered'), findsOneWidget);
     expect(find.text('₹10,800'), findsOneWidget);
@@ -481,11 +481,11 @@ void main() {
     o.dispose();
   });
 
-  testWidgets('Hostelzy deals: Explore badges, deal table, owner picks deals (F03)', (tester) async {
+  testWidgets('Ghonslo deals: Explore badges, deal table, owner picks deals (F03)', (tester) async {
     final s = AppState(start: 'explore', role: 'tenant');
     await pumpApp(tester, s);
-    // F21 W2: the green ribbon shows the Hostelzy price (or the deal's headline).
-    expect(find.textContaining('Hostelzy price ₹'), findsWidgets);
+    // F21 W2: the green ribbon shows the Ghonslo price (or the deal's headline).
+    expect(find.textContaining('Ghonslo price ₹'), findsWidgets);
     expect(find.text('₹1,000 less upfront'), findsOneWidget);
     s.update(() => s.sortBy = 'deals');
     expect(filtered(s).first.id, 'anjani');
@@ -494,7 +494,7 @@ void main() {
 
     // Hostel page: the deal sits in the rent table.
     await tap(tester, find.text('Anjani Residency'));
-    expect(find.text('Hostelzy price: ₹200 off every month · ₹500 exit · Free laundry'), findsOneWidget);
+    expect(find.text('Ghonslo price: ₹200 off every month · ₹500 exit · Free laundry'), findsOneWidget);
     expect(find.text('Pick a bed'), findsOneWidget);
 
     // Owner: max 3 deals, AC rooms only.
@@ -515,7 +515,7 @@ void main() {
     // Tenant: the table says the deal is for AC rooms only.
     s.jump('detail', 'tenant');
     await tester.pump();
-    expect(find.text('Hostelzy price: ₹200 off every month · ₹500 exit · ₹500 off first month · AC rooms only'), findsOneWidget);
+    expect(find.text('Ghonslo price: ₹200 off every month · ₹500 exit · ₹500 off first month · AC rooms only'), findsOneWidget);
     s.dispose();
   });
 
@@ -584,7 +584,7 @@ void main() {
     expect(find.text('BOOKED'), findsOneWidget);
     expect(find.text(ref), findsOneWidget);
 
-    // The booking is on the owner's Hostelzy list, and matches the phone (F05/F06).
+    // The booking is on the owner's Ghonslo list, and matches the phone (F05/F06).
     expect(s.enquiries.first.ref, ref);
     expect(s.enquiries.first.from, 'Book · Pay advance');
     expect(s.matchFor('9000000001', s.now)?.ref, ref);
@@ -821,13 +821,13 @@ void main() {
     expect(s.invoiceAmt, 899);
 
     // The invoice is due: the same screen (also at 'oInvoice') pays it by UPI
-    // to Hostelzy's UPI ID (DECISIONS 2026-10-02), with a real QR.
+    // to Ghonslo's UPI ID (DECISIONS 2026-10-02), with a real QR.
     s.update(() => s.invoice.status = 'due');
     s.go('oInvoice');
     await tester.pump();
     expect(find.text('Your plan'), findsOneWidget);
     expect(find.text('₹899'), findsOneWidget);
-    expect(find.text('Due 1 Nov · pay to Hostelzy by UPI'), findsOneWidget);
+    expect(find.text('Due 1 Nov · pay to Ghonslo by UPI'), findsOneWidget);
     expect((hostelzyUpiId, supportWhatsApp), ('9059790014@axl', '9059790014'));
     expect(find.text('9059790014@axl'), findsOneWidget);
     await tap(tester, find.byKey(const ValueKey('planQr')));
@@ -863,7 +863,7 @@ void main() {
     // Owner Today: reminder at 5 days late, deals paused at 15.
     final l5 = AppState(start: 'oToday', role: 'owner', plan: 'late5');
     await pumpApp(tester, l5);
-    expect(find.text('Your Hostelzy plan is 5 days late'), findsOneWidget);
+    expect(find.text('Your Ghonslo plan is 5 days late'), findsOneWidget);
     expect(l5.dealsOf('anjani').on, isNotEmpty);
     l5.dispose();
     final l15 = AppState(start: 'oToday', role: 'owner', plan: 'late15');
@@ -954,7 +954,7 @@ void main() {
     await pumpApp(tester, w);
     await tap(tester, find.byKey(const ValueKey('bRoomOpen-204'))); // F26 #19
     expect((w.screen, w.lRoom), ('oLayout', 204));
-    expect(find.text('Hostelzy drew a new version · check and publish'), findsOneWidget);
+    expect(find.text('Ghonslo drew a new version · check and publish'), findsOneWidget);
     final l = w.layoutOf('anjani', 204)!;
     expect(l.live, isTrue); // tenants keep seeing v1 until approval
     await tap(tester, find.text('Not working').last);
@@ -966,8 +966,8 @@ void main() {
     expect(l.pending, isFalse);
     expect(find.text('Live for tenants'), findsOneWidget);
     await tester.pump(const Duration(seconds: 3));
-    // Ask Hostelzy to draw it (F24): saved in the app, done within 48 h.
-    await tap(tester, find.text('Ask Hostelzy'));
+    // Ask Ghonslo to draw it (F24): saved in the app, done within 48 h.
+    await tap(tester, find.text('Ask Ghonslo'));
     expect(w.sheet, 'layoutReq');
     await tap(tester, find.text('Send request'));
     expect(w.shapeReqFor('anjani', 204), isNull);
@@ -975,10 +975,10 @@ void main() {
     await tap(tester, find.text('Send request'));
     final q = w.shapeReqFor('anjani', 204)!;
     expect((q.note, q.photos.length, q.status), ('Bed C is against the washroom wall.', 0, 'requested'));
-    expect(find.textContaining('Asked Hostelzy · '), findsOneWidget);
+    expect(find.textContaining('Asked Ghonslo · '), findsOneWidget);
     await tester.pump(const Duration(seconds: 4));
 
-    // Hostelzy team: sees the request, mirrors, sends it back to the owner.
+    // Ghonslo team: sees the request, mirrors, sends it back to the owner.
     w.update(() => w.screen = 'aLayout');
     await tester.pump();
     expect(find.text('“Bed C is against the washroom wall.”'), findsOneWidget);
@@ -993,7 +993,7 @@ void main() {
     await tester.pump(const Duration(seconds: 4));
     w.update(() => w.screen = 'oLayout');
     await tester.pump();
-    expect(find.text('Hostelzy drew a new version · check and publish'), findsOneWidget);
+    expect(find.text('Ghonslo drew a new version · check and publish'), findsOneWidget);
     await tap(tester, find.text('Publish v3'));
     expect((l.version, l.live, q.status, w.screen), (3, true, 'published', 'oPublished'));
     expect(l.bedRect('A').left, l.w - before.right);
@@ -1039,7 +1039,7 @@ void main() {
     expect(s.draft.photoCount, 8);
     await tap(tester, find.text('Next: residents'));
 
-    // Residents: grandfathered as Before Hostelzy.
+    // Residents: grandfathered as Before Ghonslo.
     await tester.enterText(find.descendant(of: find.byKey(const ValueKey('resName')), matching: find.byType(TextField)), 'Ravi Kumar');
     await tester.enterText(find.descendant(of: find.byKey(const ValueKey('resPhone')), matching: find.byType(TextField)), '9000000001');
     await tester.enterText(find.descendant(of: find.byKey(const ValueKey('resBed')), matching: find.byType(TextField)), '101-a');
@@ -1102,8 +1102,8 @@ void main() {
     final t = AppState(start: 'detail', role: 'tenant');
     await pumpApp(tester, t);
     expect(find.byKey(const ValueKey('verifiedBadge')), findsOneWidget);
-    expect(find.text('Beds and prices checked by Hostelzy · 1 Oct 2026'), findsOneWidget);
-    expect(find.textContaining('Visited by Hostelzy'), findsNothing);
+    expect(find.text('Beds and prices checked by Ghonslo · 1 Oct 2026'), findsOneWidget);
+    expect(find.textContaining('Visited by Ghonslo'), findsNothing);
     expect(t.stale('greenview'), isTrue);
     expect(t.rankOf('greenview'), greaterThan(t.rankOf('anjani')));
     t.dispose();
@@ -1299,7 +1299,7 @@ void main() {
     await pumpApp(tester, s);
     await tap(tester, find.text('Settings'));
     expect(s.screen, 'settings');
-    expect(find.text('Hostelzy 1.0.0 (1) · Made in Hyderabad'), findsOneWidget);
+    expect(find.text('Ghonslo 1.0.0 (1) · Made in Hyderabad'), findsOneWidget);
     // Look: Auto follows the phone.
     await tap(tester, find.text('Auto'));
     expect(s.theme, 'system');
@@ -1314,7 +1314,7 @@ void main() {
     await tap(tester, find.text('Privacy policy'));
     expect(s.lastLink.toString(), 'https://farhath.me/hostelzy/app/privacy/');
     await tester.pump(const Duration(seconds: 3));
-    // Help opens WhatsApp to Hostelzy's support number (F22: from Me).
+    // Help opens WhatsApp to Ghonslo's support number (F22: from Me).
     s.back();
     await tester.pump();
     await tap(tester, find.text('Help on WhatsApp'));
@@ -1339,7 +1339,7 @@ void main() {
     expect((s.screen, s.phone, s.signedIn, s.level), ('delDone', '', false, 'none'));
     expect(find.text('Your account is deleted'), findsOneWidget);
     expect(find.text('We removed your name, phone, Google sign-in, holds, saved hostels and rewards. Reviews stay as “Former resident”.'), findsOneWidget);
-    await tap(tester, find.text('Close Hostelzy'));
+    await tap(tester, find.text('Close Ghonslo'));
     expect(s.screen, 'welcome');
     s.dispose();
 
@@ -1365,10 +1365,10 @@ void main() {
     expect(g.toast, 'That’s a different Google account. Pick asha@gmail.com.');
     await tester.pump(const Duration(seconds: 3));
     gs.reauthFail = null;
-    gd.deleteError = 'P0001: Owners: ask Hostelzy to close or hand over your hostel first.';
+    gd.deleteError = 'P0001: Owners: ask Ghonslo to close or hand over your hostel first.';
     await tap(tester, find.text('Confirm with Google'));
     await tester.pump();
-    expect((g.screen, g.toast, gs.userDeleted), ('delConfirm', 'Owners: ask Hostelzy to close or hand over your hostel first.', false));
+    expect((g.screen, g.toast, gs.userDeleted), ('delConfirm', 'Owners: ask Ghonslo to close or hand over your hostel first.', false));
     await tester.pump(const Duration(seconds: 3));
     gd.deleteError = null;
     await tap(tester, find.text('Confirm with Google'));
@@ -1379,7 +1379,7 @@ void main() {
     // Owners with an unpaid plan can't delete yet.
     final o = AppState(start: 'delAcc', role: 'owner', plan: 'late5');
     await pumpApp(tester, o);
-    expect(find.text('Your Hostelzy plan is unpaid'), findsOneWidget);
+    expect(find.text('Your Ghonslo plan is unpaid'), findsOneWidget);
     await tap(tester, find.text('Open invoice'));
     expect(o.screen, 'oInvoice');
     o.dispose();
@@ -1409,7 +1409,7 @@ void main() {
     await tester.pump();
     await tap(tester, find.byKey(const ValueKey('manage-Room layouts')));
     expect(o.screen, 'oLayouts');
-    expect(find.text('DRAFT'), findsOneWidget); // room 204: Hostelzy's v2 to publish
+    expect(find.text('DRAFT'), findsOneWidget); // room 204: Ghonslo's v2 to publish
     expect(find.text('LIVE'), findsWidgets);
     await tap(tester, find.text('Room 201'));
     expect((o.screen, o.lRoom), ('oLayout', 201));
@@ -1417,9 +1417,9 @@ void main() {
     // Team mode (B7): only a Google account with the team claim.
     o.update(() => o.screen = 'settings');
     await tester.pump();
-    await tap(tester, find.text('Hostelzy team'));
+    await tap(tester, find.text('Ghonslo team'));
     expect(o.sheet, 'team');
-    expect(find.text('Sign in with your Hostelzy team Google account, then come back here.'), findsOneWidget);
+    expect(find.text('Sign in with your Ghonslo team Google account, then come back here.'), findsOneWidget);
     final fs = _FakeSignIn(null);
     o.update(() {
       o.signIn = fs;
@@ -1428,7 +1428,7 @@ void main() {
     await tester.pump();
     await tap(tester, find.text('Open team tools'));
     await tester.pump();
-    expect((o.teamUnlocked, o.toast), (false, 'asha@gmail.com isn’t a Hostelzy team account.'));
+    expect((o.teamUnlocked, o.toast), (false, 'asha@gmail.com isn’t a Ghonslo team account.'));
     await tester.pump(const Duration(seconds: 3));
     fs.team = true;
     await tap(tester, find.text('Open team tools'));
@@ -1570,7 +1570,7 @@ void main() {
     r.dispose();
   });
 
-  testWidgets('3-day rule: a Hostelzy resident added late shows Late and opens a Fair Play signal (F06/F07)', (tester) async {
+  testWidgets('3-day rule: a Ghonslo resident added late shows Late and opens a Fair Play signal (F06/F07)', (tester) async {
     final s = AppState(start: 'oMore', role: 'owner', moreTab: 'residents');
     await pumpApp(tester, s);
     final cases0 = s.cases.length;
@@ -1585,7 +1585,7 @@ void main() {
     expect(s.residents.first.lateDays, 0);
     expect(s.cases.length, cases0);
     await tester.pump(const Duration(seconds: 3));
-    // Late: came through Hostelzy, moved in 5 days ago, added only now.
+    // Late: came through Ghonslo, moved in 5 days ago, added only now.
     final e = Enquiry(ref: 'HZ-4700', name: 'Sandeep Kumar', phone: '9000000077', hid: 'anjani', at: s.now - 10 * 86400000, from: 'Hostel page', msg: '');
     s.update(() => s.enquiries = [...s.enquiries, e]);
     s.openAddResident();
@@ -1603,7 +1603,7 @@ void main() {
     expect(s.cases.first.status, 'new');
     await tester.pump();
     expect(find.text('LATE · 5D'), findsOneWidget);
-    // A Direct resident (no Hostelzy match) added late is not a Fair Play matter.
+    // A Direct resident (no Ghonslo match) added late is not a Fair Play matter.
     s.openAddResident();
     s.update(() {
       s.rName = 'Walk In';
@@ -1929,7 +1929,7 @@ void main() {
     await tap(tester, find.text('Continue with Google'));
     await tester.pump();
     expect((s.screen, s.account), ('login', null));
-    expect(s.toast, 'Google sign-in isn’t switched on yet. Use Hostelzy on this phone for now.');
+    expect(s.toast, 'Google sign-in isn’t switched on yet. Use Ghonslo on this phone for now.');
     (s.signIn as _FakeSignIn).fail = SignInFail.cancelled;
     await tap(tester, find.text('Continue with Google'));
     await tester.pump();
@@ -2207,7 +2207,7 @@ void main() {
     final room = s.rooms['anjani']!.last;
     s.layouts['anjani']!.remove(room.n);
     await pumpApp(tester, s);
-    expect(find.text('You edit and publish your own layouts. Want help? The Hostelzy team can draw one for you.'), findsNothing); // F31
+    expect(find.text('You edit and publish your own layouts. Want help? The Ghonslo team can draw one for you.'), findsNothing); // F31
     await tap(tester, find.text('No layout 1'));
     expect(find.text('Room ${room.label}'), findsOneWidget);
     // No layout yet → Create a layout.
@@ -2507,7 +2507,7 @@ void main() {
     // A resident invite is kept for sign-up.
     r.go('/j?c=anj-7q2');
     await tester.pumpAndSettle();
-    expect((s.pendingInvite, s.toast), ('ANJ-7Q2', 'Invite ANJ-7Q2 saved. Sign in and pick “I live in a Hostelzy PG”.'));
+    expect((s.pendingInvite, s.toast), ('ANJ-7Q2', 'Invite ANJ-7Q2 saved. Sign in and pick “I live in a Ghonslo PG”.'));
     // Any other link just opens the app.
     r.go('/somewhere/else');
     await tester.pumpAndSettle();
@@ -2676,7 +2676,7 @@ void main() {
     final h = Hold(id: 'hold-x', hid: s.ownHid, bed: '101-A', room: 101, opt: 'free', start: DateTime.now().millisecondsSinceEpoch, status: 'waiting', ref: 'HZ-5020');
     s.update(() => s.holds = [h]);
     final req = allRequests(s).single;
-    expect((req.name, req.note), ('Hostelzy tenant', 'Code HZ-5020'));
+    expect((req.name, req.note), ('Ghonslo tenant', 'Code HZ-5020'));
     s.confirmHoldReq(req);
     await Future<void>.delayed(Duration.zero);
     expect(fake.calls.last, 'holdstatus hold-x held');
@@ -3201,7 +3201,7 @@ void main() {
       ..fail = SignInFail.notSetUp
       ..lastError = 'google: clientConfigurationError';
     await s.continueWithGoogle();
-    expect(s.toast, 'Google sign-in isn’t set up for this app (google: clientConfigurationError). Use Hostelzy on this phone for now.');
+    expect(s.toast, 'Google sign-in isn’t set up for this app (google: clientConfigurationError). Use Ghonslo on this phone for now.');
     // Closing Google isn't an error.
     gs
       ..fail = SignInFail.cancelled

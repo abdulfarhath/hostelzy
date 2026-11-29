@@ -1,4 +1,4 @@
-// Hostelzy outreach (F28 28-60): the pure parts of the founder's WhatsApp sender.
+// Ghonslo outreach (F28 28-60): the pure parts of the founder's WhatsApp sender.
 // No network, no files, no WhatsApp here, so `node --test` can check every rule.
 // The runner is send.mjs; the limits and the ban risk are in README.md.
 
@@ -52,7 +52,7 @@ export const chatId = (phone) => `91${phone}@c.us`;
 
 /** The one message, word for word (F28 28-60), with the STOP line. */
 export function message(founder, hostel) {
-  return `Hi, this is ${founder} from Hostelzy, a free app where tenants find PGs in Hyderabad. ${hostel} is listed as unverified. Reply 1 to add your rent and get verified, 2 to remove it. – Hostelzy\nReply STOP to never hear from us`;
+  return `Hi, this is ${founder} from Ghonslo, a free app where tenants find PGs in Hyderabad. ${hostel} is listed as unverified. Reply 1 to add your rent and get verified, 2 to remove it. – Ghonslo\nReply STOP to never hear from us`;
 }
 
 /** A random gap of 60–180 s, in ms. [rand] is 0 ≤ r < 1 (injectable for tests). */

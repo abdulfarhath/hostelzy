@@ -1,4 +1,4 @@
--- Hostelzy F13 · schema + Row Level Security (one file: paste it into the
+-- Ghonslo F13 · schema + Row Level Security (one file: paste it into the
 -- Supabase SQL editor and press Run, or `supabase db push`).
 --
 -- Who can see what:
@@ -8,14 +8,14 @@
 --                          stays, complaints, requests, reports; published
 --                          room layouts (women's PGs: not for anonymous users)
 --   owner / manager        + everything about their own hostels
---   Hostelzy team          everything. "Team" is the `team: true` claim in the
+--   Ghonslo team          everything. "Team" is the `team: true` claim in the
 --                          user's app_metadata, which only the dashboard or the
 --                          service_role key can set. It never comes from the app.
 --
 -- Rules the database enforces, not just the app (DECISIONS "No fake
 -- behaviour"): a tenant can never mark their own payment paid; only the
 -- hostel's owner or manager confirms it. An owner can never mark their own
--- Hostelzy invoice paid. Reviews need a stay at that hostel.
+-- Ghonslo invoice paid. Reviews need a stay at that hostel.
 -- The last block refuses to finish if any table is missing RLS.
 
 -- ---------------------------------------------------------------- helpers
@@ -36,7 +36,7 @@ create table public.profiles (
   phone text,
   name text not null default '',
   role text not null default 'tenant' check (role in ('tenant', 'resident', 'owner')),
-  member boolean not null default false,          -- F09 Hostelzy Member
+  member boolean not null default false,          -- F09 Ghonslo Member
   ref_code text unique,                           -- F09 referral code
   created_at timestamptz not null default now()
 );
@@ -333,14 +333,14 @@ create table public.fair_cases (
   created_at timestamptz not null default now()
 );
 
--- Owners only add their reply; the Hostelzy team decides.
+-- Owners only add their reply; the Ghonslo team decides.
 create or replace function public.guard_case() returns trigger
 language plpgsql security definer set search_path = ''
 as $$
 begin
   if public.is_team() then return new; end if;
   if (to_jsonb(new) - 'owner_reply') <> (to_jsonb(old) - 'owner_reply') then
-    raise exception 'owners can only reply; the Hostelzy team decides';
+    raise exception 'owners can only reply; the Ghonslo team decides';
   end if;
   return new;
 end $$;
@@ -378,14 +378,14 @@ create table public.invoices (
   created_at timestamptz not null default now()
 );
 
--- Owners send the UTR; only the Hostelzy team marks an invoice paid.
+-- Owners send the UTR; only the Ghonslo team marks an invoice paid.
 create or replace function public.guard_invoice() returns trigger
 language plpgsql security definer set search_path = ''
 as $$
 begin
   if public.is_team() then return new; end if;
   if (to_jsonb(new) - 'utr' - 'status') <> (to_jsonb(old) - 'utr' - 'status') or new.status not in ('due', 'checking') then
-    raise exception 'only the Hostelzy team confirms an invoice';
+    raise exception 'only the Ghonslo team confirms an invoice';
   end if;
   return new;
 end $$;
@@ -496,7 +496,7 @@ begin
   if public.is_team() then return new; end if;
   if new.id <> old.id or new.slug <> old.slug or new.status <> old.status or new.gender <> old.gender
      or new.lat is distinct from old.lat or new.lng is distinct from old.lng then
-    raise exception 'ask the Hostelzy team to change this';
+    raise exception 'ask the Ghonslo team to change this';
   end if;
   return new;
 end $$;

@@ -197,12 +197,12 @@ class AppState extends ChangeNotifier with _FairPlayData, _RewardsData, _PlanDat
   static final seedCaseCount = seedCases().length;
 
   // F10 owner plan
-  late Invoice invoice = Invoice(ref: 'HZ-INV-1024', hid: ownHid, beds: planBeds, amt: planTiers[planTierOf(planBeds)].price, due: trialEnd.add(const Duration(days: 1)));
+  late Invoice invoice = Invoice(ref: 'GN-INV-1024', hid: ownHid, beds: planBeds, amt: planTiers[planTierOf(planBeds)].price, due: trialEnd.add(const Duration(days: 1)));
   late List<Invoice> invoices = [invoice, ...seedInvoices()];
 
   // F12 room layouts
 
-  /// Layouts drawn by the Hostelzy team, by hostel and room number.
+  /// Layouts drawn by the Ghonslo team, by hostel and room number.
   late final Map<String, Map<int, RoomLayout>> layouts = seedLayouts(rooms);
 
   /// A bed a tenant can hold: free, or freeing up soon.

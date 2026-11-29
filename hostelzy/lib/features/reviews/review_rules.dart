@@ -2,7 +2,7 @@ part of '../../state.dart';
 
 // F24 Wave 4a (F08): one review of each kind per stay, the 30-day review
 // opens after 30 days, the author can edit it, the owner replies once, and
-// anyone can report a review for abuse (the Hostelzy team decides). The
+// anyone can report a review for abuse (the Ghonslo team decides). The
 // server enforces all of it (migration 20261003060000, FOUNDER-TODO 4zr1).
 mixin _ReviewRulesData {
   /// The review behind the "Report this review" sheet (`revReport`), and why.
@@ -84,8 +84,8 @@ extension ReviewRules on AppState {
           ? 'Confirmed residents only'
           : m.contains('already replied')
           ? 'Already replied'
-          : m.contains('hidden by Hostelzy')
-          ? 'Hidden by Hostelzy'
+          : m.contains('hidden by Ghonslo')
+          ? 'Hidden by Ghonslo'
           : m.contains('edit your own review')
           ? 'Your own review'
           : 'Couldn’t save. Check your internet.');
@@ -143,6 +143,6 @@ extension ReviewRules on AppState {
       revReportFor = null;
       revReportWhy = null;
     });
-    toastMsg('Sent to the Hostelzy team');
+    toastMsg('Sent to the Ghonslo team');
   }
 }

@@ -272,7 +272,7 @@ class UpiCard extends StatelessWidget {
           const SizedBox(height: 4),
           VGap(gap: 6, children: [const T('Name shown in UPI', w: 800, s: 13), Field(key: const ValueKey('upiName'), value: u.name, onChanged: (v) => s.setOwnerUpi(u.id, v))]),
           const SizedBox(height: 4),
-          OutlineCta('Test with ₹1', icon: 'chev', height: 48, fs: 14, onTap: () => s.openLink(upiUri(id: u.id, name: u.name, amt: 1, note: 'Hostelzy test'), 'a UPI app')),
+          OutlineCta('Test with ₹1', icon: 'chev', height: 48, fs: 14, onTap: () => s.openLink(upiUri(id: u.id, name: u.name, amt: 1, note: 'Ghonslo test'), 'a UPI app')),
         ],
       ),
     );

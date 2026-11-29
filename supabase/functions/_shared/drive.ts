@@ -4,7 +4,7 @@
 //
 // Three functions share this file:
 //   drive-connect  the owner's app sends Google's server auth code (scope
-//                  drive.file) → refresh token → folder "Hostelzy / <hostel>
+//                  drive.file) → refresh token → folder "Ghonslo / <hostel>
 //                  / Tenant IDs" → stored encrypted (SQL drive_put). Also
 //                  disconnect: revoke at Google, forget the row.
 //   id-upload      the tenant's app (signed in, with a join token) sends the
@@ -129,7 +129,7 @@ export async function exchangeCode(env: Env, f: Fetch, code: string): Promise<st
   if (!r.ok) throw new HzError(400, 'no_scope', `Google didn’t allow Drive access (${r.status})`);
   const t = (await r.json()) as { refresh_token?: string; scope?: string };
   if (!(t.scope ?? '').split(' ').includes(DRIVE_SCOPE)) throw new HzError(400, 'no_scope', 'Google didn’t allow Drive access');
-  if (!t.refresh_token) throw new HzError(400, 'no_refresh', 'Google didn’t give Hostelzy a lasting permission. Remove Hostelzy in your Google account (Security › Third-party access) and try again.');
+  if (!t.refresh_token) throw new HzError(400, 'no_refresh', 'Google didn’t give Ghonslo a lasting permission. Remove Ghonslo in your Google account (Security › Third-party access) and try again.');
   return t.refresh_token;
 }
 
@@ -140,7 +140,7 @@ export async function accessToken(env: Env, f: Fetch, refreshToken: string): Pro
     headers: { 'content-type': 'application/x-www-form-urlencoded' },
     body: form({ refresh_token: refreshToken, client_id: env('GOOGLE_OAUTH_CLIENT_ID')!, client_secret: env('GOOGLE_OAUTH_CLIENT_SECRET')!, grant_type: 'refresh_token' }),
   });
-  // invalid_grant: the owner removed Hostelzy in their Google account.
+  // invalid_grant: the owner removed Ghonslo in their Google account.
   if (!r.ok) throw new HzError(409, 'not_connected', 'Google Drive access was removed. The owner can connect it again.');
   return ((await r.json()) as { access_token: string }).access_token;
 }
@@ -171,9 +171,9 @@ export async function ensureFolder(f: Fetch, auth: string, name: string, parent?
   return ((await made.json()) as { id: string }).id;
 }
 
-/** "Hostelzy / <hostel> / Tenant IDs". */
+/** "Ghonslo / <hostel> / Tenant IDs". */
 export async function tenantIdsFolder(f: Fetch, auth: string, hostelName: string): Promise<string> {
-  const top = await ensureFolder(f, auth, 'Hostelzy');
+  const top = await ensureFolder(f, auth, 'Ghonslo');
   const mine = await ensureFolder(f, auth, hostelName, top);
   return ensureFolder(f, auth, 'Tenant IDs', mine);
 }

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Hostelzy outreach (F28 28-60): the founder's WhatsApp sender for listed hostels.
+// Ghonslo outreach (F28 28-60): the founder's WhatsApp sender for listed hostels.
 // Runs on a laptop with a SEPARATE SIM linked to WhatsApp Web. Read README.md first:
 // ≤ 25 messages an hour with random 60–180 s gaps, ≤ 150 a day, never twice to a number,
 // stops on the first reply (the founder answers by hand), "STOP" is final. Nothing here

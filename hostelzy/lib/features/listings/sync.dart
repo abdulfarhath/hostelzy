@@ -250,7 +250,7 @@ extension SyncActions on AppState {
       }));
     }
     if (role == 'owner' && (invoice.status == 'due' || invoice.status == 'missing')) {
-      return (title: 'Your Hostelzy plan is unpaid', body: 'Owners: invoice ${invoice.ref} (${fmt(invoiceAmt)}) is due. Pay it or contact us, then delete.', cta: 'Open invoice', go: () => go('oInvoice'));
+      return (title: 'Your Ghonslo plan is unpaid', body: 'Owners: invoice ${invoice.ref} (${fmt(invoiceAmt)}) is due. Pay it or contact us, then delete.', cta: 'Open invoice', go: () => go('oInvoice'));
     }
     return null;
   }
@@ -280,7 +280,7 @@ extension SyncActions on AppState {
       } catch (e) {
         update(() => deleting = false);
         final m = '$e';
-        return toastMsg(m.contains('Owners:') ? 'Owners: ask Hostelzy to close or hand over your hostel first.' : 'Couldn’t delete it on the server. Check your internet and try again.');
+        return toastMsg(m.contains('Owners:') ? 'Owners: ask Ghonslo to close or hand over your hostel first.' : 'Couldn’t delete it on the server. Check your internet and try again.');
       }
     }
     stopLive();
@@ -380,7 +380,7 @@ extension SyncActions on AppState {
       if (l.checks[h.id] != null) layoutChecks[h.id] = l.checks[h.id]!;
       if (l.checkers[h.id] != null) hostelCheckers[h.id] = l.checkers[h.id]!;
       if (l.rules[h.id] != null) hostelRules[h.id] = l.rules[h.id]!;
-      // F24: "Visited by Hostelzy" is the team's go-live date on the server.
+      // F24: "Visited by Ghonslo" is the team's go-live date on the server.
       if (h.visitedOn.isNotEmpty) visited[h.id] = h.visitedOn;
     }
     // S4: the live hostels' reviews replace any earlier copy of them.

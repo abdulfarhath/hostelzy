@@ -30,6 +30,14 @@ One step per line. Tick them off. Updated 2026-10-02 by the Ideas chat.
    **Import hostels** → Run workflow. Without it the import still runs OpenStreetMap and prints "No key yet". Cost: Text
    Search (New) is billed per request; one full run is about 260 searches (32 areas × 4 terms × up to 2 pages) plus one
    Place Details call per draft older than 30 days; the $200 monthly free credit covers a monthly run.
+0f. **Rename to Ghonslo: Firebase app id (F33, 10 min, before the first Play Store upload).** Firebase → project
+   `hostelzy` → ⚙ Project settings → Your apps → **Add app → Android** → package `in.ghonslo.app` → Register. Again for
+   `in.ghonslo.app.demo`. For both, add the same SHA-1 / SHA-256 as the old app (copy them from the old app's card). Download
+   the new `google-services.json` and send it to Build (it is not a secret, but don't post it in public). The old app stays
+   until the new APK works; then delete it.
+0g. **Rename to Ghonslo: domains (F33).** Buy **ghonslo.in** and **ghonsla.in** (GoDaddy / Hostinger, about ₹800 a year
+   each). Take @ghonslo on Instagram, YouTube and X. Book a trademark lawyer: IP India search + filing for "Ghonslo", word
+   + logo, classes 9, 42, 43. Then tell Build: it points ghonslo.in at the web pages and sends you the DNS lines to paste.
 0d. **Google Cloud consent screen: add the drive.file scope + the OAuth client for the app** (F29 Part 3, tenant IDs in the
    owner's Drive). Google Cloud → the Hostelzy project (same as Google sign-in) → **APIs & Services › OAuth consent screen › Data
    access › Add scope** → `https://www.googleapis.com/auth/drive.file` → Save. Then **Library → Google Drive API → Enable**. Then

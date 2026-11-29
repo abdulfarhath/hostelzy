@@ -1,5 +1,5 @@
 -- F29 Part 3 (wave 4): tenant IDs in the owner's own Google Drive.
--- Hostelzy never stores a tenant's ID image or number (DECISIONS 2026-10-18).
+-- Ghonslo never stores a tenant's ID image or number (DECISIONS 2026-10-18).
 -- The owner connects their Drive once (scope `drive.file`); the tenant's app
 -- uploads the (masked) photo through the Edge Function `id-upload`, which
 -- puts it in the owner's folder with the owner's refresh token; the owner

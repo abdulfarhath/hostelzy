@@ -16,10 +16,10 @@ mixin _RoomLayoutsData {
   /// The bed whose facts show in the Room tab (a letter), when not picked.
   String? roomBed;
 
-  /// Owner (Beds → room layout) and the Hostelzy admin editor: which room.
+  /// Owner (Beds → room layout) and the Ghonslo admin editor: which room.
   int lRoom = 204;
 
-  /// "Ask Hostelzy to draw it" sheet draft (F24 item 11): what's different,
+  /// "Ask Ghonslo to draw it" sheet draft (F24 item 11): what's different,
   /// the size (W × L ft), the shape and up to 3 photos.
   String lReqText = '', lReqLen = '', lReqWid = '', lReqShape = 'Custom';
   List<Uint8List> lReqPhotos = [];
@@ -178,7 +178,7 @@ extension RoomLayoutsActions on AppState {
     toastMsg('Room ${l.room} layout approved');
   }
 
-  /// F24: the open "Ask Hostelzy to draw it" request for a room, if any.
+  /// F24: the open "Ask Ghonslo to draw it" request for a room, if any.
   ShapeRequest? shapeReqFor(String hid, int n) => shapeReqs.where((q) => q.hid == hid && q.room == n && q.open).lastOrNull;
 
   /// F24: the hostel's shape requests from the server. Until the SQL runs
@@ -193,7 +193,7 @@ extension RoomLayoutsActions on AppState {
     }
   }
 
-  /// "Ask Hostelzy to draw it" for room [lRoom] ([shape]: the one picked, or
+  /// "Ask Ghonslo to draw it" for room [lRoom] ([shape]: the one picked, or
   /// the room's current shape).
   void openShapeRequest({String? shape}) {
     final l = layoutOf(ownHid, lRoom);
@@ -324,7 +324,7 @@ extension RoomLayoutsActions on AppState {
     hist = [...hist, screen];
     screen = editor ? 'aLayout' : 'oLayout';
     sheet = null;
-    // F24: the owner's "Ask Hostelzy" requests and the team's drawings.
+    // F24: the owner's "Ask Ghonslo" requests and the team's drawings.
     loadShapeRequests(ownHid);
   });
 }

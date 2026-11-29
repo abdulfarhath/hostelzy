@@ -1,4 +1,4 @@
--- Hostelzy F13 · push tokens (Firebase Cloud Messaging). One row per phone.
+-- Ghonslo F13 · push tokens (Firebase Cloud Messaging). One row per phone.
 -- The app saves its token once phone login works; the send-push Edge
 -- Function reads them with the service role (server side only).
 

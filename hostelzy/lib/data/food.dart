@@ -14,7 +14,7 @@ String mealKey(DateTime d, String meal) => '${ymd(d)}|$meal';
 }
 
 /// Plates saved (1 skip whose count has closed = 1 plate): the resident this
-/// week and in all, the hostel this month and in all, and all of Hostelzy.
+/// week and in all, the hostel this month and in all, and all of Ghonslo.
 typedef PlatesSaved = ({int youWeek, int you, int hostelMonth, int hostel, int hostelzy});
 
 const noPlates = (youWeek: 0, you: 0, hostelMonth: 0, hostel: 0, hostelzy: 0);

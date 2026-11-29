@@ -1,7 +1,7 @@
 -- S5: Fair Play from the app.
 --   1. The owner's reply to a case the team sent back ("waiting") returns it
 --      to the team ("new"). Owners still change nothing else.
---   2. fix_case(): within 48 hours the owner marks the resident Via Hostelzy;
+--   2. fix_case(): within 48 hours the owner marks the resident Via Ghonslo;
 --      the case closes with no strike.
 --   3. strike_counts(): how many strikes each live hostel has, for everyone
 --      (2 hide deals, 3 hide the listing, and ranking uses them).
@@ -14,12 +14,12 @@ begin
   if public.is_team() or current_setting('hz.fixing', true) = 'on' then return new; end if;
   if old.status = 'waiting' and new.status = 'new' and new.owner_reply is not null then
     if (to_jsonb(new) - 'owner_reply' - 'status') <> (to_jsonb(old) - 'owner_reply' - 'status') then
-      raise exception 'owners can only reply; the Hostelzy team decides';
+      raise exception 'owners can only reply; the Ghonslo team decides';
     end if;
     return new;
   end if;
   if (to_jsonb(new) - 'owner_reply') <> (to_jsonb(old) - 'owner_reply') then
-    raise exception 'owners can only reply; the Hostelzy team decides';
+    raise exception 'owners can only reply; the Ghonslo team decides';
   end if;
   return new;
 end $$;

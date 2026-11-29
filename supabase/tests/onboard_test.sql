@@ -10,7 +10,7 @@ insert into public.profiles (id, name, role) values ('fb-ob-owner', 'Lakshmi', '
 
 -- only the team creates hostels
 select test.act('authenticated', 'fb-ob-owner');
-select test.fails($$select public.save_hostel(null, '{"name": "Nope PG"}')$$, 'only the Hostelzy team adds hostels');
+select test.fails($$select public.save_hostel(null, '{"name": "Nope PG"}')$$, 'only the Ghonslo team adds hostels');
 
 -- the team saves a draft: basics, rates, owner's number, rooms
 select test.act('authenticated', 'fb-ob-hq', true);
@@ -43,7 +43,7 @@ insert into ob select 'code', public.new_owner_invite((select v from ob where k 
 select test.eq((select left(v, 4) || length(v) from ob where k = 'code'), 'OWN-12');
 -- only the team makes owner codes
 select test.act('authenticated', 'fb-ob-owner');
-select test.fails($$select public.new_owner_invite((select v from ob where k = 'h')::uuid, 'X', '')$$, 'only the Hostelzy team links owners');
+select test.fails($$select public.new_owner_invite((select v from ob where k = 'h')::uuid, 'X', '')$$, 'only the Ghonslo team links owners');
 select test.rows($$select count(*) from public.owner_invites$$, 0);
 -- the owner joins with the code, once
 select test.eq(public.join_as_owner(lower((select v from ob where k = 'code'))), 'Sri Sai Annex');

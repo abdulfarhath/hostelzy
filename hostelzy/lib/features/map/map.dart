@@ -69,14 +69,14 @@ extension MapAreaActions on AppState {
     openWhere();
     toastMsg(switch (fail) {
       LocateFail.off => 'Location is switched off on this phone. Type an area instead.',
-      LocateFail.never => 'Location is blocked for Hostelzy. Allow it in Settings → Apps → Hostelzy, or type an area.',
+      LocateFail.never => 'Location is blocked for Ghonslo. Allow it in Settings → Apps → Ghonslo, or type an area.',
       LocateFail.denied => 'No problem. Type an area instead.',
       LocateFail.unavailable => 'Location works in the Android app. Type an area instead.',
       _ => 'Couldn’t find your location. Type an area instead.',
     });
   }
 
-  /// Owner screens: sample data in debug; in release only for the Hostelzy
+  /// Owner screens: sample data in debug; in release only for the Ghonslo
   /// team (team mode) or hostels the team put live on a visit, until owner
   /// accounts come with the backend (F13 part 2).
   bool get canOwner => AppState.samples || teamUnlocked || ownerHostels.any((h) => !isSeedHostel(h));
@@ -85,11 +85,11 @@ extension MapAreaActions on AppState {
   /// S8: on Supabase, once the owner has confirmed your stay.
   bool get canResident => AppState.samples || myHostel != null;
 
-  /// Sends the visit request to the Hostelzy team on WhatsApp (no backend yet).
+  /// Sends the visit request to the Ghonslo team on WhatsApp (no backend yet).
   void requestVisit() {
     if (gateHostel.trim().length < 3) return toastMsg('Enter your hostel’s name.');
     if (gateArea.isEmpty) return toastMsg('Pick the area.');
-    whatsapp(supportWhatsApp, 'Hi Hostelzy, please visit my hostel to list it.\nHostel: ${gateHostel.trim()}\nArea: $gateArea\nName: ${meName.isEmpty ? '-' : meName}\nPhone: ${phone.isEmpty ? '-' : '+91 ${phoneSpaced(phone)}'}');
+    whatsapp(supportWhatsApp, 'Hi Ghonslo, please visit my hostel to list it.\nHostel: ${gateHostel.trim()}\nArea: $gateArea\nName: ${meName.isEmpty ? '-' : meName}\nPhone: ${phone.isEmpty ? '-' : '+91 ${phoneSpaced(phone)}'}');
   }
 
   /// Role picker: gated roles show how to get access instead of sample data.

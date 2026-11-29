@@ -47,18 +47,18 @@ class OwnerLayoutScreen extends StatelessWidget {
     final h = hostelById(s.ownHid);
     final room = s.rooms[h.id]!.firstWhere((r) => r.n == s.lRoom);
     final l = s.layoutOf(h.id, room.n);
-    // F24 item 11: an "Ask Hostelzy to draw it" request, and the team's
+    // F24 item 11: an "Ask Ghonslo to draw it" request, and the team's
     // drawing once it comes back (board oShapeBack).
     final q = s.shapeReqFor(h.id, room.n);
     final drawn = q == null ? null : s.drawnLayout(q);
     final (stText, stBg, stFg) = drawn != null
-        ? ('Hostelzy drew a new version · check and publish', p.tx, p.bg)
+        ? ('Ghonslo drew a new version · check and publish', p.tx, p.bg)
         : q != null
-        ? ('Asked Hostelzy · ${hoursLeft(q.due, DateTime.now().millisecondsSinceEpoch)} · done within 48 h', p.ab, p.ad)
+        ? ('Asked Ghonslo · ${hoursLeft(q.due, DateTime.now().millisecondsSinceEpoch)} · done within 48 h', p.ab, p.ad)
         : l == null
         ? ('No layout yet', p.ab, p.ad)
         : l.pending
-        ? ('Hostelzy drew a new version · check and publish', p.ab, p.ad)
+        ? ('Ghonslo drew a new version · check and publish', p.ab, p.ad)
         : !l.live
         ? ('Draft · tenants see “Layout coming soon”', p.sf, p.tx)
         : l.published != null
@@ -104,14 +104,14 @@ class OwnerLayoutScreen extends StatelessWidget {
                     ),
                   if (shown == null)
                     q != null
-                        ? LayoutEmpty(icon: 'pencil', head: 'Hostelzy is drawing it', body: 'You asked on ${at(q.at)}${q.w > 0 && q.h > 0 ? ' · ${q.shape} · ${q.w.round()} × ${q.h.round()} ft' : ''}. Done within 48 hours; you get a notification.')
-                        : const LayoutEmpty(icon: 'pencil', head: 'No layout yet', body: 'Draw it yourself in a few minutes and publish it, or ask the Hostelzy team to draw it for you, free.')
+                        ? LayoutEmpty(icon: 'pencil', head: 'Ghonslo is drawing it', body: 'You asked on ${at(q.at)}${q.w > 0 && q.h > 0 ? ' · ${q.shape} · ${q.w.round()} × ${q.h.round()} ft' : ''}. Done within 48 hours; you get a notification.')
+                        : const LayoutEmpty(icon: 'pencil', head: 'No layout yet', body: 'Draw it yourself in a few minutes and publish it, or ask the Ghonslo team to draw it for you, free.')
                   else if (drawn != null) ...[
                     LayoutMap(l: drawn, room: room, mode: 'plain', fan: true, ac: true),
                     Row(
                       children: [
                         Expanded(child: T('${drawn.w.round()} × ${drawn.h.round()} ft · ${drawn.shape} · ${room.share} sharing', s: 12, c: p.mu)),
-                        T('v${drawn.version} · drawn by Hostelzy, ${drawn.drawn}', s: 12, c: p.mu),
+                        T('v${drawn.version} · drawn by Ghonslo, ${drawn.drawn}', s: 12, c: p.mu),
                       ],
                     ),
                     Container(
@@ -125,7 +125,7 @@ class OwnerLayoutScreen extends StatelessWidget {
                       Container(
                         padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 12),
                         color: p.sf,
-                        child: T('You asked Hostelzy on ${at(q.at)}${q.note.isEmpty ? '' : ': “${q.note}”'}. Tenants keep seeing this layout until you publish the new one.', s: 13, lh: 1.45),
+                        child: T('You asked Ghonslo on ${at(q.at)}${q.note.isEmpty ? '' : ': “${q.note}”'}. Tenants keep seeing this layout until you publish the new one.', s: 13, lh: 1.45),
                       ),
                     Container(
                       decoration: BoxDecoration(border: Border(top: bs(2, p.dv))),
@@ -162,7 +162,7 @@ class OwnerLayoutScreen extends StatelessWidget {
             ),
           ),
         ),
-        // F18 (DECISIONS 2026-10-02): the owner edits and publishes; Hostelzy helps if asked.
+        // F18 (DECISIONS 2026-10-02): the owner edits and publishes; Ghonslo helps if asked.
         if (drawn != null)
           Container(
             padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
@@ -171,7 +171,7 @@ class OwnerLayoutScreen extends StatelessWidget {
               gap: 8,
               children: [
                 Cta('Publish v${drawn.version}', icon: 'check', key: const ValueKey('publishDrawn'), height: 54, px: 16, fs: 15, onTap: () => s.publishDrawn(q!)),
-                OutlineCta('Ask Hostelzy to change it', icon: 'msg', onTap: () => s.openShapeRequest(shape: q!.shape)),
+                OutlineCta('Ask Ghonslo to change it', icon: 'msg', onTap: () => s.openShapeRequest(shape: q!.shape)),
               ],
             ),
           )
@@ -190,7 +190,7 @@ class OwnerLayoutScreen extends StatelessWidget {
                 const SizedBox(width: 8),
                 Tap(
                   onTap: s.openLayoutRequest,
-                  child: Container(height: 52, padding: const EdgeInsets.symmetric(horizontal: 14), alignment: Alignment.center, decoration: box(w: 2, c: p.tx), child: const T('Ask Hostelzy', w: 800, s: 15)),
+                  child: Container(height: 52, padding: const EdgeInsets.symmetric(horizontal: 14), alignment: Alignment.center, decoration: box(w: 2, c: p.tx), child: const T('Ask Ghonslo', w: 800, s: 15)),
                 ),
               ],
             ),
@@ -301,7 +301,7 @@ class CreateLayoutScreen extends StatelessWidget {
                       for (final sh in layoutShapes)
                         Tap(
                           key: ValueKey('shape-$sh'),
-                          // Custom: the Hostelzy team draws it (48 h).
+                          // Custom: the Ghonslo team draws it (48 h).
                           onTap: () => sh == 'Custom' ? s.openShapeRequest(shape: 'Custom') : s.update(() => s.clShape = sh),
                           child: Container(
                             padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 4),
@@ -345,8 +345,8 @@ class CreateLayoutScreen extends StatelessWidget {
                     child: VGap(
                       gap: 6,
                       children: [
-                        Rich([sp(context, 'Not on the list, or no time? ', w: 800), sp(context, 'Tap Custom. Send a photo and a sketch; the Hostelzy team draws it within 48 hours, free.')], s: 13, lh: 1.45),
-                        Tap(key: const ValueKey('askHostelzy'), onTap: () => s.openShapeRequest(shape: s.clShape), child: T('Ask Hostelzy to draw it', w: 800, s: 14, c: p.ad)),
+                        Rich([sp(context, 'Not on the list, or no time? ', w: 800), sp(context, 'Tap Custom. Send a photo and a sketch; the Ghonslo team draws it within 48 hours, free.')], s: 13, lh: 1.45),
+                        Tap(key: const ValueKey('askHostelzy'), onTap: () => s.openShapeRequest(shape: s.clShape), child: T('Ask Ghonslo to draw it', w: 800, s: 14, c: p.ad)),
                       ],
                     ),
                   ),

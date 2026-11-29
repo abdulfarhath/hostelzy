@@ -81,7 +81,7 @@ class HoldSheet extends StatelessWidget {
             Container(
               color: p.gb,
               padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 12),
-              child: Rich([sp(context, 'Hostelzy deal: ', w: 800), sp(context, perks.join(' · ')), sp(context, ' · booking code ${s.peekRef}', w: 800)], s: 13, c: p.gn, lh: 1.45),
+              child: Rich([sp(context, 'Ghonslo deal: ', w: 800), sp(context, perks.join(' · ')), sp(context, ' · booking code ${s.peekRef}', w: 800)], s: 13, c: p.gn, lh: 1.45),
             ),
           Cta(book ? 'Pay ${fmt(q.hzAdv)} to book' : 'Hold bed ${b.id} free', key: const ValueKey('holdGo'), px: 16, fs: 15, onTap: () => s.placeHold(s.holdOpt)),
         ],

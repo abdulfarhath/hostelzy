@@ -2,11 +2,11 @@
 -- in the database, so a modified app can't skip it:
 --   1. HZ codes (holds, enquiries) and FP case numbers are issued here.
 --   2. Hold rules: the bed must be free, at most 2 open holds per tenant, and a
---      free hold ends after 1 hour (2 for Hostelzy Members).
+--      free hold ends after 1 hour (2 for Ghonslo Members).
 --   3. Hold expiry: public.expire_holds(), every minute (pg_cron).
 --   4. Resident matching: a stay whose phone asked about, held or booked a bed
---      at that hostel on Hostelzy in the 60 days before joining is "via
---      Hostelzy" with its HZ code, whatever the owner picked.
+--      at that hostel on Ghonslo in the 60 days before joining is "via
+--      Ghonslo" with its HZ code, whatever the owner picked.
 --   5. Fair Play signals: such a resident added more than 3 days after moving
 --      in, and a booked HZ hold with nobody added after 3 days, open a case.
 --   6. Monthly invoices: public.issue_invoices() on the 1st; public.invoice_sweep()
@@ -30,7 +30,7 @@ as $$
 begin
   if public.is_team() or public.is_server() then return new; end if;
   if (to_jsonb(new) - 'utr' - 'status') <> (to_jsonb(old) - 'utr' - 'status') or new.status not in ('due', 'checking') then
-    raise exception 'only the Hostelzy team confirms an invoice';
+    raise exception 'only the Ghonslo team confirms an invoice';
   end if;
   return new;
 end $$;
@@ -192,10 +192,10 @@ begin
     insert into public.fair_cases (ref, hostel_id, title, signal, resident, events)
     values (public.next_fp_ref(), new.hostel_id,
       new.name || ' added ' || new.late_days || ' days after moving in',
-      'Hostelzy resident (' || m.ref || ') added after the 3-day limit',
+      'Ghonslo resident (' || m.ref || ') added after the 3-day limit',
       new.name,
       jsonb_build_array(
-        jsonb_build_object('on', to_char(m.at, 'DD Mon'), 'what', 'On Hostelzy', 'detail', 'Tenant ' || m.what),
+        jsonb_build_object('on', to_char(m.at, 'DD Mon'), 'what', 'On Ghonslo', 'detail', 'Tenant ' || m.what),
         jsonb_build_object('on', to_char(new.joined_on, 'DD Mon'), 'what', 'Moved in', 'detail', ''),
         jsonb_build_object('on', to_char(current_date, 'DD Mon'), 'what', 'Added by the owner', 'detail', new.late_days || ' days later', 'flag', true)));
   end if;
@@ -217,9 +217,9 @@ declare n int;
 begin
   insert into public.fair_cases (ref, hostel_id, title, signal, events)
   select public.next_fp_ref(), x.hostel_id,
-    'Booked on Hostelzy, not added',
-    'Hostelzy booking (' || x.ref || ') not added as a resident after 3 days',
-    jsonb_build_array(jsonb_build_object('on', to_char(x.started_at, 'DD Mon'), 'what', 'Booked on Hostelzy', 'detail', x.ref))
+    'Booked on Ghonslo, not added',
+    'Ghonslo booking (' || x.ref || ') not added as a resident after 3 days',
+    jsonb_build_array(jsonb_build_object('on', to_char(x.started_at, 'DD Mon'), 'what', 'Booked on Ghonslo', 'detail', x.ref))
   from public.holds x
   left join public.profiles p on p.id = x.tenant_id
   where x.status = 'booked' and x.started_at < now() - interval '3 days'

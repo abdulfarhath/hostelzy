@@ -298,3 +298,35 @@ and hard to protect. Fine as an ad phrase ("Start your hostel hunt") but not as 
 Hostelz.com: a lawyer must judge if it is "too close" before we file (classes 9, 42, 43, 36).
 Lower the risk: always use the room logo + "hostelzy" together; market as a PG/hostel app in
 Hyderabad (not travel hostels); file the trademark early as a logo + word mark.
+
+---
+
+# Round 5: the rename (2026-11-29) → **Ghonslo**
+
+Founder: "we need to rename it for sure". Liked **Chhato** ("catchy, simple, and it has a meaning") and asked for names
+like it. Founder buys **.in**, not .com, so the check below is .in (DNS lookup: "free" = no DNS records = a hint, not proof).
+
+Hub made 170 names (100 + 50 + 20 "like Chhato"). 105 had a free-looking .in:
+
+| Style | .in looks free |
+|---|---|
+| Like Chhato (short Indian word + "o") | **Ghonslo**, Khaato, Neendo, Kutiyo, Chhaavo, Aangno, Chaupo, Kothro, Chhato |
+| Indian roots | Aashiyo, Yaarnest, Sukoona, Kamraa, Nidrr, Aaramo, Charpy, Apnabunk, Ghardoor, Mitrastay, Vasathi, Aavaasa, Sthalam, Daera, Ashiyaan, Thaav, Kamrabook, Rukna, Mehmaano, Sahelistay, Dostbunk, Chhatri, Baserly (⚠️ "HostelBasera" app exists) |
+| Made-up | Nestora, Stayvo, Roomika, Holdo, Kipzy, Bedsy, Stayku, Nestiq, Bunko, Livlo, Holdzi, Stayko, Kipnest, Bedvi |
+| Plain English | Bedhold, HoldMyBed, BedSure, PGPal, CotCheck, BedBay, RoomRoute, BedNearMe, PGPin, BedBeacon, MoveInMate, BedProof, BunkUp, StayPick, HoldNest, BedSlot, BunkLane, BedLock, BedClaim, BunkHub, CotCart, BedDrop, BedReady |
+| Hyderabad | Nawabed, Charminest, Deccanest, Hyderoom, Cyberstay, Minarly, Pearlstay, Golconest, Nizamnest, Chaistay, Cyberbunk, Nizambunk, Deccanbed, Lakestay, Hitechbunk |
+| Short / fun | Hivey, Dormo, Bunkie, Landd, BedShow, PickMyBunk, CotShow, BedSeat, BunkTicket, BedPass, BunkRow, Tapnbed, Bedtap, Bunkspot, Cotpass, Bedbaazi, Cotbazaar, Bunkbazaar, Snoozepal |
+
+.in taken (dropped): Goodu, Intlo, Dero, Basero, Thikano, Tikko, Rehno, Takiyo, Apno, Sukho, Kholo, Chotu, Bunkly, Kotto,
+Dormly, Gharly, Rehlo, Nivasi, Dostay, Roost, Perch, Cubby and others.
+
+## Ghonslo check
+| Check | Result |
+|---|---|
+| ghonslo.in, .co.in, getghonslo.in, .app, .com | no DNS records |
+| Same name (web, Play Store via web search) | nothing for "Ghonslo" or "Ghonsla". Nearest: "Ghoncha" (unrelated Play developer) |
+| Trademark | nothing on the web. **IP India search not done**: lawyer, classes 9, 42, 43 |
+| Instagram @ghonslo | not checked (founder, on the phone) |
+| Risk | spelling: people hear "ghonsla". Buy **ghonsla.in** too and point it to ghonslo.in |
+
+**Founder picked Ghonslo (2026-11-29).** Recorded in `DECISIONS.md`; work in `features/F33-rename-ghonslo.md`.

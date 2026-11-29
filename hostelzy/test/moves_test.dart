@@ -79,7 +79,7 @@ void main() {
     await _tap(tester, find.text('Give notice for'));
     final n = s.myNotice!;
     expect((n.status, n.reason, dayMon(n.lastDay!)), ('open', 'Moving home', day));
-    expect(find.text('Sent to Srinivas. They accept it in Hostelzy, then your bed shows "free soon".'), findsOneWidget);
+    expect(find.text('Sent to Srinivas. They accept it in Ghonslo, then your bed shows "free soon".'), findsOneWidget);
     expect(find.textContaining('warden'), findsNothing);
     await tester.pump(const Duration(seconds: 4));
 

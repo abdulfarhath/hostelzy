@@ -472,7 +472,7 @@ class _ManageList extends StatelessWidget {
   'hz' => (label: 'Came from the app', bg: p.tx, fg: p.bg, bd: p.tx),
   'direct' => (label: 'Walked in', bg: transparent, fg: p.tx, bd: p.tx),
   'wait' => (label: 'Not confirmed', bg: p.ab, fg: p.ad, bd: p.ab),
-  _ => (label: 'Joined before Hostelzy', bg: transparent, fg: p.mu, bd: p.dv),
+  _ => (label: 'Joined before Ghonslo', bg: transparent, fg: p.mu, bd: p.dv),
 };
 
 class _Residents extends StatelessWidget {
@@ -482,9 +482,9 @@ class _Residents extends StatelessWidget {
     final s = AppScope.of(context);
     final p = PalScope.of(context);
     final missing = s.unassignedBeds;
-    const filters = [('All', null), ('Came from the app', 'hz'), ('Walked in', 'direct'), ('Not confirmed', 'wait'), ('Joined before Hostelzy', 'before')];
+    const filters = [('All', null), ('Came from the app', 'hz'), ('Walked in', 'direct'), ('Not confirmed', 'wait'), ('Joined before Ghonslo', 'before')];
     final cur = filters.firstWhere((f) => f.$1 == s.resF).$2;
-    // Waiting for their code first, then joins since Hostelzy, then the first import.
+    // Waiting for their code first, then joins since Ghonslo, then the first import.
     const order = {'wait': 0, 'hz': 1, 'direct': 1, 'before': 2};
     final q = s.resQ.trim().toLowerCase();
     final rows = s.residents.where((r) => (cur == null || r.tag == cur) && (q.isEmpty || r.name.toLowerCase().contains(q) || r.phone.contains(q.replaceAll(' ', '')) || r.bed.toLowerCase().contains(q))).toList();
@@ -585,7 +585,7 @@ class _Residents extends StatelessWidget {
                             const SizedBox(height: 1),
                             T('Bed ${r.bed} · ${r.since}${r.confirmed && r.ref != null ? ' · ${r.ref}' : ''}', s: 12, c: p.mu),
                             // F24 item 13: the perks locked when they booked.
-                            if (r.perks.isNotEmpty) T('Hostelzy deal · price fixed · ${r.perks.join(' · ')}', s: 12, c: p.gn, lh: 1.35),
+                            if (r.perks.isNotEmpty) T('Ghonslo deal · price fixed · ${r.perks.join(' · ')}', s: 12, c: p.gn, lh: 1.35),
                           ],
                         ),
                       ),
@@ -604,7 +604,7 @@ class _Residents extends StatelessWidget {
                       Flexible(
                         child: () {
                           final t = residentTag(p, r.tag);
-                          final short = const {'Came from the app': 'From the app', 'Joined before Hostelzy': 'Before Hostelzy'}[t.label] ?? t.label;
+                          final short = const {'Came from the app': 'From the app', 'Joined before Ghonslo': 'Before Ghonslo'}[t.label] ?? t.label;
                           return Container(
                             padding: const EdgeInsets.symmetric(vertical: 3, horizontal: 7),
                             decoration: box(bg: t.bg, w: 1, c: t.bd),

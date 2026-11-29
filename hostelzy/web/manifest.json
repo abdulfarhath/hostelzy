@@ -1,11 +1,11 @@
 {
-    "name": "Hostelzy",
-    "short_name": "Hostelzy",
+    "name": "Ghonslo",
+    "short_name": "Ghonslo",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#F3F2F2",
     "theme_color": "#EC3013",
-    "description": "Hostelzy: find, hold and live in a hostel bed in Hyderabad.",
+    "description": "Ghonslo: find, hold and live in a hostel bed in Hyderabad.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

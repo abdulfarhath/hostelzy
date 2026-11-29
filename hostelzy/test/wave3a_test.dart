@@ -85,10 +85,10 @@ void main() {
     // A link or push to the plan, deals, rates or a Fair Play check.
     s.go('oPlan');
     await tester.pump();
-    expect(find.text('Only the owner can see the Hostelzy plan and its invoices.'), findsOneWidget);
+    expect(find.text('Only the owner can see the Ghonslo plan and its invoices.'), findsOneWidget);
     s.openDeals();
     await tester.pump();
-    expect(find.text('Only the owner can change Hostelzy deals.'), findsOneWidget);
+    expect(find.text('Only the owner can change Ghonslo deals.'), findsOneWidget);
     s.openRates();
     await tester.pump();
     expect(find.text('Only the owner can change rates, AC rooms and the UPI ID.'), findsOneWidget);

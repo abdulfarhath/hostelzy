@@ -224,7 +224,7 @@ void main() {
       expect(_status('Not connected'), findsOneWidget);
       expect(find.byKey(const ValueKey('driveNotYet')), findsNothing);
       expect(find.byKey(const ValueKey('fullCopy')), findsNothing);
-      expect(find.textContaining('Hostelzy never stores'), findsNothing);
+      expect(find.textContaining('Ghonslo never stores'), findsNothing);
       await _tap(tester, find.byKey(const ValueKey('driveConnect')));
       await tester.pump();
       expect(s.driveStatus?.connected, isTrue);
@@ -321,13 +321,13 @@ void main() {
     expect(s.driveUnavailable, 'scope');
     expect(find.byKey(const ValueKey('driveNotYet')), findsOneWidget);
     // 4. Any other refusal is said in the server's words, and the sheet stays usable.
-    final noRefresh = _Server(connectFail: const DriveFail('no_refresh', 'Google didn’t give Hostelzy a lasting permission.'));
+    final noRefresh = _Server(connectFail: const DriveFail('no_refresh', 'Google didn’t give Ghonslo a lasting permission.'));
     s.data = noRefresh;
     await s.loadDrive();
     await tester.pump();
     await _tap(tester, find.byKey(const ValueKey('driveConnect')));
     await tester.pump();
-    expect(s.toast, 'Google didn’t give Hostelzy a lasting permission.');
+    expect(s.toast, 'Google didn’t give Ghonslo a lasting permission.');
     expect(find.byKey(const ValueKey('driveConnect')), findsOneWidget);
     await tester.pump(const Duration(seconds: 4)); // let the toast go
     _end(s);

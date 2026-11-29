@@ -9,7 +9,7 @@ mixin _LoginData {
   /// Where data is saved: sample (on this phone) or Supabase.
   HostelRepo data = const SampleRepo();
 
-  /// The signed-in Google account; null when using Hostelzy on this phone only.
+  /// The signed-in Google account; null when using Ghonslo on this phone only.
   Account? account;
   bool signingIn = false;
 
@@ -64,7 +64,7 @@ extension LoginActions on AppState {
     if (fail != SignInFail.cancelled && why != null) push.report(Exception('Google sign-in failed: $why'), reason: 'sign-in');
     toastMsg(switch (fail) {
       SignInFail.cancelled => 'Sign-in cancelled.',
-      SignInFail.notSetUp => why == null ? 'Google sign-in isn’t switched on yet. Use Hostelzy on this phone for now.' : 'Google sign-in isn’t set up for this app ($why). Use Hostelzy on this phone for now.',
+      SignInFail.notSetUp => why == null ? 'Google sign-in isn’t switched on yet. Use Ghonslo on this phone for now.' : 'Google sign-in isn’t set up for this app ($why). Use Ghonslo on this phone for now.',
       _ => why == null ? 'Couldn’t sign in. Check your internet and try again.' : 'Couldn’t sign in ($why). Try again.',
     });
   }

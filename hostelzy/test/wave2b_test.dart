@@ -228,7 +228,7 @@ void main() {
       expect(find.text(t), findsOneWidget, reason: t);
     }
     expect(find.text('No'), findsNothing);
-    expect(find.text('Only the Hostelzy team sees your answer, never the owner.'), findsNothing); // F31
+    expect(find.text('Only the Ghonslo team sees your answer, never the owner.'), findsNothing); // F31
 
     // Offline: nothing claimed, the card stays.
     server.down = true;
@@ -242,7 +242,7 @@ void main() {
     await _tap(tester, find.text('Still deciding'));
     await _settle(tester);
     expect(server.calls, contains('join h9 deciding'));
-    expect(s.toast, 'Thanks. Only the Hostelzy team sees your answer.');
+    expect(s.toast, 'Thanks. Only the Ghonslo team sees your answer.');
     expect(find.byKey(const ValueKey('joinedAsk')), findsNothing);
     s.dispose();
   });

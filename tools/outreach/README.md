@@ -1,11 +1,11 @@
-# Hostelzy outreach: the WhatsApp sender (F28 28-60)
+# Ghonslo outreach: the WhatsApp sender (F28 28-60)
 
 One message to each listed hostel's owner, from **your own laptop and a separate SIM**, at a human pace. Not part of the
-app. Nothing is sent from Hostelzy's servers.
+app. Nothing is sent from Ghonslo's servers.
 
 ## The message (word for word)
-> Hi, this is <your name> from Hostelzy, a free app where tenants find PGs in Hyderabad. <Hostel> is listed as unverified.
-> Reply 1 to add your rent and get verified, 2 to remove it. – Hostelzy
+> Hi, this is <your name> from Ghonslo, a free app where tenants find PGs in Hyderabad. <Hostel> is listed as unverified.
+> Reply 1 to add your rent and get verified, 2 to remove it. – Ghonslo
 > Reply STOP to never hear from us
 
 ## The limits (built in; you can't raise them from the command line)
@@ -20,7 +20,7 @@ app. Nothing is sent from Hostelzy's servers.
 ## The ban risk, in plain words
 WhatsApp bans numbers that send the same text to many strangers. These limits lower the chance; they don't remove it.
 So: **never your main number.** Buy a SIM for this, put it in a spare phone, use it like a normal person for a week
-(a few chats with people you know, a profile photo, a name "Hostelzy · <your name>"), then link it here. If the number is
+(a few chats with people you know, a profile photo, a name "Ghonslo · <your name>"), then link it here. If the number is
 banned, you lose that SIM, not your own number and not the app. Keep the replies human: the owner is talking to you.
 
 ## Run it

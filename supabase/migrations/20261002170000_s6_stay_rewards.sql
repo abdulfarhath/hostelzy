@@ -1,17 +1,17 @@
 -- S6: Stay Rewards on the server (F09, DECISIONS "Stay Rewards (F09)" and
 -- "Design follow-ups" F09). Amounts are DECISIONS', not new ones:
---   * Member: a first stay through Hostelzy (a confirmed "Via Hostelzy" stay)
---     makes the tenant a Member and gives ₹100 off the next Hostelzy hostel's
---     first month. The next owner gives it at move-in; Hostelzy credits that
+--   * Member: a first stay through Ghonslo (a confirmed "Via Ghonslo" stay)
+--     makes the tenant a Member and gives ₹100 off the next Ghonslo hostel's
+--     first month. The next owner gives it at move-in; Ghonslo credits that
 --     ₹100 on the owner's next invoice (owner_plans.credit). No cash moves.
 --   * Referral: ₹100 each, to the friend and to the one who referred them,
---     after the friend's first month at a Hostelzy hostel.
+--     after the friend's first month at a Ghonslo hostel.
 -- Guardrails (Ideas chat, 2026-10-02):
 --   * grants only from these server functions and triggers; the app never writes;
 --   * an append-only ledger (who, what, why, source, when): no updates or deletes;
 --   * each event is granted once (unique event key);
---   * no cash-out: a tenant's credit only comes off a Hostelzy move-in, and an
---     owner's credit only off a Hostelzy invoice;
+--   * no cash-out: a tenant's credit only comes off a Ghonslo move-in, and an
+--     owner's credit only off a Ghonslo invoice;
 --   * the team sees every entry and can reverse one (a reversal row).
 -- Safe to run again.
 
@@ -74,7 +74,7 @@ begin
   on conflict (hostel_id) do update set credit = greatest(public.owner_plans.credit + amt, 0);
 end $$;
 
--- A confirmed stay through Hostelzy: spend what the tenant has (₹100 off this
+-- A confirmed stay through Ghonslo: spend what the tenant has (₹100 off this
 -- first month, credited to this owner), then make them a Member (₹100 for the
 -- next stay) if this is their first.
 create or replace function public.rewards_on_stay() returns trigger
@@ -89,7 +89,7 @@ begin
   bal := public.reward_balance(new.user_id);
   if bal > 0 then
     insert into public.reward_ledger (event_key, kind, user_id, amount, reason, source_stay, created_by)
-    values ('spend:' || new.id, 'spend', new.user_id, -bal, 'Off the first month at a Hostelzy hostel', new.id, 'server')
+    values ('spend:' || new.id, 'spend', new.user_id, -bal, 'Off the first month at a Ghonslo hostel', new.id, 'server')
     on conflict (event_key) do nothing;
     if found then
       insert into public.reward_ledger (event_key, kind, hostel_id, amount, reason, source_stay, source_user, created_by)
@@ -98,7 +98,7 @@ begin
     end if;
   end if;
   insert into public.reward_ledger (event_key, kind, user_id, amount, reason, source_stay, created_by)
-  values ('member:' || new.user_id, 'member', new.user_id, 100, 'Member: first stay through Hostelzy', new.id, 'server')
+  values ('member:' || new.user_id, 'member', new.user_id, 100, 'Member: first stay through Ghonslo', new.id, 'server')
   on conflict (event_key) do nothing;
   update public.profiles set member = true, member_since = coalesce(member_since, now()) where id = new.user_id and not member;
   perform set_config('hz.rewards', 'off', true);
@@ -154,7 +154,7 @@ begin
 end $$;
 
 -- Daily (pg_cron): referral rewards once the friend's first month at a
--- Hostelzy hostel is done. Returns how many referrals were rewarded.
+-- Ghonslo hostel is done. Returns how many referrals were rewarded.
 create or replace function public.referral_sweep() returns int
 language plpgsql security definer set search_path = ''
 as $$
@@ -183,7 +183,7 @@ language plpgsql security definer set search_path = ''
 as $$
 declare e record;
 begin
-  if not public.is_team() then raise exception 'only the Hostelzy team reverses rewards'; end if;
+  if not public.is_team() then raise exception 'only the Ghonslo team reverses rewards'; end if;
   if length(trim(coalesce(p_why, ''))) < 3 then raise exception 'say why'; end if;
   select * into e from public.reward_ledger where id = p_id;
   if e.id is null then raise exception 'no such entry'; end if;

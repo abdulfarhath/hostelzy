@@ -12,7 +12,7 @@ const bedW = 2.7, bedH = 5.4;
 const fanReach = 4.0;
 
 /// F24 item 11: room shapes the owner picks before drawing. Custom is drawn
-/// by the Hostelzy team on request (48 h).
+/// by the Ghonslo team on request (48 h).
 const layoutShapes = ['Rectangle', 'L shape', 'T shape', 'U shape', 'Angled corner', 'Narrow end', 'Alcove', 'Custom'];
 
 /// The outline of a preset [shape] in a [w] × [h] ft box, clockwise from the
@@ -62,7 +62,7 @@ bool inOutline(List<Offset> poly, Offset p, {double tol = 0}) {
   return false;
 }
 
-/// Hostels whose rooms Hostelzy has drawn. The rest show "Layout coming soon".
+/// Hostels whose rooms Ghonslo has drawn. The rest show "Layout coming soon".
 const layoutHostels = ['anjani', 'saisri', 'nest42', 'orchid'];
 
 /// One drawn item. [kind]: fan | ac | window | door | wash | pillar. Feet
@@ -218,7 +218,7 @@ LayoutSnap snapFromJson(Map<String, dynamic> j) {
   return (lines: lines, ids: ids);
 }
 
-/// A room's layout, drawn by the Hostelzy team. Layout beds are the bed-map
+/// A room's layout, drawn by the Ghonslo team. Layout beds are the bed-map
 /// beds (same letters). [live]: a version tenants see. [pending]: a newer
 /// version waiting for the owner's approval.
 class RoomLayout {
@@ -413,7 +413,7 @@ class RoomLayout {
   return (false, '$what is outside the walls');
 }
 
-/// F24 item 11: an owner's "Ask Hostelzy to draw it" request. Done within
+/// F24 item 11: an owner's "Ask Ghonslo to draw it" request. Done within
 /// 48 hours: requested → drawing → sent (the team's drawing comes back) →
 /// published (the owner published it) | cancelled.
 class ShapeRequest {
@@ -503,7 +503,7 @@ List<String> bedFacts(RoomLayout l, Room r, String letter) {
   ];
 }
 
-/// The sample layout the Hostelzy team drew for room [r]: beds along the
+/// The sample layout the Ghonslo team drew for room [r]: beds along the
 /// walls, window on the top wall, door bottom right, attached washroom bottom
 /// left, fans, and an AC unit on the right wall of AC rooms.
 RoomLayout mkLayout(String hid, Room r, {required bool street}) {
@@ -535,7 +535,7 @@ RoomLayout mkLayout(String hid, Room r, {required bool street}) {
   );
 }
 
-/// Layouts for every room of the hostels Hostelzy has drawn. Rooms on the
+/// Layouts for every room of the hostels Ghonslo has drawn. Rooms on the
 /// first half of each floor face the street. Anjani 204 has a v2 waiting for
 /// the owner's approval.
 Map<String, Map<int, RoomLayout>> seedLayouts(Map<String, List<Room>> rooms) {

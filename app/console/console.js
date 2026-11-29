@@ -1,4 +1,4 @@
-// Hostelzy team console (design boards 19–22). Google sign-in with Firebase;
+// Ghonslo team console (design boards 19–22). Google sign-in with Firebase;
 // only accounts with the `team` claim get in. Data comes from Supabase with
 // the same Row Level Security as the app: is_team() opens the team's rows.
 import { firebaseConfig, supabaseUrl, supabaseAnonKey, hostelzyUpi } from './config.js';
@@ -53,7 +53,7 @@ async function start() {
   const signInView = (msg) => mount(el('div', { class: 'signin' }, el('div', { class: 'card' },
     word(),
     el('h1', { style: 'font-size:30px;margin:0' }, 'Team console'),
-    el('p', { class: 'mu', style: 'margin:0' }, 'Hostelzy team Google accounts only'),
+    el('p', { class: 'mu', style: 'margin:0' }, 'Ghonslo team Google accounts only'),
     el('button', { class: 'google', onclick: () => fa.signInWithPopup(auth, new fa.GoogleAuthProvider()).catch((e) => toast(e.code === 'auth/popup-closed-by-user' ? 'Sign-in cancelled.' : 'Couldn’t sign in: ' + e.code)) },
       el('span', { class: 'g' }, 'G'), 'Continue with Google'),
     msg ? el('p', { class: 'mu', style: 'margin:0;font-size:12px' }, msg) : '')));
@@ -63,7 +63,7 @@ async function start() {
     const claims = (await u.getIdTokenResult(true)).claims;
     if (claims.team !== true) {
       await fa.signOut(auth);
-      return signInView(`${u.email} isn’t a Hostelzy team account. Ask the founder to add it.`);
+      return signInView(`${u.email} isn’t a Ghonslo team account. Ask the founder to add it.`);
     }
     shell(u, db, () => fa.signOut(auth));
   });
@@ -164,7 +164,7 @@ const VIEWS = {
     };
     const row = (i) => {
       const [t, kind] = invoiceTag(i);
-      const wa = waLink(phone[i.hostel_id], `Hi, your Hostelzy invoice ${i.ref} (${rupees(i.amount)}) is due. Pay to ${hostelzyUpi} and send the UTR in the app.`);
+      const wa = waLink(phone[i.hostel_id], `Hi, your Ghonslo invoice ${i.ref} (${rupees(i.amount)}) is due. Pay to ${hostelzyUpi} and send the UTR in the app.`);
       return el('div', { class: 'tr' + (i.status === 'checking' ? ' hi' : '') },
         el('div', {}, `${i.hostels?.name ?? ''} · ${i.beds} beds`), el('div', {}, i.ref), el('div', {}, rupees(i.amount)), el('div', {}, fmtUtr(i.utr)),
         el('div', {}, `Due ${dayMon(i.due)}`), el('div', {}, el('span', { class: 'tag ' + kind }, t)),
@@ -326,7 +326,7 @@ const VIEWS = {
         el('div', { style: 'padding:0 16px 16px' }, el('a', { class: 'btn', href: '#layout' }, 'Open Layout help ›'))))];
   },
 
-  // F24 board cLayoutHelp: owners who asked Hostelzy to draw a room. Oldest
+  // F24 board cLayoutHelp: owners who asked Ghonslo to draw a room. Oldest
   // due first; done within 48 hours. The team draws the room's walls here
   // (a preset shape at W × L, or typed corner points for a custom room) and
   // sends it to the owner, whose app places the beds inside and publishes.
@@ -432,7 +432,7 @@ const VIEWS = {
           el('div', {}, (r.amount > 0 ? '+' : '−') + rupees(Math.abs(r.amount))), el('div', {}, r.reason),
           el('div', {}, r.kind === 'reversal' ? el('span', { class: 'mu', style: 'font-size:13px' }, 'Reversal')
             : reversed.has(r.id) ? el('span', { class: 'tag neutral' }, 'Reversed')
-            : el('button', { class: 'btn sm', onclick: () => reverse(r) }, 'Reverse')))) : el('p', { class: 'empty' }, 'No rewards yet. They start when a tenant’s first Hostelzy stay is confirmed.')),
+            : el('button', { class: 'btn sm', onclick: () => reverse(r) }, 'Reverse')))) : el('p', { class: 'empty' }, 'No rewards yet. They start when a tenant’s first Ghonslo stay is confirmed.')),
     ];
   },
 
@@ -462,7 +462,7 @@ const VIEWS = {
       const live = sel.kind === 'quick' ? null : await db.from('layouts').select('w, h, beds, items').eq('hostel_id', sel.hostel_id).eq('room', sel.room).eq('stage', 'published').maybeSingle().then(ok);
       const changes = sel.kind === 'quick' ? [quickLine(sel)] : layoutChanges(live, sel.layout);
       const photo = sel.photo ? (await db.storage.from('fix-photos').createSignedUrl(sel.photo, 3600)).data?.signedUrl : null;
-      const wa = waLink(phone[sel.hostel_id], `Hi ${owner}, a resident sent a layout fix for room ${sel.room} ${days} days ago. Please approve or reject it in the Hostelzy app → Today.`);
+      const wa = waLink(phone[sel.hostel_id], `Hi ${owner}, a resident sent a layout fix for room ${sel.room} ${days} days ago. Please approve or reject it in the Ghonslo app → Today.`);
       detail.replaceChildren(
         el('h2', {}, `${sel.hostels?.name ?? ''} · Room ${sel.room}`),
         el('p', { class: 'mu', style: 'margin:0' }, days >= 7 ? `${owner} hasn’t answered in ${days} days. The team can decide now.` : `With ${owner} for ${days} ${days === 1 ? 'day' : 'days'}. Owners decide first.`),
@@ -538,7 +538,7 @@ const VIEWS = {
       again();
     };
     return [
-      el('div', { class: 'title' }, el('h1', {}, 'Hostels'), el('span', { class: 'mu', style: 'font-size:13px' }, `${hs.length} in Hostelzy`)),
+      el('div', { class: 'title' }, el('h1', {}, 'Hostels'), el('span', { class: 'mu', style: 'font-size:13px' }, `${hs.length} in Ghonslo`)),
       el('div', { class: 'list', style: 'margin:0 24px' }, hs.map((h) => el('div', { class: 'row' },
         el('span', { class: 't' }, `${h.name} · ${h.area}`, el('span', { class: 'tag ' + (h.status === 'live' ? 'solid' : 'neutral') }, h.status)),
         el('span', { class: 's' }, h.gender, ' · ',
@@ -574,7 +574,7 @@ const VIEWS = {
     const srcTag = (h) => el('span', { class: 'tag neutral' }, SOURCE_WORDS[h.source] ?? h.source);
     const callBtns = (phone, name) => [
       phone ? el('a', { class: 'btn sm', href: `tel:+91${phone}` }, 'Call') : el('span', { class: 'tag neutral' }, 'No phone'),
-      phone ? el('a', { class: 'btn sm', href: waLink(phone, `Hi, this is the Hostelzy team about ${name}.`), target: '_blank', rel: 'noopener' }, 'WhatsApp') : null,
+      phone ? el('a', { class: 'btn sm', href: waLink(phone, `Hi, this is the Ghonslo team about ${name}.`), target: '_blank', rel: 'noopener' }, 'WhatsApp') : null,
     ];
     // The wave-3 lists; [] with a note until the F28 SQL has run.
     const list = async (kind) => {
@@ -768,7 +768,7 @@ const VIEWS = {
         adders[c.id] ? el('span', { class: 's' }, claimAddedLine(adders[c.id])) : null,
         el('span', { class: 's', style: 'display:flex;gap:8px;margin-top:6px' },
           el('a', { class: 'btn sm', href: `tel:+91${c.phone}` }, 'Call'),
-          el('a', { class: 'btn sm', href: waLink(c.phone, `Hi ${c.name}, this is the Hostelzy team about ${c.hostels?.name ?? 'your hostel'}.`), target: '_blank', rel: 'noopener' }, 'WhatsApp'),
+          el('a', { class: 'btn sm', href: waLink(c.phone, `Hi ${c.name}, this is the Ghonslo team about ${c.hostels?.name ?? 'your hostel'}.`), target: '_blank', rel: 'noopener' }, 'WhatsApp'),
           el('button', { class: 'btn sm primary', onclick: () => decide(c, 'done') }, 'Done'),
           el('button', { class: 'btn sm', onclick: () => decide(c, 'rejected') }, 'Not the owner')))) : el('p', { class: 'empty' }, 'No claims waiting.')),
     ];

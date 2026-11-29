@@ -8,7 +8,7 @@ import '../../ui/common.dart';
 import '../../ui/kit.dart';
 import 'layout_map.dart';
 
-/// F24 board oShapeReq: "Ask Hostelzy to draw it" (sheet). Saved in the
+/// F24 board oShapeReq: "Ask Ghonslo to draw it" (sheet). Saved in the
 /// app; the team draws it within 48 hours and sends it back to publish.
 class LayoutRequestSheet extends StatelessWidget {
   const LayoutRequestSheet({super.key});
@@ -55,7 +55,7 @@ class LayoutRequestSheet extends StatelessWidget {
   }
 }
 
-/// Board 6: the Hostelzy team's layout editor. Tap a bed or item to select
+/// Board 6: the Ghonslo team's layout editor. Tap a bed or item to select
 /// it, drag it on the 1-ft grid or nudge it; add, delete, turn, resize the
 /// room, undo / redo. Bed facts update as things move.
 class AdminLayoutScreen extends StatelessWidget {
@@ -101,7 +101,7 @@ class AdminLayoutScreen extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
       child: VGap(gap: 8, children: [Kicker(t), ...kids]),
     );
-    // F24: the owner's "Ask Hostelzy to draw it" request for this room.
+    // F24: the owner's "Ask Ghonslo to draw it" request for this room.
     final req = s.shapeReqFor(h.id, room.n);
     final lockedBy = s.edLockedBy;
     final ready = checks.every((c) => c.$1) && lockedBy == null;

@@ -78,7 +78,7 @@ begin
   )
   insert into public.push_outbox (user_id, title, body, data, kind)
   select picked.id, 'A bed is free in ' || h.area,
-    h.name || ': bed ' || coalesce(label, new.letter) || ' is free now. Hold it free for 1 hour on Hostelzy.',
+    h.name || ': bed ' || coalesce(label, new.letter) || ' is free now. Hold it free for 1 hour on Ghonslo.',
     jsonb_build_object('screen', 'detail', 'hostel', h.id, 'kind', 'beds'), 'beds'
   from picked;
   return new;

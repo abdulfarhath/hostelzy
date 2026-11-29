@@ -81,7 +81,7 @@ class FirebasePush implements Push {
   void report(Object error, {String? reason}) => FirebaseCrashlytics.instance.recordError(error, StackTrace.current, reason: reason);
 
   @override
-  Stream<(String, String)> get foreground => FirebaseMessaging.onMessage.where((m) => m.notification != null).map((m) => (m.notification!.title ?? 'Hostelzy', m.notification!.body ?? ''));
+  Stream<(String, String)> get foreground => FirebaseMessaging.onMessage.where((m) => m.notification != null).map((m) => (m.notification!.title ?? 'Ghonslo', m.notification!.body ?? ''));
 }
 
 /// F27-5: a data-only push while the app is closed (a meal ask).

@@ -203,7 +203,7 @@ void main() {
     s.dispose();
   });
 
-  test('no OTP wording and no "Hostelzy draws your layout" promises left in the app', () {
+  test('no OTP wording and no "Ghonslo draws your layout" promises left in the app', () {
     final files = Directory('lib').listSync(recursive: true).whereType<File>().where((f) => f.path.endsWith('.dart'));
     final quoted = RegExp(r"'[^'\n]*'");
     for (final f in files) {
@@ -212,7 +212,7 @@ void main() {
       for (final m in quoted.allMatches(f.readAsStringSync())) {
         final str = m.group(0)!;
         expect(RegExp(r'\bOTP\b').hasMatch(str), isFalse, reason: '${f.path}: $str');
-        expect(str.contains('Hostelzy draws its layout') || str.contains('team adds it within 48') || str.contains('team adds the AC unit'), isFalse, reason: '${f.path}: $str');
+        expect(str.contains('Ghonslo draws its layout') || str.contains('team adds it within 48') || str.contains('team adds the AC unit'), isFalse, reason: '${f.path}: $str');
       }
     }
   });

@@ -16,7 +16,7 @@ mixin _OnboardingData {
   /// Real hostels whose rates the server tracks but the owner never confirmed.
   final Set<String> ratesNeverConfirmed = {};
 
-  /// "Visited by Hostelzy" dates.
+  /// "Visited by Ghonslo" dates.
   final Map<String, String> visited = Map.of(seedVisited);
 
   /// The signed-in owner's hostels (switcher), and floors without beds.
@@ -27,7 +27,7 @@ mixin _OnboardingData {
   final List<({String name, String phone, bool joined})> managers = [];
   String mgrName = '', mgrPhone = '';
 
-  /// Add hostel wizard (Hostelzy admin mode on the visit).
+  /// Add hostel wizard (Ghonslo admin mode on the visit).
   HostelDraft draft = HostelDraft();
   int addStep = 1;
   String resName = '', resPhone = '', resBed = '', resPaste = '';
@@ -127,7 +127,7 @@ extension OnboardingActions on AppState {
           mgrPhone = '';
           sheet = null;
         });
-        whatsapp(ph, 'Hi $name, you’re invited to manage ${hostelById(hid).name} on Hostelzy. Open this link, sign in with Google, and you’re in: ${inviteLink(code)} (code $code, works once, for 7 days)');
+        whatsapp(ph, 'Hi $name, you’re invited to manage ${hostelById(hid).name} on Ghonslo. Open this link, sign in with Google, and you’re in: ${inviteLink(code)} (code $code, works once, for 7 days)');
         toastMsg('Invite sent on WhatsApp');
       }, onError: (Object e) {
         toastMsg('$e'.contains('only the owner') ? 'Only the owner adds managers.' : 'Couldn’t invite. Check your internet.');
@@ -271,7 +271,7 @@ extension OnboardingActions on AppState {
     }
     toastMsg(switch (fail) {
       LocateFail.off => 'Location is switched off on this phone. Move the map instead.',
-      LocateFail.never => 'Location is blocked for Hostelzy. Allow it in Settings → Apps → Hostelzy, or move the map.',
+      LocateFail.never => 'Location is blocked for Ghonslo. Allow it in Settings → Apps → Ghonslo, or move the map.',
       LocateFail.unavailable => 'Location works in the Android app. Move the map instead.',
       _ => 'Couldn’t find your location. Move the map instead.',
     });
@@ -337,7 +337,7 @@ extension OnboardingActions on AppState {
       }
       try {
         // F24 #18: residents typed on the visit, before go-live, lived there
-        // before Hostelzy.
+        // before Ghonslo.
         await data.addStay(hid: id, bedKey: b.b!.key, name: r.name, phone: r.phone, rent: b.r!.rent, advance: draft.advance, joinedOn: appToday, before: !hostels.any((h) => h.id == id && h.live));
         draft.savedResidents.add(k);
       } catch (e) {
@@ -384,7 +384,7 @@ extension OnboardingActions on AppState {
     try {
       final code = d.ownerCode.isNotEmpty ? d.ownerCode : await data.ownerInvite(d.serverId!, d.ownerName.trim(), d.ownerPhone);
       update(() => d.ownerCode = code);
-      whatsapp(d.ownerChat, 'Hi ${d.ownerName.trim().split(' ').first}, ${d.name.trim()} is on Hostelzy. Open this link, sign in with Google and pick “I run a PG” to run it from your phone: ${inviteLink(code)} (works once, for 7 days).');
+      whatsapp(d.ownerChat, 'Hi ${d.ownerName.trim().split(' ').first}, ${d.name.trim()} is on Ghonslo. Open this link, sign in with Google and pick “I run a PG” to run it from your phone: ${inviteLink(code)} (works once, for 7 days).');
     } catch (e) {
       debugPrint('owner invite: $e');
       toastMsg(_onboardWords(e));
@@ -482,7 +482,7 @@ extension OnboardingActions on AppState {
   }
 
   /// F24: saves once more, then the server checks and puts it live (with the
-  /// 30-day trial and "Visited by Hostelzy" today).
+  /// 30-day trial and "Visited by Ghonslo" today).
   Future<void> _goLiveServer() async {
     final d = draft;
     if (!await saveDraftLive()) return;

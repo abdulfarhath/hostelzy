@@ -126,7 +126,7 @@ extension RemindersActions on AppState {
       final h = hostelById(hid);
       if (remMeals && h.food) {
         for (final (k, name, at, end) in mealRings) {
-          out.add(Ring(id: 3000 + k, kind: 'meal', minute: at, title: '$name is served till $end', body: 'See today’s menu in Hostelzy.'));
+          out.add(Ring(id: 3000 + k, kind: 'meal', minute: at, title: '$name is served till $end', body: 'See today’s menu in Ghonslo.'));
         }
       }
       if (remRent) {

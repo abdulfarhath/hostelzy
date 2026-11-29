@@ -91,8 +91,8 @@ void main() {
     await _tap(tester, find.widgetWithText(ChipBtn, 'Under ₹10,000'));
     expect((s.sortBy, s.filterCount), ('price', 2));
     expect(find.descendant(of: find.byKey(const ValueKey('filtersBtn')), matching: find.text('Filters · 2')), findsOneWidget);
-    // Deals stay findable without a sort: "Hostelzy deals only".
-    await _tap(tester, find.text('Hostelzy deals only'));
+    // Deals stay findable without a sort: "Ghonslo deals only".
+    await _tap(tester, find.text('Ghonslo deals only'));
     expect(s.filterCount, 3);
     expect(filtered(s).every((h) => s.bestQuote(h.id, f: s.fR) != null), isTrue);
     await _tap(tester, find.byKey(const ValueKey('clearAll')));
@@ -102,7 +102,7 @@ void main() {
 
     // Hostel page: one table, rules folded.
     await _tap(tester, find.text('Anjani Residency'));
-    expect(find.text('Hostelzy price: ₹200 off every month · ₹500 exit · Free laundry'), findsOneWidget);
+    expect(find.text('Ghonslo price: ₹200 off every month · ₹500 exit · Free laundry'), findsOneWidget);
     expect(find.text('Gate closes'), findsNothing);
     await _tap(tester, find.byKey(const ValueKey('houseRules')));
     expect(find.text('Exit maintenance'), findsOneWidget);

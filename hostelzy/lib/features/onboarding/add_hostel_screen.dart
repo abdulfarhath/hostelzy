@@ -588,7 +588,7 @@ class _Photos extends StatelessWidget {
   }
 }
 
-/// Board 5: current residents, grandfathered as Before Hostelzy (F06).
+/// Board 5: current residents, grandfathered as Before Ghonslo (F06).
 class _Residents extends StatelessWidget {
   const _Residents();
   @override
@@ -666,7 +666,7 @@ class _Residents extends StatelessWidget {
                       Container(
                         padding: const EdgeInsets.symmetric(vertical: 3, horizontal: 7),
                         decoration: box(w: 1, c: p.dv),
-                        child: T('Joined before Hostelzy', s: 11, w: 800, ls: .05, upper: true, c: p.mu),
+                        child: T('Joined before Ghonslo', s: 11, w: 800, ls: .05, upper: true, c: p.mu),
                       ),
                     ],
                   ),
@@ -718,7 +718,7 @@ class _OwnerAccount extends StatelessWidget {
                     gap: 2,
                     children: [
                       T(d.ownerLinked ? 'Linked' : d.ownerCode.isEmpty ? 'Not linked yet' : 'Link sent · waiting for $first', w: 800, s: 15),
-                      T(d.ownerLinked ? '$first runs it from the Hostelzy app.' : 'The link works once, for 7 days.', s: 13, c: p.mu),
+                      T(d.ownerLinked ? '$first runs it from the Ghonslo app.' : 'The link works once, for 7 days.', s: 13, c: p.mu),
                     ],
                   ),
                 ),
@@ -816,7 +816,7 @@ class _GoLive extends StatelessWidget {
           const SizedBox(height: 12),
           T('Optional: ${d.residents.length} residents added', s: 13, c: p.mu),
           const SizedBox(height: 12),
-          T('Visited by Hostelzy · ${dayMon(appToday)} ${appToday.year} · 30-day free trial', s: 13, c: p.mu, lh: 1.45),
+          T('Visited by Ghonslo · ${dayMon(appToday)} ${appToday.year} · 30-day free trial', s: 13, c: p.mu, lh: 1.45),
         ],
       ),
     );

@@ -13,7 +13,7 @@
 --   food_board(hostel, from, days) → jsonb   for a resident of the hostel, its
 --       staff or the team: cut-off hours, counts per meal (residents, skipping),
 --       the caller's own answers, plates saved (you this week, you, the hostel
---       this month, the hostel, Hostelzy) and, for staff only, today's
+--       this month, the hostel, Ghonslo) and, for staff only, today's
 --       skippers by name and bed.
 --   hostel_plates(hostels[]) → (hostel_id, n)   anyone: plates saved by each
 --       live hostel (no names), for "Cooks to count · N plates saved".

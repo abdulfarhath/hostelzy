@@ -129,8 +129,8 @@ class SettingsScreen extends StatelessWidget {
                   _Row('Privacy policy', onTap: () => s.openLink(Uri.parse(privacyUrl), 'the browser')),
                   _Row('Terms', onTap: () => s.openLink(Uri.parse(termsUrl), 'the browser')),
                   if (s.role == 'owner') _Row('Fair Play rules', onTap: () => s.go('oRules')),
-                  _Row('Hostelzy team', value: s.teamUnlocked ? 'Unlocked' : null, onTap: s.openTeam),
-                  Padding(padding: const EdgeInsets.all(16), child: T('Hostelzy $appVersion ($appBuild)${isStaging ? ' · STAGING' : ''} · Made in Hyderabad', s: 12, c: p.mu)),
+                  _Row('Ghonslo team', value: s.teamUnlocked ? 'Unlocked' : null, onTap: s.openTeam),
+                  Padding(padding: const EdgeInsets.all(16), child: T('Ghonslo $appVersion ($appBuild)${isStaging ? ' · STAGING' : ''} · Made in Hyderabad', s: 12, c: p.mu)),
                 ]),
                 const SizedBox(height: 18),
                 Container(decoration: BoxDecoration(border: Border(top: bs(2, p.dv))), child: _Row('Log out', onTap: s.logOut)),
@@ -243,7 +243,7 @@ class DeleteConfirmScreen extends StatelessWidget {
           child: VGap(
             gap: 14,
             children: [
-              T(google ? 'Sign in with Google once more to delete your Hostelzy account. This can’t be undone.' : 'This phone isn’t signed in with Google, so your Hostelzy data is only on this phone. Deleting removes it from here. This can’t be undone.', s: 15, c: p.mu, lh: 1.5),
+              T(google ? 'Sign in with Google once more to delete your Ghonslo account. This can’t be undone.' : 'This phone isn’t signed in with Google, so your Ghonslo data is only on this phone. Deleting removes it from here. This can’t be undone.', s: 15, c: p.mu, lh: 1.5),
               if (a != null)
                 Container(
                   padding: const EdgeInsets.all(12),
@@ -292,7 +292,7 @@ class DeleteDoneScreen extends StatelessWidget {
           const SizedBox(height: 14),
           T('We removed your name, phone, Google sign-in, holds, saved hostels and rewards. Reviews stay as “Former resident”.', s: 15, c: p.mu, lh: 1.5),
           const Spacer(),
-          Cta('Close Hostelzy', icon: 'x', height: 54, px: 16, fs: 15, bg: p.tx, fg: p.bg, onTap: () {
+          Cta('Close Ghonslo', icon: 'x', height: 54, px: 16, fs: 15, bg: p.tx, fg: p.bg, onTap: () {
             s.update(() {
               s.screen = 'welcome';
               s.hist = [];
@@ -374,15 +374,15 @@ class GateScreen extends StatelessWidget {
         children: [
           Align(alignment: Alignment.centerLeft, child: Container(width: 64, height: 64, color: p.sf, alignment: Alignment.center, child: Ic(update ? 'arrow' : 'wrench', size: 30, color: p.tx))),
           const SizedBox(height: 14),
-          T(update ? 'Update Hostelzy to continue' : 'Back in a few minutes', w: 800, s: 32, lh: 1.02, ls: -.025),
+          T(update ? 'Update Ghonslo to continue' : 'Back in a few minutes', w: 800, s: 32, lh: 1.02, ls: -.025),
           const SizedBox(height: 14),
-          T(update ? 'This version is too old to work with Hostelzy any more. The update is free and takes a minute.' : 'We’re making Hostelzy better. Your holds, payments and data are safe.${s.maintUntil.isEmpty ? '' : ' Expected back by ${s.maintUntil}.'}', s: 15, c: p.mu, lh: 1.5),
+          T(update ? 'This version is too old to work with Ghonslo any more. The update is free and takes a minute.' : 'We’re making Ghonslo better. Your holds, payments and data are safe.${s.maintUntil.isEmpty ? '' : ' Expected back by ${s.maintUntil}.'}', s: 15, c: p.mu, lh: 1.5),
           if (update) ...[const SizedBox(height: 10), T('Your version: $appVersion ($appBuild) · Needed: build $minSupportedBuild or newer', s: 13, c: p.mu)],
           const Spacer(),
           if (update)
             Cta('Update on Google Play', height: 54, px: 16, fs: 15, onTap: () => s.openLink(Uri.parse('https://play.google.com/store/apps/details?id=app.hostelzy.hostelzy'), 'Google Play'))
           else
-            OutlineCta('WhatsApp Hostelzy', icon: 'msg', onTap: () => s.whatsapp(supportWhatsApp, 'Hi Hostelzy, is the app back?')),
+            OutlineCta('WhatsApp Ghonslo', icon: 'msg', onTap: () => s.whatsapp(supportWhatsApp, 'Hi Ghonslo, is the app back?')),
         ],
       ),
     );

@@ -1,4 +1,4 @@
--- F24 item 18: Fair Play hardening (rules accepted, joined before Hostelzy,
+-- F24 item 18: Fair Play hardening (rules accepted, joined before Ghonslo,
 -- strikes now, strike 3 hides the hostel, 3 fixes = 1 warning, the six
 -- signals, tenant reports for the team).
 \set ON_ERROR_STOP 1
@@ -49,15 +49,15 @@ select test.rows($$select count(*) from public.fair_play_accepts$$, 0);
 select test.act('authenticated', 'fb-fh-team', true);
 select test.rows($$select count(*) from public.fair_play_accepts where user_id = 'fb-fh-owner'$$, 1);
 
--- ---------------------------------------------------------------- 2. joined before Hostelzy
+-- ---------------------------------------------------------------- 2. joined before Ghonslo
 select test.act('authenticated', 'fb-fh-owner');
 -- onboarding (not live yet): the owner may
 insert into public.stays (hostel_id, name, phone, via) values ('fa000000-0000-0000-0000-000000000002', 'Old Timer', '9000000001', 'before');
 -- after go-live: only the team
-select test.fails($$insert into public.stays (hostel_id, name, phone, via) values ('fa000000-0000-0000-0000-000000000001', 'Late Old', '9000000002', 'before')$$, 'only the Hostelzy team');
+select test.fails($$insert into public.stays (hostel_id, name, phone, via) values ('fa000000-0000-0000-0000-000000000001', 'Late Old', '9000000002', 'before')$$, 'only the Ghonslo team');
 insert into public.stays (hostel_id, name, phone, via) values ('fa000000-0000-0000-0000-000000000001', 'Walk In', '9000000003', 'direct');
-select test.fails($$update public.stays set via = 'before' where name = 'Walk In' and hostel_id::text like 'fa000000-%'$$, 'only the Hostelzy team');
-select test.fails($$update public.hostels set live_since = '2020-01-01' where id = 'fa000000-0000-0000-0000-000000000001'$$, 'ask the Hostelzy team');
+select test.fails($$update public.stays set via = 'before' where name = 'Walk In' and hostel_id::text like 'fa000000-%'$$, 'only the Ghonslo team');
+select test.fails($$update public.hostels set live_since = '2020-01-01' where id = 'fa000000-0000-0000-0000-000000000001'$$, 'ask the Ghonslo team');
 select test.act('authenticated', 'fb-fh-team', true);
 insert into public.stays (hostel_id, name, phone, via, joined_on) values ('fa000000-0000-0000-0000-000000000001', 'Long Stay', '9000000004', 'before', current_date - 200);
 select test.fails($$insert into public.stays (hostel_id, name, phone, via, joined_on) values ('fa000000-0000-0000-0000-000000000001', 'Too New', '9000000005', 'before', current_date + 5)$$, 'only residents who moved in by');
@@ -80,7 +80,7 @@ insert into public.fair_cases (ref, hostel_id, title, signal) values
   ('FP-8002', 'fa000000-0000-0000-0000-000000000001', 'Two', 'Signal'),
   ('FP-8003', 'fa000000-0000-0000-0000-000000000001', 'Three', 'Signal');
 select test.act('authenticated', 'fb-fh-owner');
-select test.fails($$select public.give_strike((select id from public.fair_cases where ref = 'FP-8001'))$$, 'only the Hostelzy team');
+select test.fails($$select public.give_strike((select id from public.fair_cases where ref = 'FP-8001'))$$, 'only the Ghonslo team');
 select test.act('authenticated', 'fb-fh-team', true);
 select test.eq(public.give_strike((select id from public.fair_cases where ref = 'FP-8001')), 'Strike 1 · warning');
 select test.fails($$select public.give_strike((select id from public.fair_cases where ref = 'FP-8001'))$$, 'already decided');
@@ -102,7 +102,7 @@ select set_config('request.jwt.claims', '', false);
 select test.eq(public.deal_for_bed('fa000000-0000-0000-0000-000000000001', 'fa020000-0000-0000-0000-000000000001') ->> 'on', '["adv1500"]');
 -- strike 3: removed on the server
 select test.act('authenticated', 'fb-fh-team', true);
-select test.eq(public.give_strike((select id from public.fair_cases where ref = 'FP-8003')), 'Strike 3 · removed from Hostelzy');
+select test.eq(public.give_strike((select id from public.fair_cases where ref = 'FP-8003')), 'Strike 3 · removed from Ghonslo');
 select test.act('anon', null);
 select test.rows($$select count(*) from public.hostels where id = 'fa000000-0000-0000-0000-000000000001'$$, 0);
 select test.rows($$select count(*) from public.rooms where hostel_id = 'fa000000-0000-0000-0000-000000000001'$$, 0);
@@ -175,7 +175,7 @@ insert into public.join_answers (hold_id, hostel_id, tenant_id, answer, updated_
 insert into public.fair_reports (hostel_id, reporter_id, why) values ('fa000000-0000-0000-0000-000000000004', 'fb-fh-t2', 'Asked to pay without the app');
 
 select test.act('authenticated', 'fb-fh-owner');
-select test.fails($$select * from public.fair_signals('fa000000-0000-0000-0000-000000000004')$$, 'only the Hostelzy team');
+select test.fails($$select * from public.fair_signals('fa000000-0000-0000-0000-000000000004')$$, 'only the Ghonslo team');
 select test.act('authenticated', 'fb-fh-team', true);
 select test.eq((select string_agg(signal || '=' || n, ' ' order by signal) from public.fair_signals('fa000000-0000-0000-0000-000000000004')),
   'bed_after_cancel=1 declines_while_filling=2 direct_after_app=1 direct_deal_price=1 joined_not_added=1 tenant_reports=1');
@@ -189,7 +189,7 @@ select test.blocked($$insert into public.fair_reports (hostel_id, reporter_id, w
 insert into public.fair_reports (hostel_id, reporter_id, why, note) values ('fa000000-0000-0000-0000-000000000004', 'fb-fh-t1', 'Lower price to skip the app', 'He said 500 less');
 select test.act('authenticated', 'fb-fh-owner');
 select test.rows($$select count(*) from public.fair_reports$$, 0);
-select test.fails($$select public.report_case((select id from public.fair_reports limit 1))$$, 'only the Hostelzy team');
+select test.fails($$select public.report_case((select id from public.fair_reports limit 1))$$, 'only the Ghonslo team');
 select test.act('authenticated', 'fb-fh-team', true);
 select public.report_case((select id from public.fair_reports where why = 'Lower price to skip the app'));
 select test.fails($$select public.report_case((select id from public.fair_reports where why = 'Lower price to skip the app'))$$, 'already handled');

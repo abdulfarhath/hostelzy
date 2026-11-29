@@ -51,7 +51,7 @@ class OwnerMeterScreen extends StatelessWidget {
                   ),
                 ),
                 if (s.meterOff)
-                  Padding(padding: const EdgeInsets.fromLTRB(16, 0, 16, 10), child: T('Electricity by meter starts after Hostelzy’s next server update. Last month’s readings show here then.', s: 13, w: 800, c: p.ad, lh: 1.4)),
+                  Padding(padding: const EdgeInsets.fromLTRB(16, 0, 16, 10), child: T('Electricity by meter starts after Ghonslo’s next server update. Last month’s readings show here then.', s: 13, w: 800, c: p.ad, lh: 1.4)),
                 Container(
                   padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 16),
                   decoration: BoxDecoration(border: Border(top: bs(2, p.tx))),

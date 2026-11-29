@@ -1,4 +1,4 @@
--- Hostelzy: every pending step (FOUNDER-TODO 4d onward), in ONE file. Generated 2026-10-18 by tools/sql-bundle.sh.
+-- Ghonslo: every pending step (FOUNDER-TODO 4d onward), in ONE file. Generated 2026-11-29 by tools/sql-bundle.sh.
 -- How: Supabase → SQL Editor → New query → paste this whole file → Run → "Success. No rows returned".
 -- One transaction: if anything fails, nothing changes. Safe to run again. Send any error to the hub.
 begin;
@@ -101,7 +101,7 @@ begin
   update public.invite_signups set status = case when p_approve then 'approved' else 'rejected' end where id = p_id;
   if p_approve then
     insert into public.stays (hostel_id, user_id, name, phone, confirmed) values (g.hostel_id, g.user_id, g.name, g.phone, true);
-    insert into public.push_outbox (user_id, title, body, data) values (g.user_id, 'You’re in', 'Your owner approved you. Open Hostelzy to see your stay.', '{"screen":"rHome"}');
+    insert into public.push_outbox (user_id, title, body, data) values (g.user_id, 'You’re in', 'Your owner approved you. Open Ghonslo to see your stay.', '{"screen":"rHome"}');
   end if;
 end $$;
 
@@ -226,7 +226,7 @@ begin
     else
       insert into public.stays (hostel_id, user_id, name, phone, confirmed) values (g.hostel_id, g.user_id, g.name, g.phone, true);
     end if;
-    insert into public.push_outbox (user_id, title, body, data) values (g.user_id, 'You’re in', 'Your owner approved you. Open Hostelzy to see your stay.', '{"screen":"rHome"}');
+    insert into public.push_outbox (user_id, title, body, data) values (g.user_id, 'You’re in', 'Your owner approved you. Open Ghonslo to see your stay.', '{"screen":"rHome"}');
   end if;
 end $$;
 
@@ -259,7 +259,7 @@ begin
   if public.is_team() or public.is_server() then return new; end if;
   if old.status = 'paid' then raise exception 'this invoice is paid'; end if;
   if (to_jsonb(new) - 'utr' - 'status') <> (to_jsonb(old) - 'utr' - 'status') or new.status not in ('due', 'checking') then
-    raise exception 'only the Hostelzy team confirms an invoice';
+    raise exception 'only the Ghonslo team confirms an invoice';
   end if;
   return new;
 end $$;
@@ -292,7 +292,7 @@ alter table public.reviews add constraint reviews_layout_check check (layout in 
 -- S5: Fair Play from the app.
 --   1. The owner's reply to a case the team sent back ("waiting") returns it
 --      to the team ("new"). Owners still change nothing else.
---   2. fix_case(): within 48 hours the owner marks the resident Via Hostelzy;
+--   2. fix_case(): within 48 hours the owner marks the resident Via Ghonslo;
 --      the case closes with no strike.
 --   3. strike_counts(): how many strikes each live hostel has, for everyone
 --      (2 hide deals, 3 hide the listing, and ranking uses them).
@@ -305,12 +305,12 @@ begin
   if public.is_team() or current_setting('hz.fixing', true) = 'on' then return new; end if;
   if old.status = 'waiting' and new.status = 'new' and new.owner_reply is not null then
     if (to_jsonb(new) - 'owner_reply' - 'status') <> (to_jsonb(old) - 'owner_reply' - 'status') then
-      raise exception 'owners can only reply; the Hostelzy team decides';
+      raise exception 'owners can only reply; the Ghonslo team decides';
     end if;
     return new;
   end if;
   if (to_jsonb(new) - 'owner_reply') <> (to_jsonb(old) - 'owner_reply') then
-    raise exception 'owners can only reply; the Hostelzy team decides';
+    raise exception 'owners can only reply; the Ghonslo team decides';
   end if;
   return new;
 end $$;
@@ -640,18 +640,18 @@ end $$;
 -- ================================================================
 -- S6: Stay Rewards on the server (F09, DECISIONS "Stay Rewards (F09)" and
 -- "Design follow-ups" F09). Amounts are DECISIONS', not new ones:
---   * Member: a first stay through Hostelzy (a confirmed "Via Hostelzy" stay)
---     makes the tenant a Member and gives ₹100 off the next Hostelzy hostel's
---     first month. The next owner gives it at move-in; Hostelzy credits that
+--   * Member: a first stay through Ghonslo (a confirmed "Via Ghonslo" stay)
+--     makes the tenant a Member and gives ₹100 off the next Ghonslo hostel's
+--     first month. The next owner gives it at move-in; Ghonslo credits that
 --     ₹100 on the owner's next invoice (owner_plans.credit). No cash moves.
 --   * Referral: ₹100 each, to the friend and to the one who referred them,
---     after the friend's first month at a Hostelzy hostel.
+--     after the friend's first month at a Ghonslo hostel.
 -- Guardrails (Ideas chat, 2026-10-02):
 --   * grants only from these server functions and triggers; the app never writes;
 --   * an append-only ledger (who, what, why, source, when): no updates or deletes;
 --   * each event is granted once (unique event key);
---   * no cash-out: a tenant's credit only comes off a Hostelzy move-in, and an
---     owner's credit only off a Hostelzy invoice;
+--   * no cash-out: a tenant's credit only comes off a Ghonslo move-in, and an
+--     owner's credit only off a Ghonslo invoice;
 --   * the team sees every entry and can reverse one (a reversal row).
 -- Safe to run again.
 
@@ -714,7 +714,7 @@ begin
   on conflict (hostel_id) do update set credit = greatest(public.owner_plans.credit + amt, 0);
 end $$;
 
--- A confirmed stay through Hostelzy: spend what the tenant has (₹100 off this
+-- A confirmed stay through Ghonslo: spend what the tenant has (₹100 off this
 -- first month, credited to this owner), then make them a Member (₹100 for the
 -- next stay) if this is their first.
 create or replace function public.rewards_on_stay() returns trigger
@@ -729,7 +729,7 @@ begin
   bal := public.reward_balance(new.user_id);
   if bal > 0 then
     insert into public.reward_ledger (event_key, kind, user_id, amount, reason, source_stay, created_by)
-    values ('spend:' || new.id, 'spend', new.user_id, -bal, 'Off the first month at a Hostelzy hostel', new.id, 'server')
+    values ('spend:' || new.id, 'spend', new.user_id, -bal, 'Off the first month at a Ghonslo hostel', new.id, 'server')
     on conflict (event_key) do nothing;
     if found then
       insert into public.reward_ledger (event_key, kind, hostel_id, amount, reason, source_stay, source_user, created_by)
@@ -738,7 +738,7 @@ begin
     end if;
   end if;
   insert into public.reward_ledger (event_key, kind, user_id, amount, reason, source_stay, created_by)
-  values ('member:' || new.user_id, 'member', new.user_id, 100, 'Member: first stay through Hostelzy', new.id, 'server')
+  values ('member:' || new.user_id, 'member', new.user_id, 100, 'Member: first stay through Ghonslo', new.id, 'server')
   on conflict (event_key) do nothing;
   update public.profiles set member = true, member_since = coalesce(member_since, now()) where id = new.user_id and not member;
   perform set_config('hz.rewards', 'off', true);
@@ -794,7 +794,7 @@ begin
 end $$;
 
 -- Daily (pg_cron): referral rewards once the friend's first month at a
--- Hostelzy hostel is done. Returns how many referrals were rewarded.
+-- Ghonslo hostel is done. Returns how many referrals were rewarded.
 create or replace function public.referral_sweep() returns int
 language plpgsql security definer set search_path = ''
 as $$
@@ -823,7 +823,7 @@ language plpgsql security definer set search_path = ''
 as $$
 declare e record;
 begin
-  if not public.is_team() then raise exception 'only the Hostelzy team reverses rewards'; end if;
+  if not public.is_team() then raise exception 'only the Ghonslo team reverses rewards'; end if;
   if length(trim(coalesce(p_why, ''))) < 3 then raise exception 'say why'; end if;
   select * into e from public.reward_ledger where id = p_id;
   if e.id is null then raise exception 'no such entry'; end if;
@@ -1086,7 +1086,7 @@ begin
     select h.name into hn from public.hostels h where h.id = new.hostel_id;
     insert into public.push_outbox (user_id, title, body, data) values (new.tenant_id,
       case when new.status = 'held' then 'Bed ' || coalesce(bed, '') || ' is kept for you' else 'Bed ' || coalesce(bed, '') || ' wasn’t kept' end,
-      case when new.status = 'held' then coalesce(hn, 'The owner') || ' confirmed your hold. Go and see it.' else coalesce(hn, 'The owner') || ' couldn’t keep it. Pick another bed in Hostelzy.' end,
+      case when new.status = 'held' then coalesce(hn, 'The owner') || ' confirmed your hold. Go and see it.' else coalesce(hn, 'The owner') || ' couldn’t keep it. Pick another bed in Ghonslo.' end,
       '{"screen":"holds"}');
   end if;
   return new;
@@ -1102,7 +1102,7 @@ create trigger push_hold_reply after update on public.holds for each row execute
 -- F21 W3: a complaint can carry one photo ("Add a photo" on Help).
 -- Private bucket `complaint-photos`, path `<hostel_id>/<user id>/<name>.jpg`.
 -- The resident uploads into their own folder at a hostel they live in; the
--- resident, that hostel's staff and the Hostelzy team can read it.
+-- resident, that hostel's staff and the Ghonslo team can read it.
 
 alter table public.complaints add column if not exists photo text;
 
@@ -1268,7 +1268,7 @@ as $$
 declare me text := public.uid(); n int;
 begin
   if me is null then raise exception 'sign in first'; end if;
-  if not exists (select 1 from public.hostels h where h.id = p_hostel) then raise exception 'that hostel isn''t on Hostelzy'; end if;
+  if not exists (select 1 from public.hostels h where h.id = p_hostel) then raise exception 'that hostel isn''t on Ghonslo'; end if;
   if public.is_staff(p_hostel) or public.is_team() then
     role := 'staff';
     select p.name into name from public.profiles p where p.id = me;
@@ -1428,7 +1428,7 @@ grant execute on function public.rate_meal(uuid, text, text), public.meal_votes(
 -- ================================================================
 drop function if exists public.owner_contacts(uuid[]);
 -- F24 item 1: the owner's number from the server. DECISIONS (F07): a tenant
--- sees it only after they hold a bed, enquire through Hostelzy, or stay there.
+-- sees it only after they hold a bed, enquire through Ghonslo, or stay there.
 --   owner_contacts(hostels[]) → (hostel_id, phone)
 --       The owner's own phone (profiles.phone of the hostel's owner), else
 --       the number the team noted at onboarding (hostel_leads.owner_phone).
@@ -1476,7 +1476,7 @@ grant execute on function public.owner_contacts(uuid[]) to authenticated;
 --       hostel's owner (a hostel has one owner account).
 --   go_live(hostel)                  the team: rooms, a price for every room
 --       type, the owner's account and 8 photos are there → live, "Visited by
---       Hostelzy" today, and the 30-day trial starts (owner_plans).
+--       Ghonslo" today, and the 30-day trial starts (owner_plans).
 -- Safe to run again.
 
 alter table public.hostels add column if not exists visited_on date;
@@ -1548,7 +1548,7 @@ language plpgsql security definer set search_path = ''
 as $$
 declare hid uuid := p_id; v_name text := trim(coalesce(p ->> 'name', '')); v_slug text; st text; rc jsonb;
 begin
-  if not public.is_team() then raise exception 'only the Hostelzy team adds hostels'; end if;
+  if not public.is_team() then raise exception 'only the Ghonslo team adds hostels'; end if;
   if v_name = '' then raise exception 'add the hostel name'; end if;
   if hid is null then
     v_slug := trim(both '-' from regexp_replace(lower(v_name), '[^a-z0-9]+', '-', 'g'));
@@ -1560,7 +1560,7 @@ begin
     returning id into hid;
   end if;
   select status into st from public.hostels where id = hid;
-  if st is null then raise exception 'that hostel isn''t on Hostelzy'; end if;
+  if st is null then raise exception 'that hostel isn''t on Ghonslo'; end if;
   update public.hostels set
     name = v_name,
     gender = coalesce(p ->> 'gender', gender),
@@ -1593,8 +1593,8 @@ language plpgsql security definer set search_path = ''
 as $$
 declare c text; abc text := 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 begin
-  if not public.is_team() then raise exception 'only the Hostelzy team links owners'; end if;
-  if not exists (select 1 from public.hostels where id = h) then raise exception 'that hostel isn''t on Hostelzy'; end if;
+  if not public.is_team() then raise exception 'only the Ghonslo team links owners'; end if;
+  if not exists (select 1 from public.hostels where id = h) then raise exception 'that hostel isn''t on Ghonslo'; end if;
   loop
     c := 'OWN-';
     for i in 1..8 loop c := c || substr(abc, 1 + floor(random() * 32)::int, 1); end loop;
@@ -1628,8 +1628,8 @@ language plpgsql security definer set search_path = ''
 as $$
 declare missing text;
 begin
-  if not public.is_team() then raise exception 'only the Hostelzy team puts hostels live'; end if;
-  if not exists (select 1 from public.hostels where id = h) then raise exception 'that hostel isn''t on Hostelzy'; end if;
+  if not public.is_team() then raise exception 'only the Ghonslo team puts hostels live'; end if;
+  if not exists (select 1 from public.hostels where id = h) then raise exception 'that hostel isn''t on Ghonslo'; end if;
   if not exists (select 1 from public.beds where hostel_id = h) then raise exception 'add at least one room with beds'; end if;
   select string_agg(distinct r.share || ' sharing' || case when r.ac then ' AC' else '' end, ', ') into missing
   from public.rooms r where r.hostel_id = h
@@ -1711,7 +1711,7 @@ begin
   update public.move_requests set status = 'withdrawn' where stay_id = s.id and kind = 'vacate' and status = 'open';
   insert into public.move_requests (hostel_id, user_id, stay_id, kind, last_day, reason)
   values (s.hostel_id, public.uid(), s.id, 'vacate', p_last_day, left(trim(coalesce(p_reason, '')), 200)) returning id into rid;
-  perform public.tell_owners(s.hostel_id, s.name || ' gave notice', 'Last day ' || to_char(p_last_day, 'FMDD Mon') || '. Accept it in Hostelzy.');
+  perform public.tell_owners(s.hostel_id, s.name || ' gave notice', 'Last day ' || to_char(p_last_day, 'FMDD Mon') || '. Accept it in Ghonslo.');
   return rid;
 end $$;
 
@@ -1729,7 +1729,7 @@ begin
   update public.move_requests set status = 'withdrawn' where stay_id = s.id and kind = 'swap' and status = 'open';
   insert into public.move_requests (hostel_id, user_id, stay_id, kind, to_bed, to_bed_id)
   values (s.hostel_id, public.uid(), s.id, 'swap', b.label, b.id) returning id into rid;
-  perform public.tell_owners(s.hostel_id, s.name || ' asks to move to bed ' || b.label, 'Accept or say no in Hostelzy.');
+  perform public.tell_owners(s.hostel_id, s.name || ' asks to move to bed ' || b.label, 'Accept or say no in Ghonslo.');
   return rid;
 end $$;
 
@@ -1768,7 +1768,7 @@ begin
   end if;
   if m.kind = 'vacate' then
     perform public.set_leaving(s, m.last_day);
-    perform public.tell_resident(s, 'Notice accepted', 'Your last day is ' || to_char(m.last_day, 'FMDD Mon') || '. Your refund shows in Hostelzy after you move out.');
+    perform public.tell_resident(s, 'Notice accepted', 'Your last day is ' || to_char(m.last_day, 'FMDD Mon') || '. Your refund shows in Ghonslo after you move out.');
   else
     if m.to_bed_id is null or public.bed_busy(m.to_bed_id) then raise exception 'bed % isn''t free any more', m.to_bed; end if;
     select r.rent into nb from public.beds b join public.rooms r on r.id = b.room_id where b.id = m.to_bed_id;
@@ -1813,7 +1813,7 @@ begin
   if s.bed_id is not null then update public.beds set free_from = null where id = s.bed_id; end if;
   update public.move_requests set status = 'withdrawn' where stay_id = s.id and status = 'open';
   if amt > 0 then
-    perform public.tell_resident(s, 'Your refund: ' || amt, 'Due by ' || to_char(d + 7, 'FMDD Mon') || '. Hostelzy asks you when it arrives.', 'rRefund');
+    perform public.tell_resident(s, 'Your refund: ' || amt, 'Due by ' || to_char(d + 7, 'FMDD Mon') || '. Ghonslo asks you when it arrives.', 'rRefund');
   end if;
 end $$;
 
@@ -1825,7 +1825,7 @@ begin
   if s.refund_status is null or s.refund_status not in ('due', 'not_received', 'sent') then raise exception 'there''s no refund due'; end if;
   if u !~ '^[0-9]{12}$' then raise exception 'the UPI reference is 12 digits'; end if;
   update public.stays set refund_status = 'sent', refund_utr = u, refund_sent_at = now() where id = s.id;
-  perform public.tell_resident(s, 'Refund of ' || s.refund_amount || ' sent', 'UPI ref ' || u || '. Tell Hostelzy when you get it.', 'rRefund');
+  perform public.tell_resident(s, 'Refund of ' || s.refund_amount || ' sent', 'UPI ref ' || u || '. Tell Ghonslo when you get it.', 'rRefund');
 end $$;
 
 create or replace function public.confirm_refund(p_stay uuid, p_got boolean) returns void
@@ -1916,7 +1916,7 @@ grant execute on function public.hostel_signals() to anon, authenticated;
 -- ================================================================
 -- 20261003010000_f24_shapes.sql
 -- ================================================================
--- F24 item 11: room shapes and "Ask Hostelzy to draw it" (done in 48 h).
+-- F24 item 11: room shapes and "Ask Ghonslo to draw it" (done in 48 h).
 --   layouts.shape / layouts.outline   the room's shape name and its walls as
 --       [[x, y], …] in feet (null = a plain w × h rectangle). Rows from before
 --       stay rectangles. put_layout, undo and approve keep them.
@@ -2107,7 +2107,7 @@ create or replace function public.start_shape_request(p_id uuid) returns void
 language plpgsql security definer set search_path = ''
 as $$
 begin
-  if not public.is_team() then raise exception 'only the Hostelzy team draws'; end if;
+  if not public.is_team() then raise exception 'only the Ghonslo team draws'; end if;
   update public.shape_requests set status = 'drawing' where id = p_id and status = 'requested';
   if not found then raise exception 'that request isn''t waiting any more'; end if;
 end $$;
@@ -2117,7 +2117,7 @@ language plpgsql security definer set search_path = ''
 as $$
 declare q record; o jsonb := p_drawing -> 'outline'; w double precision; h double precision;
 begin
-  if not public.is_team() then raise exception 'only the Hostelzy team draws'; end if;
+  if not public.is_team() then raise exception 'only the Ghonslo team draws'; end if;
   select * into q from public.shape_requests where id = p_id;
   if q is null or q.status not in ('requested', 'drawing', 'sent') then raise exception 'that request isn''t open any more'; end if;
   w := (p_drawing ->> 'w')::double precision; h := (p_drawing ->> 'h')::double precision;
@@ -2135,7 +2135,7 @@ begin
   end if;
   update public.shape_requests set status = 'sent', drawing = p_drawing, sent_by = public.uid(), sent_at = now() where id = p_id;
   insert into public.push_outbox (user_id, title, body, data)
-  select st.user_id, 'Hostelzy drew room ' || q.room, 'Check it and publish. Tenants see it straight away.', jsonb_build_object('screen', 'oLayout', 'room', q.room)
+  select st.user_id, 'Ghonslo drew room ' || q.room, 'Check it and publish. Tenants see it straight away.', jsonb_build_object('screen', 'oLayout', 'room', q.room)
   from public.hostel_staff st where st.hostel_id = q.hostel_id;
 end $$;
 
@@ -2188,7 +2188,7 @@ grant execute on function public.request_shape(uuid, int, text, text, double pre
 --   fair_cases.tenant_photo / owner_photo, bucket `case-photos`, case_photo():
 --       the tenant's proof (attached by the team) and the owner's photo with
 --       their reply. Private: the hostel's staff and the team.
--- The ₹ per unit is the owner's own number, not a Hostelzy amount.
+-- The ₹ per unit is the owner's own number, not a Ghonslo amount.
 -- Safe to run again.
 
 -- ================================================================ electricity by meter
@@ -2246,7 +2246,7 @@ begin
     if amt is not null and amt is distinct from old_each then
       insert into public.push_outbox (user_id, title, body, data)
       select s.user_id, 'Electricity for ' || to_char(m, 'FMMonth') || ': ₹' || amt,
-        u || ' units ÷ ' || ppl || ' · ₹' || trim(to_char(p_rate, 'FM999990.##')) || '/unit. It’s on your rent in Hostelzy.', '{"screen":"rPay"}'::jsonb
+        u || ' units ÷ ' || ppl || ' · ₹' || trim(to_char(p_rate, 'FM999990.##')) || '/unit. It’s on your rent in Ghonslo.', '{"screen":"rPay"}'::jsonb
       from public.stays s join public.beds b on b.id = s.bed_id
       where b.room_id = rm.id and s.left_on is null and s.user_id is not null and s.confirmed;
     end if;
@@ -2480,7 +2480,7 @@ grant execute on function public.set_item_working(uuid, int, text, boolean) to a
 --   hold_walk_in(bed) → when it ends
 --       The hostel's staff (or the team) keep a free (or free-soon) bed for
 --       someone who walked in. The bed shows as held to every tenant, so
---       nobody can hold it on Hostelzy meanwhile. Like a free hold it ends
+--       nobody can hold it on Ghonslo meanwhile. Like a free hold it ends
 --       after 1 hour (DECISIONS F04) and the bed goes back to what it was.
 --   release_walk_in(bed)  the same people end it early.
 --   expire_walk_ins()     the server ends them; every minute with pg_cron,
@@ -2511,7 +2511,7 @@ declare b record; until timestamptz := now() + interval '1 hour';
 begin
   if public.uid() is null then raise exception 'sign in first'; end if;
   select x.id, x.hostel_id, x.state into b from public.beds x where x.id = p_bed;
-  if b.id is null then raise exception 'that bed isn''t on Hostelzy'; end if;
+  if b.id is null then raise exception 'that bed isn''t on Ghonslo'; end if;
   if not (public.is_staff(b.hostel_id) or public.is_team()) then raise exception 'only this hostel''s owner or manager can hold a bed for a walk-in'; end if;
   perform public.expire_walk_ins();
   update public.beds set state = 'held', walk_in_before = state, walk_in_until = until
@@ -2528,7 +2528,7 @@ declare b record;
 begin
   if public.uid() is null then raise exception 'sign in first'; end if;
   select x.id, x.hostel_id, x.walk_in_until into b from public.beds x where x.id = p_bed;
-  if b.id is null then raise exception 'that bed isn''t on Hostelzy'; end if;
+  if b.id is null then raise exception 'that bed isn''t on Ghonslo'; end if;
   if not (public.is_staff(b.hostel_id) or public.is_team()) then raise exception 'only this hostel''s owner or manager can release it'; end if;
   update public.beds set state = coalesce(walk_in_before, 'free'), walk_in_until = null, walk_in_before = null
   where id = p_bed and walk_in_until is not null and state = 'held';
@@ -2629,7 +2629,7 @@ begin
   )
   insert into public.push_outbox (user_id, title, body, data, kind)
   select picked.id, 'A bed is free in ' || h.area,
-    h.name || ': bed ' || coalesce(label, new.letter) || ' is free now. Hold it free for 1 hour on Hostelzy.',
+    h.name || ': bed ' || coalesce(label, new.letter) || ' is free now. Hold it free for 1 hour on Ghonslo.',
     jsonb_build_object('screen', 'detail', 'hostel', h.id, 'kind', 'beds'), 'beds'
   from picked;
   return new;
@@ -2646,7 +2646,7 @@ revoke execute on function public.push_filter(), public.free_bed_alert(), public
 -- 20261003033000_f24_team.sql
 -- ================================================================
 -- F24 item 29: the app's team mode reads real rows.
---   team_members            the Hostelzy team, as the app's Team members list
+--   team_members            the Ghonslo team, as the app's Team members list
 --       shows it. A team account appears (Active) the first time it opens
 --       team tools (team_hello). "Send invite" in the app adds a pending row
 --       by name and number; it turns Active when that person, signed in with
@@ -2679,7 +2679,7 @@ language plpgsql security definer set search_path = ''
 as $$
 declare me text := public.uid(); p record; inv uuid;
 begin
-  if me is null or not public.is_team() then raise exception 'for the Hostelzy team only'; end if;
+  if me is null or not public.is_team() then raise exception 'for the Ghonslo team only'; end if;
   select x.name, x.email, right(regexp_replace(coalesce(x.phone, ''), '\D', '', 'g'), 10) as phone into p from public.profiles x where x.id = me;
   if exists (select 1 from public.team_members t where t.user_id = me) then
     update public.team_members set joined_at = coalesce(joined_at, now()),
@@ -2704,7 +2704,7 @@ returns table (hostel_id uuid, name text, area text, stage int, next_step text, 
 language plpgsql stable security definer set search_path = ''
 as $$
 begin
-  if not public.is_team() then raise exception 'for the Hostelzy team only'; end if;
+  if not public.is_team() then raise exception 'for the Ghonslo team only'; end if;
   return query
   select h.id, h.name, h.area,
     case
@@ -2945,7 +2945,7 @@ revoke execute on function public.stay_deal() from public, anon, authenticated;
 -- After a hold ends the tenant answers Yes / Not yet / Still deciding.
 --   join_answers   one answer per ended hold; the tenant may change it.
 --       Written only through answer_joined(hold, answer), for the tenant's own
---       released or expired hold. Read by the Hostelzy team (console Fair Play,
+--       released or expired hold. Read by the Ghonslo team (console Fair Play,
 --       next to the hostel's cases and reports) and by the tenant who wrote it
 --       (so the app doesn't ask again). Owners and managers never see it.
 -- Safe to run again.
@@ -3002,7 +3002,7 @@ revoke execute on function public.join_answers_follow() from public, anon, authe
 -- 20261003050000_f24_server_rules.sql
 -- ================================================================
 -- F24 Wave 3a: server rules (items 17, 19, 20, 21).
---   17. Owner-only areas (DECISIONS F14): the plan and its invoices, Hostelzy
+--   17. Owner-only areas (DECISIONS F14): the plan and its invoices, Ghonslo
 --       credits, deals, rates (the rate card and a room's rent / AC) and Fair
 --       Play cases and strikes belong to the owner. Managers keep beds,
 --       residents, enquiries, complaints, menus and layouts.
@@ -3181,7 +3181,7 @@ create or replace function public.invoice_push() returns trigger
 language plpgsql security definer set search_path = ''
 as $$
 begin
-  perform public.notify_owner(new.hostel_id, 'New Hostelzy invoice: ₹' || new.amount,
+  perform public.notify_owner(new.hostel_id, 'New Ghonslo invoice: ₹' || new.amount,
     new.ref || ' · due ' || to_char(new.due, 'FMDD Mon') || '. Pay by UPI from Manage › Your plan.',
     jsonb_build_object('screen', 'oPlan', 'kind', 'plan', 'ref', new.ref));
   return new;
@@ -3209,7 +3209,7 @@ begin
       update public.invoices set pushed = pushed || array[5, 15] where id = i.id;
       n := n + 1;
     elsif late < 15 and not (5 = any(i.pushed)) then
-      perform public.notify_owner(i.hostel_id, 'Your Hostelzy plan is ' || late || ' days late',
+      perform public.notify_owner(i.hostel_id, 'Your Ghonslo plan is ' || late || ' days late',
         'Pay ₹' || i.amount || ' by ' || to_char(i.due + 15, 'FMDD Mon') || ' to keep your deals showing.',
         jsonb_build_object('screen', 'oPlan', 'kind', 'plan', 'ref', i.ref));
       update public.invoices set pushed = pushed || 5 where id = i.id;
@@ -3290,14 +3290,14 @@ as $$
 declare me text := public.uid(); r text;
 begin
   if me is null or not public.is_verified() then raise exception 'sign in first'; end if;
-  if not public.is_live(p_hostel) then raise exception 'this hostel isn''t on Hostelzy yet'; end if;
+  if not public.is_live(p_hostel) then raise exception 'this hostel isn''t on Ghonslo yet'; end if;
   select e.ref into r from public.enquiries e
   where e.hostel_id = p_hostel and e.tenant_id = me and coalesce(e.bed, '') = coalesce(p_bed, '') and e.dup_of is null
     and (not e.contacted or e.created_at > now() - interval '60 days')
   order by (not e.contacted) desc, e.created_at desc limit 1;
   if r is not null then return r; end if;
   insert into public.enquiries (hostel_id, tenant_id, ref, name, phone, bed, source, msg)
-  values (p_hostel, me, 'new', coalesce(nullif(btrim(p_name), ''), 'Hostelzy user'), coalesce(p_phone, ''), p_bed, coalesce(p_source, ''), coalesce(p_msg, ''))
+  values (p_hostel, me, 'new', coalesce(nullif(btrim(p_name), ''), 'Ghonslo user'), coalesce(p_phone, ''), p_bed, coalesce(p_source, ''), coalesce(p_msg, ''))
   returning ref into r;
   return r;
 end $$;
@@ -3329,7 +3329,7 @@ begin
     return new;
   end if;
   if old.author_id = public.uid() then
-    if old.hidden then raise exception 'this review was hidden by Hostelzy'; end if;
+    if old.hidden then raise exception 'this review was hidden by Ghonslo'; end if;
     if (to_jsonb(new) - mine) <> (to_jsonb(old) - mine) then raise exception 'you can change only your stars and words'; end if;
     new.edited_at := now();
     return new;
@@ -3440,7 +3440,7 @@ create or replace function public.decide_review_report(p_review uuid, p_hide boo
 language plpgsql security definer set search_path = ''
 as $$
 begin
-  if not public.is_team() then raise exception 'only the Hostelzy team decides reports'; end if;
+  if not public.is_team() then raise exception 'only the Ghonslo team decides reports'; end if;
   update public.reviews set hidden = p_hide, hidden_why = case when p_hide then 'Reported for abuse' end where id = p_review;
   update public.review_reports set status = case when p_hide then 'hidden' else 'kept' end, decided_at = now()
   where review_id = p_review and status = 'open';
@@ -3578,7 +3578,7 @@ declare me text := public.uid(); who text; l record;
 begin
   if me is null or not (public.is_staff(p_hostel) or public.is_team()) then raise exception 'only this hostel''s staff can edit its rooms'; end if;
   select coalesce(nullif(split_part(trim(p.name), ' ', 1), ''), '') into who from public.profiles p where p.id = me;
-  who := coalesce(nullif(who, ''), case when public.is_owner(p_hostel) then 'The owner' when public.is_staff(p_hostel) then 'A manager' else 'The Hostelzy team' end);
+  who := coalesce(nullif(who, ''), case when public.is_owner(p_hostel) then 'The owner' when public.is_staff(p_hostel) then 'A manager' else 'The Ghonslo team' end);
   insert into public.layout_locks as k (hostel_id, room, user_id, name, until)
   values (p_hostel, p_room, me, who, now() + interval '10 minutes')
   on conflict (hostel_id, room) do update set user_id = excluded.user_id, name = excluded.name, until = excluded.until
@@ -3631,7 +3631,7 @@ as $$
 declare me text := public.uid();
 begin
   if not public.is_verified() then raise exception 'sign in with Google first'; end if;
-  if not public.is_live(p_hostel) then raise exception 'this hostel isn''t on Hostelzy now'; end if;
+  if not public.is_live(p_hostel) then raise exception 'this hostel isn''t on Ghonslo now'; end if;
   if not exists (select 1 from public.rooms r where r.hostel_id = p_hostel and r.number = p_room) then raise exception 'there is no room % here', p_room; end if;
   if exists (select 1 from public.layouts where hostel_id = p_hostel and room = p_room and stage = 'published') then raise exception 'this room''s layout is ready'; end if;
   if (select count(*) from public.layout_waits w where w.user_id = me and w.told_at is null) >= 30 then raise exception 'you''re waiting for 30 rooms already'; end if;
@@ -3678,7 +3678,7 @@ grant execute on function public.is_womens(uuid), public.sees_floor(uuid) to ano
 --   fair_play_accepts       the owner's "I agree" to the Fair Play rules, once
 --       per account (accept_fair_play()). Read by the owner and the team.
 --   hostels.live_since      the day the hostel went live (set by the server).
---   stays.via = 'before'    "Joined before Hostelzy": only for someone who
+--   stays.via = 'before'    "Joined before Ghonslo": only for someone who
 --       moved in on or before the go-live day, set by the owner while the
 --       hostel isn't live yet (onboarding) and after that by the team only.
 --       These residents never count as off-app joins.
@@ -3722,7 +3722,7 @@ end $$;
 revoke execute on function public.accept_fair_play() from public, anon;
 grant execute on function public.accept_fair_play() to authenticated;
 
--- ---------------------------------------------------------------- 2. joined before Hostelzy
+-- ---------------------------------------------------------------- 2. joined before Ghonslo
 
 alter table public.hostels add column if not exists live_since date;
 update public.hostels set live_since = coalesce(visited_on, created_at::date) where status = 'live' and live_since is null;
@@ -3732,7 +3732,7 @@ language plpgsql security definer set search_path = ''
 as $$
 begin
   if tg_op = 'UPDATE' and new.live_since is distinct from old.live_since and not (public.is_team() or public.is_server()) then
-    raise exception 'ask the Hostelzy team to change this';
+    raise exception 'ask the Ghonslo team to change this';
   end if;
   if new.status = 'live' and new.live_since is null then new.live_since := (now() at time zone 'Asia/Kolkata')::date; end if;
   return new;
@@ -3753,10 +3753,10 @@ begin
   select h.live_since, h.name into ls, hname from public.hostels h where h.id = new.hostel_id;
   if ls is null then return new; end if;
   if new.joined_on > ls then
-    raise exception 'only residents who moved in by % (when % went live) joined before Hostelzy', to_char(ls, 'FMDD Mon YYYY'), hname;
+    raise exception 'only residents who moved in by % (when % went live) joined before Ghonslo', to_char(ls, 'FMDD Mon YYYY'), hname;
   end if;
   if not (public.is_team() or public.is_server()) then
-    raise exception 'after go-live, only the Hostelzy team marks a resident as joined before Hostelzy';
+    raise exception 'after go-live, only the Ghonslo team marks a resident as joined before Ghonslo';
   end if;
   return new;
 end $$;
@@ -3792,7 +3792,7 @@ as $$ select coalesce((select st.removed or coalesce(st.hidden_until > now(), fa
 
 create or replace function public.strike_label(n int) returns text
 language sql immutable set search_path = ''
-as $$ select case when n <= 1 then 'warning' when n = 2 then 'deals hidden for 30 days' else 'removed from Hostelzy' end $$;
+as $$ select case when n <= 1 then 'warning' when n = 2 then 'deals hidden for 30 days' else 'removed from Ghonslo' end $$;
 
 -- Strike 3: tenants can't see the hostel any more. Its owner and the team can.
 create or replace function public.is_live(h uuid) returns boolean
@@ -3836,7 +3836,7 @@ language plpgsql security definer set search_path = ''
 as $$
 declare c record; k int; words text;
 begin
-  if not public.is_team() then raise exception 'only the Hostelzy team decides a strike'; end if;
+  if not public.is_team() then raise exception 'only the Ghonslo team decides a strike'; end if;
   select * into c from public.fair_cases where id = p_case;
   if c.id is null then raise exception 'that case isn''t there any more'; end if;
   if c.status in ('decided', 'closed') then raise exception 'this case is already decided'; end if;
@@ -3949,12 +3949,12 @@ returns table (hostel_id uuid, signal text, label text, n int, detail text)
 language plpgsql stable security definer set search_path = ''
 as $$
 begin
-  if not public.is_team() then raise exception 'only the Hostelzy team sees Fair Play signals'; end if;
+  if not public.is_team() then raise exception 'only the Ghonslo team sees Fair Play signals'; end if;
   return query
   with hs as (
     select h.id from public.hostels h where p_hostel is null or h.id = p_hostel
   ),
-  -- 1. held or enquired on Hostelzy, then added as Direct (same name, another number)
+  -- 1. held or enquired on Ghonslo, then added as Direct (same name, another number)
   s1 as (
     select s.hostel_id, count(distinct s.id)::int as n, string_agg(distinct s.name, ', ') as d
     from public.stays s
@@ -4056,14 +4056,14 @@ language plpgsql security definer set search_path = ''
 as $$
 declare f record; cid uuid; cref text;
 begin
-  if not public.is_team() then raise exception 'only the Hostelzy team opens a case'; end if;
+  if not public.is_team() then raise exception 'only the Ghonslo team opens a case'; end if;
   select * into f from public.fair_reports where id = p_report;
   if f.id is null then raise exception 'that report isn''t there any more'; end if;
   if f.status <> 'new' then raise exception 'this report is already handled'; end if;
   insert into public.fair_cases (ref, hostel_id, title, signal, events)
   values (public.next_fp_ref(), f.hostel_id, 'Tenant report',
     'Tenant report: ' || lower(left(f.why, 1)) || substr(f.why, 2),
-    jsonb_build_array(jsonb_build_object('on', to_char(f.created_at, 'DD Mon'), 'what', 'A tenant told Hostelzy', 'detail', f.why, 'flag', true)))
+    jsonb_build_array(jsonb_build_object('on', to_char(f.created_at, 'DD Mon'), 'what', 'A tenant told Ghonslo', 'detail', f.why, 'flag', true)))
   returning id, ref into cid, cref;
   update public.fair_reports set status = 'case', case_id = cid where id = p_report;
   return cref;
@@ -4136,7 +4136,7 @@ language plpgsql security definer set search_path = ''
 as $$
 declare hid uuid := p_id; v_name text := trim(coalesce(p ->> 'name', '')); v_slug text; st text; rc jsonb; v_wa text;
 begin
-  if not public.is_team() then raise exception 'only the Hostelzy team adds hostels'; end if;
+  if not public.is_team() then raise exception 'only the Ghonslo team adds hostels'; end if;
   if v_name = '' then raise exception 'add the hostel name'; end if;
   if p ? 'lat' and ((p ->> 'lat')::double precision not between 17.0 and 18.0 or (p ->> 'lng')::double precision not between 78.0 and 79.0) then
     raise exception 'the map pin isn''t in Hyderabad';
@@ -4153,7 +4153,7 @@ begin
     returning id into hid;
   end if;
   select status into st from public.hostels where id = hid;
-  if st is null then raise exception 'that hostel isn''t on Hostelzy'; end if;
+  if st is null then raise exception 'that hostel isn''t on Ghonslo'; end if;
   update public.hostels set
     name = v_name,
     gender = coalesce(p ->> 'gender', gender),
@@ -4194,8 +4194,8 @@ language plpgsql security definer set search_path = ''
 as $$
 declare missing text;
 begin
-  if not public.is_team() then raise exception 'only the Hostelzy team puts hostels live'; end if;
-  if not exists (select 1 from public.hostels where id = h) then raise exception 'that hostel isn''t on Hostelzy'; end if;
+  if not public.is_team() then raise exception 'only the Ghonslo team puts hostels live'; end if;
+  if not exists (select 1 from public.hostels where id = h) then raise exception 'that hostel isn''t on Ghonslo'; end if;
   if not exists (select 1 from public.beds where hostel_id = h) then raise exception 'add at least one room with beds'; end if;
   select string_agg(distinct r.share || ' sharing' || case when r.ac then ' AC' else '' end, ', ') into missing
   from public.rooms r where r.hostel_id = h
@@ -4633,7 +4633,7 @@ as $$
 declare hid uuid := p_id; v_name text := trim(coalesce(p ->> 'name', '')); v_slug text; st text;
   v_min int := (p ->> 'rent_min')::int; v_max int := (p ->> 'rent_max')::int;
 begin
-  if not public.is_team() then raise exception 'only the Hostelzy team lists hostels'; end if;
+  if not public.is_team() then raise exception 'only the Ghonslo team lists hostels'; end if;
   if v_name = '' then raise exception 'add the hostel name'; end if;
   if v_min is null or v_max is null or v_min < 1000 or v_max < v_min or v_max > 100000 then raise exception 'add the expected rent range'; end if;
   if p ? 'lat' and ((p ->> 'lat')::double precision not between 17.0 and 18.0 or (p ->> 'lng')::double precision not between 78.0 and 79.0) then
@@ -4649,7 +4649,7 @@ begin
     returning id into hid;
   end if;
   select status into st from public.hostels where id = hid;
-  if st is null then raise exception 'that hostel isn''t on Hostelzy'; end if;
+  if st is null then raise exception 'that hostel isn''t on Ghonslo'; end if;
   if st = 'live' then raise exception 'this hostel is already verified'; end if;
   update public.hostels set
     name = v_name,
@@ -4727,8 +4727,8 @@ language plpgsql security definer set search_path = ''
 as $$
 declare missing text; hn text;
 begin
-  if not public.is_team() then raise exception 'only the Hostelzy team puts hostels live'; end if;
-  if not exists (select 1 from public.hostels where id = h) then raise exception 'that hostel isn''t on Hostelzy'; end if;
+  if not public.is_team() then raise exception 'only the Ghonslo team puts hostels live'; end if;
+  if not exists (select 1 from public.hostels where id = h) then raise exception 'that hostel isn''t on Ghonslo'; end if;
   if not exists (select 1 from public.beds where hostel_id = h) then raise exception 'add at least one room with beds'; end if;
   select string_agg(distinct r.share || ' sharing' || case when r.ac then ' AC' else '' end, ', ') into missing
   from public.rooms r where r.hostel_id = h
@@ -4743,7 +4743,7 @@ begin
   on conflict (hostel_id) do nothing;
   update public.hostel_leads set stage = 'data_complete', next_step = '', updated_at = now() where hostel_id = h;
   insert into public.push_outbox (user_id, title, body, data, kind)
-  select w.user_id, hn || ' is verified', 'See its free beds and hold one on Hostelzy.',
+  select w.user_id, hn || ' is verified', 'See its free beds and hold one on Ghonslo.',
     jsonb_build_object('kind', 'beds', 'screen', 'detail', 'hostel', h), 'waitlist'
   from public.verify_waitlist w where w.hostel_id = h and w.notified_at is null;
   update public.verify_waitlist set notified_at = now() where hostel_id = h and notified_at is null;
@@ -4771,7 +4771,7 @@ grant execute on function public.go_live(uuid) to authenticated;
 --   food_board(hostel, from, days) → jsonb   for a resident of the hostel, its
 --       staff or the team: cut-off hours, counts per meal (residents, skipping),
 --       the caller's own answers, plates saved (you this week, you, the hostel
---       this month, the hostel, Hostelzy) and, for staff only, today's
+--       this month, the hostel, Ghonslo) and, for staff only, today's
 --       skippers by name and bed.
 --   hostel_plates(hostels[]) → (hostel_id, n)   anyone: plates saved by each
 --       live hostel (no names), for "Cooks to count · N plates saved".
@@ -5139,13 +5139,13 @@ language plpgsql security definer set search_path = ''
 as $$
 declare c text; n int;
 begin
-  if not public.is_team() then raise exception 'only the Hostelzy team adds partners'; end if;
+  if not public.is_team() then raise exception 'only the Ghonslo team adds partners'; end if;
   if length(trim(coalesce(p_name, ''))) < 2 then raise exception 'add the partner''s name'; end if;
   if coalesce(p_phone, '') !~ '^[6-9][0-9]{9}$' then raise exception 'the partner''s phone needs 10 digits'; end if;
   select count(*) into n from public.partners;
   loop
     n := n + 1;
-    c := 'HZ-PART-' || n;
+    c := 'GN-PART-' || n;
     exit when not exists (select 1 from public.partners where code = c);
   end loop;
   insert into public.partners (code, name, phone, upi) values (c, trim(p_name), p_phone, trim(coalesce(p_upi, '')));
@@ -5206,7 +5206,7 @@ begin
     on conflict (event_key) do nothing;
     if found then
       insert into public.push_outbox (user_id, title, body, data)
-      values (new.added_by, new.name || ' is verified', '₹200 is yours. Hostelzy pays it by UPI' || case when m > date_trunc('month', (now() at time zone 'Asia/Kolkata'))::date then ' in ' || to_char(m, 'Month') else '' end || '. Open Your hostel to add your UPI ID.',
+      values (new.added_by, new.name || ' is verified', '₹200 is yours. Ghonslo pays it by UPI' || case when m > date_trunc('month', (now() at time zone 'Asia/Kolkata'))::date then ' in ' || to_char(m, 'Month') else '' end || '. Open Your hostel to add your UPI ID.',
         jsonb_build_object('screen', 'myAdd', 'hostel', new.id));
     end if;
   end if;
@@ -5223,9 +5223,9 @@ language plpgsql security definer set search_path = ''
 as $$
 declare h record; m date;
 begin
-  if not public.is_team() then raise exception 'only the Hostelzy team checks listings'; end if;
+  if not public.is_team() then raise exception 'only the Ghonslo team checks listings'; end if;
   select * into h from public.hostels where id = p_hostel;
-  if h.id is null then raise exception 'that hostel isn''t on Hostelzy'; end if;
+  if h.id is null then raise exception 'that hostel isn''t on Ghonslo'; end if;
   if h.source <> 'partner' or h.partner_code is null then raise exception 'not a partner listing'; end if;
   if h.status not in ('listed', 'live') then raise exception 'list it first'; end if;
   m := public.reward_cap_month(20);
@@ -5277,7 +5277,7 @@ create or replace function public.mark_payout_paid(p_ledger uuid, p_utr text def
 language plpgsql security definer set search_path = ''
 as $$
 begin
-  if not public.is_team() then raise exception 'only the Hostelzy team marks payouts'; end if;
+  if not public.is_team() then raise exception 'only the Ghonslo team marks payouts'; end if;
   if not exists (select 1 from public.reward_ledger where id = p_ledger and kind in ('hostel_added', 'hostel_listed')) then raise exception 'no such payout'; end if;
   insert into public.reward_payouts (ledger_id, utr) values (p_ledger, trim(coalesce(p_utr, ''))) on conflict (ledger_id) do nothing;
 end $$;
@@ -5340,7 +5340,7 @@ $$;
 -- "Add a hostel" (S92). p: name, gender, lat, lng, area, rent (resident) or
 -- rent_min + rent_max (partner), share, food, owner_name, owner_phone,
 -- partner_code. Returns {duplicate: false, hostel_id} or, when the same
--- owner phone or the same name within 150 m is already on Hostelzy,
+-- owner phone or the same name within 150 m is already on Ghonslo,
 -- {duplicate: true, hostel_id, name} and makes nothing.
 create or replace function public.add_hostel(p jsonb) returns jsonb
 language plpgsql security definer set search_path = ''
@@ -5415,7 +5415,7 @@ end $$;
 revoke execute on function public.asked_owner(uuid) from public, anon;
 grant execute on function public.asked_owner(uuid) to authenticated;
 
--- S93 "Your hostel on Hostelzy": the adder's latest hostel and its steps.
+-- S93 "Your hostel on Ghonslo": the adder's latest hostel and its steps.
 -- Added ✓ → Owner asked (owner_asked_at) → Owner agreed (a claim for it) →
 -- Verified (live) → ₹200 paid (reward_payouts). Null when nothing was added.
 -- The owner's phone comes back only to the adder (they typed it).
@@ -5461,7 +5461,7 @@ grant execute on function public.my_added_hostel() to authenticated;
 --   decide_join(id, approve, note)                                   (staff; approve = a stay)
 --   ask_id_again(id) → tenant phone                                  (staff; a push + the WhatsApp text)
 --   expire_join_tokens()   pg_cron, hourly
--- Hostelzy never stores the ID image or number: Drive gets the file (wave 4),
+-- Ghonslo never stores the ID image or number: Drive gets the file (wave 4),
 -- the WhatsApp path stores only the tick. The Drive option shows only when
 -- owner_drive (wave 4) has a row: join_request_info returns drive = false
 -- until then (Build 4 wiring point).
@@ -5614,7 +5614,7 @@ begin
     values (j.hostel_id, j.bed_id, j.tenant_id, j.tenant_name, j.tenant_phone, j.fee, j.advance, j.tenant_date, true);
     update public.join_requests set status = 'approved', decided_at = now(), note = trim(coalesce(p_note, '')) where id = j.id;
     insert into public.push_outbox (user_id, title, body, data)
-    values (j.tenant_id, 'You’re in. Welcome to ' || hn, 'Bed ' || public.bed_label(j.bed_id) || ' · open Hostelzy to see your stay.', jsonb_build_object('screen', 'rHome', 'kind', 'join'));
+    values (j.tenant_id, 'You’re in. Welcome to ' || hn, 'Bed ' || public.bed_label(j.bed_id) || ' · open Ghonslo to see your stay.', jsonb_build_object('screen', 'rHome', 'kind', 'join'));
   else
     update public.join_requests set status = 'declined', decided_at = now(), note = trim(coalesce(p_note, '')) where id = j.id;
     insert into public.push_outbox (user_id, title, body, data)
@@ -5791,7 +5791,7 @@ drop policy if exists "hz team reads self-list" on storage.objects;
 create policy "hz team reads self-list" on storage.objects for select
   using (bucket_id = 'self-list' and public.is_team());
 
--- "List your PG on Hostelzy, free": p = {hostel_name, name, phone, area,
+-- "List your PG on Ghonslo, free": p = {hostel_name, name, phone, area,
 -- rent_min, rent_max, gender, food, photos[]}. Anonymous; at most 3 a day per
 -- phone. Makes a draft (source 'web') unless a hostel with the same name in
 -- the same area already exists, then the request points at that one. Returns
@@ -5854,9 +5854,9 @@ language plpgsql security definer set search_path = ''
 as $$
 declare st text;
 begin
-  if not public.is_team() then raise exception 'only the Hostelzy team lists hostels'; end if;
+  if not public.is_team() then raise exception 'only the Ghonslo team lists hostels'; end if;
   select status into st from public.hostels where id = p_id and removed_at is null;
-  if st is null then raise exception 'that hostel isn''t on Hostelzy'; end if;
+  if st is null then raise exception 'that hostel isn''t on Ghonslo'; end if;
   if st = 'live' then raise exception 'this hostel is already verified'; end if;
   if p_rent_min is null or p_rent_max is null or p_rent_min < 1000 or p_rent_max < p_rent_min or p_rent_max > 100000 then raise exception 'add the expected rent range'; end if;
   if p_gender is null or p_gender not in ('Men', 'Women', 'Co-living') then raise exception 'pick Men, Women or Co-living'; end if;
@@ -5877,9 +5877,9 @@ language plpgsql security definer set search_path = ''
 as $$
 declare st text;
 begin
-  if not public.is_team() then raise exception 'only the Hostelzy team removes hostels'; end if;
+  if not public.is_team() then raise exception 'only the Ghonslo team removes hostels'; end if;
   select status into st from public.hostels where id = p_id;
-  if st is null then raise exception 'that hostel isn''t on Hostelzy'; end if;
+  if st is null then raise exception 'that hostel isn''t on Ghonslo'; end if;
   if st = 'live' then raise exception 'this hostel is verified: pause it in Hostels'; end if;
   update public.hostels set status = 'draft', removed_at = now(), call_after = null where id = p_id;
   update public.self_list_requests set status = 'done' where hostel_id = p_id and status = 'new';
@@ -5892,7 +5892,7 @@ create or replace function public.call_later(p_id uuid) returns void
 language plpgsql security definer set search_path = ''
 as $$
 begin
-  if not public.is_team() then raise exception 'only the Hostelzy team'; end if;
+  if not public.is_team() then raise exception 'only the Ghonslo team'; end if;
   update public.hostels set call_after = now() + interval '3 days' where id = p_id and status = 'draft';
 end $$;
 revoke execute on function public.call_later(uuid) from public, anon;
@@ -5903,7 +5903,7 @@ create or replace function public.rent_confirmed(p_id uuid) returns void
 language plpgsql security definer set search_path = ''
 as $$
 begin
-  if not public.is_team() then raise exception 'only the Hostelzy team confirms rents'; end if;
+  if not public.is_team() then raise exception 'only the Ghonslo team confirms rents'; end if;
   if not exists (select 1 from public.hostels where id = p_id and status = 'listed' and rent_min is not null) then
     raise exception 'that hostel isn''t listed with a rent';
   end if;
@@ -5972,7 +5972,7 @@ grant select on public.listed_rent_visible to anon, authenticated;
 -- 20261018140000_f29_drive.sql
 -- ================================================================
 -- F29 Part 3 (wave 4): tenant IDs in the owner's own Google Drive.
--- Hostelzy never stores a tenant's ID image or number (DECISIONS 2026-10-18).
+-- Ghonslo never stores a tenant's ID image or number (DECISIONS 2026-10-18).
 -- The owner connects their Drive once (scope `drive.file`); the tenant's app
 -- uploads the (masked) photo through the Edge Function `id-upload`, which
 -- puts it in the owner's folder with the owner's refresh token; the owner
@@ -6153,8 +6153,8 @@ grant execute on function public.drive_file_added(uuid, int) to service_role;
 --   decide_layout_fix    "Room N is live for tenants now. Thanks for helping." → "Room N is live"
 --                        "Thanks for telling them about Room N."           → "Room N"
 --   send_shape_drawing   "Check it and publish. Tenants see it straight away." → "Room N · ready to publish"
---   save_meter           "…/unit. It’s on your rent in Hostelzy."          → "…/unit"
---   decide_signup        "Your owner approved you. Open Hostelzy to see your stay." → "Your stay is open"
+--   save_meter           "…/unit. It’s on your rent in Ghonslo."          → "…/unit"
+--   decide_signup        "Your owner approved you. Open Ghonslo to see your stay." → "Your stay is open"
 --   join_with_invite     "Approve them in Manage → Residents"             → "Manage → Residents"
 -- Safe to run again.
 
@@ -6214,7 +6214,7 @@ language plpgsql security definer set search_path = ''
 as $$
 declare q record; o jsonb := p_drawing -> 'outline'; w double precision; h double precision;
 begin
-  if not public.is_team() then raise exception 'only the Hostelzy team draws'; end if;
+  if not public.is_team() then raise exception 'only the Ghonslo team draws'; end if;
   select * into q from public.shape_requests where id = p_id;
   if q is null or q.status not in ('requested', 'drawing', 'sent') then raise exception 'that request isn''t open any more'; end if;
   w := (p_drawing ->> 'w')::double precision; h := (p_drawing ->> 'h')::double precision;
@@ -6232,7 +6232,7 @@ begin
   end if;
   update public.shape_requests set status = 'sent', drawing = p_drawing, sent_by = public.uid(), sent_at = now() where id = p_id;
   insert into public.push_outbox (user_id, title, body, data)
-  select st.user_id, 'Hostelzy drew room ' || q.room, 'Room ' || q.room || ' · ready to publish', jsonb_build_object('screen', 'oLayout', 'room', q.room)
+  select st.user_id, 'Ghonslo drew room ' || q.room, 'Room ' || q.room || ' · ready to publish', jsonb_build_object('screen', 'oLayout', 'room', q.room)
   from public.hostel_staff st where st.hostel_id = q.hostel_id;
 end $$;
 
@@ -6386,7 +6386,7 @@ grant execute on function public.clear_join_id(uuid) to authenticated;
 -- 20261018170000_notify_resident.sql
 -- ================================================================
 -- F29 Part 1 · Notify (S40): the owner or a manager sends a current resident a
--- short note as a Hostelzy notification. The app has called this RPC since wave 1.
+-- short note as a Ghonslo notification. The app has called this RPC since wave 1.
 create or replace function public.notify_resident(p_stay uuid, p_note text) returns void
 language plpgsql security definer set search_path = ''
 as $$
@@ -6404,5 +6404,49 @@ begin
 end $$;
 revoke all on function public.notify_resident(uuid, text) from public, anon;
 grant execute on function public.notify_resident(uuid, text) to authenticated;
+
+
+-- ================================================================
+-- 20261129100000_f33_ghonslo_codes.sql
+-- ================================================================
+-- F33 (rename to Ghonslo): new codes start with GN- instead of HZ-.
+--   next_hz_code()      enquiry and hold codes: GN-5123
+--   issue_invoices()    owner invoices: GN-INV-1101
+--   (partner codes GN-PART-n: f28_add_hostels.sql, replayed by the bundle)
+-- Old HZ- codes stay valid: rows are not changed, the app and the r/ page
+-- accept both prefixes, and Fair Play matches by phone, not by code.
+-- The function and sequence names keep "hz" (internal, never shown).
+-- Safe to run again.
+
+create or replace function public.next_hz_code() returns text
+language sql volatile security definer set search_path = ''
+as $$ select 'GN-' || nextval('public.hz_code_seq') $$;
+
+create or replace function public.issue_invoices(p_month date default current_date) returns int
+language plpgsql security definer set search_path = ''
+as $$
+declare
+  m date := date_trunc('month', p_month)::date;
+  r record;
+  beds int;
+  amt int;
+  n int := 0;
+begin
+  for r in
+    select o.* from public.owner_plans o join public.hostels h on h.id = o.hostel_id
+    where h.status = 'live' and o.status <> 'paused' and coalesce(o.trial_ends, m) <= m + 4
+      and not exists (select 1 from public.invoices i where i.hostel_id = o.hostel_id and date_trunc('month', i.due) = m)
+  loop
+    select count(*) into beds from public.beds b where b.hostel_id = r.hostel_id;
+    amt := greatest(public.plan_price(beds) - r.credit, 0);
+    insert into public.invoices (ref, hostel_id, beds, amount, due)
+    values ('GN-INV-' || nextval('public.invoice_seq'), r.hostel_id, beds, amt, m + 4);
+    update public.owner_plans set credit = greatest(credit - public.plan_price(beds), 0),
+      status = case when status = 'trial' then 'active' else status end
+    where hostel_id = r.hostel_id;
+    n := n + 1;
+  end loop;
+  return n;
+end $$;
 
 commit;

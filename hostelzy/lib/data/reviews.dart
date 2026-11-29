@@ -83,28 +83,28 @@ const rankReason = {'reviews': 'great reviews', 'reply': 'quick replies', 'fresh
 /// F21 W1 (design `Agree`): the three rules a new owner agrees to.
 const fairBasics = [
   'List only real beds, real prices and real photos.',
-  'Add every tenant who came through Hostelzy within 3 days of moving in.',
-  'Don’t ask Hostelzy tenants to skip the app or pay outside it.',
+  'Add every tenant who came through Ghonslo within 3 days of moving in.',
+  'Don’t ask Ghonslo tenants to skip the app or pay outside it.',
 ];
 
 const fairRules = [
   ('Add every resident within 3 days', 'Name and phone. That is how a stay counts as came from the app or walked in.'),
-  ('Never take a Hostelzy tenant off the app', 'Don’t ask them to cancel a hold or pay you outside the booking.'),
+  ('Never take a Ghonslo tenant off the app', 'Don’t ask them to cancel a hold or pay you outside the booking.'),
   ('Honour the deal and exit rules', 'The price, advance and maintenance shown at booking.'),
   ('Keep beds and prices up to date', 'Confirm free beds when we ask, every 3 days.'),
 ];
 
 /// Strike ladder (DECISIONS 2026-10-02). No fines.
-const strikeLadder = [('Strike 1', 'Warning', 'Nothing changes yet'), ('Strike 2', 'Deals hidden', 'For 30 days'), ('Strike 3', 'Removed', 'From Hostelzy')];
+const strikeLadder = [('Strike 1', 'Warning', 'Nothing changes yet'), ('Strike 2', 'Deals hidden', 'For 30 days'), ('Strike 3', 'Removed', 'From Ghonslo')];
 
 /// What strike [n] means, in a sentence (DECISIONS F07: 1 warning, 2 deals
 /// hidden for 30 days, 3 removed). The server writes the same words.
-String strikeWords(int n) => switch (n) { <= 1 => 'warning', 2 => 'deals hidden for 30 days', _ => 'removed from Hostelzy' };
+String strikeWords(int n) => switch (n) { <= 1 => 'warning', 2 => 'deals hidden for 30 days', _ => 'removed from Ghonslo' };
 
 /// "Strike 2 · deals hidden for 30 days".
 String strikeDecision(int n) => 'Strike ${n.clamp(1, 3)} · ${strikeWords(n)}';
 
-/// One dated fact from Hostelzy's own records.
+/// One dated fact from Ghonslo's own records.
 class CaseEvent {
   const CaseEvent(this.date, this.title, this.sub, {this.flag = false});
   final String date, title, sub;
@@ -121,12 +121,12 @@ class FairCase {
   String status;
   final List<CaseEvent> events;
 
-  /// Resident the owner can switch to Via Hostelzy to fix the mistake.
+  /// Resident the owner can switch to Via Ghonslo to fix the mistake.
   final String? resident;
   String? ownerReply, tenantNote, result;
   final double hoursLeft;
 
-  /// F24 #18: the tenant's photo proof (attached by the Hostelzy team) and the
+  /// F24 #18: the tenant's photo proof (attached by the Ghonslo team) and the
   /// owner's photo with their reply: private storage paths ('sample' in demos).
   String? tenantPhoto, ownerPhoto;
 
@@ -145,13 +145,13 @@ List<FairCase> seedCases() => [
     status: 'waiting',
     resident: 'Teja Naidu',
     events: const [
-      CaseEvent('10 Sep', 'Enquired on Hostelzy', 'HZ-4766 · signed in with Google · phone 90000 00013'),
+      CaseEvent('10 Sep', 'Enquired on Ghonslo', 'GN-4766 · signed in with Google · phone 90000 00013'),
       CaseEvent('11 Sep', 'Held bed 102-B', 'Free 1-hour hold'),
       CaseEvent('11 Sep', 'Hold cancelled by tenant', '18 minutes later'),
       CaseEvent('18 Sep', 'Added by you as Direct', 'Bed 102-B · same phone number', flag: true),
-      CaseEvent('1 Oct', 'Teja answered “Yes, I joined”', 'In the Hostelzy app', flag: true),
+      CaseEvent('1 Oct', 'Teja answered “Yes, I joined”', 'In the Ghonslo app', flag: true),
     ],
-    tenantNote: 'I found it on Hostelzy, the owner said I could skip the hold.',
+    tenantNote: 'I found it on Ghonslo, the owner said I could skip the hold.',
     tenantPhoto: 'sample',
   ),
   FairCase(id: 'FP-0141', hid: 'greenview', title: 'Bed 101-B taken after a cancelled hold', signal: 'Hold cancelled, same bed taken in 7 days', status: 'waiting'),

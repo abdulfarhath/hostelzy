@@ -4,7 +4,7 @@
 --   fair_play_accepts       the owner's "I agree" to the Fair Play rules, once
 --       per account (accept_fair_play()). Read by the owner and the team.
 --   hostels.live_since      the day the hostel went live (set by the server).
---   stays.via = 'before'    "Joined before Hostelzy": only for someone who
+--   stays.via = 'before'    "Joined before Ghonslo": only for someone who
 --       moved in on or before the go-live day, set by the owner while the
 --       hostel isn't live yet (onboarding) and after that by the team only.
 --       These residents never count as off-app joins.
@@ -48,7 +48,7 @@ end $$;
 revoke execute on function public.accept_fair_play() from public, anon;
 grant execute on function public.accept_fair_play() to authenticated;
 
--- ---------------------------------------------------------------- 2. joined before Hostelzy
+-- ---------------------------------------------------------------- 2. joined before Ghonslo
 
 alter table public.hostels add column if not exists live_since date;
 update public.hostels set live_since = coalesce(visited_on, created_at::date) where status = 'live' and live_since is null;
@@ -58,7 +58,7 @@ language plpgsql security definer set search_path = ''
 as $$
 begin
   if tg_op = 'UPDATE' and new.live_since is distinct from old.live_since and not (public.is_team() or public.is_server()) then
-    raise exception 'ask the Hostelzy team to change this';
+    raise exception 'ask the Ghonslo team to change this';
   end if;
   if new.status = 'live' and new.live_since is null then new.live_since := (now() at time zone 'Asia/Kolkata')::date; end if;
   return new;
@@ -79,10 +79,10 @@ begin
   select h.live_since, h.name into ls, hname from public.hostels h where h.id = new.hostel_id;
   if ls is null then return new; end if;
   if new.joined_on > ls then
-    raise exception 'only residents who moved in by % (when % went live) joined before Hostelzy', to_char(ls, 'FMDD Mon YYYY'), hname;
+    raise exception 'only residents who moved in by % (when % went live) joined before Ghonslo', to_char(ls, 'FMDD Mon YYYY'), hname;
   end if;
   if not (public.is_team() or public.is_server()) then
-    raise exception 'after go-live, only the Hostelzy team marks a resident as joined before Hostelzy';
+    raise exception 'after go-live, only the Ghonslo team marks a resident as joined before Ghonslo';
   end if;
   return new;
 end $$;
@@ -118,7 +118,7 @@ as $$ select coalesce((select st.removed or coalesce(st.hidden_until > now(), fa
 
 create or replace function public.strike_label(n int) returns text
 language sql immutable set search_path = ''
-as $$ select case when n <= 1 then 'warning' when n = 2 then 'deals hidden for 30 days' else 'removed from Hostelzy' end $$;
+as $$ select case when n <= 1 then 'warning' when n = 2 then 'deals hidden for 30 days' else 'removed from Ghonslo' end $$;
 
 -- Strike 3: tenants can't see the hostel any more. Its owner and the team can.
 create or replace function public.is_live(h uuid) returns boolean
@@ -162,7 +162,7 @@ language plpgsql security definer set search_path = ''
 as $$
 declare c record; k int; words text;
 begin
-  if not public.is_team() then raise exception 'only the Hostelzy team decides a strike'; end if;
+  if not public.is_team() then raise exception 'only the Ghonslo team decides a strike'; end if;
   select * into c from public.fair_cases where id = p_case;
   if c.id is null then raise exception 'that case isn''t there any more'; end if;
   if c.status in ('decided', 'closed') then raise exception 'this case is already decided'; end if;
@@ -275,12 +275,12 @@ returns table (hostel_id uuid, signal text, label text, n int, detail text)
 language plpgsql stable security definer set search_path = ''
 as $$
 begin
-  if not public.is_team() then raise exception 'only the Hostelzy team sees Fair Play signals'; end if;
+  if not public.is_team() then raise exception 'only the Ghonslo team sees Fair Play signals'; end if;
   return query
   with hs as (
     select h.id from public.hostels h where p_hostel is null or h.id = p_hostel
   ),
-  -- 1. held or enquired on Hostelzy, then added as Direct (same name, another number)
+  -- 1. held or enquired on Ghonslo, then added as Direct (same name, another number)
   s1 as (
     select s.hostel_id, count(distinct s.id)::int as n, string_agg(distinct s.name, ', ') as d
     from public.stays s
@@ -382,14 +382,14 @@ language plpgsql security definer set search_path = ''
 as $$
 declare f record; cid uuid; cref text;
 begin
-  if not public.is_team() then raise exception 'only the Hostelzy team opens a case'; end if;
+  if not public.is_team() then raise exception 'only the Ghonslo team opens a case'; end if;
   select * into f from public.fair_reports where id = p_report;
   if f.id is null then raise exception 'that report isn''t there any more'; end if;
   if f.status <> 'new' then raise exception 'this report is already handled'; end if;
   insert into public.fair_cases (ref, hostel_id, title, signal, events)
   values (public.next_fp_ref(), f.hostel_id, 'Tenant report',
     'Tenant report: ' || lower(left(f.why, 1)) || substr(f.why, 2),
-    jsonb_build_array(jsonb_build_object('on', to_char(f.created_at, 'DD Mon'), 'what', 'A tenant told Hostelzy', 'detail', f.why, 'flag', true)))
+    jsonb_build_array(jsonb_build_object('on', to_char(f.created_at, 'DD Mon'), 'what', 'A tenant told Ghonslo', 'detail', f.why, 'flag', true)))
   returning id, ref into cid, cref;
   update public.fair_reports set status = 'case', case_id = cid where id = p_report;
   return cref;

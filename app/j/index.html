@@ -3,19 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Join a hostel · Hostelzy</title>
+<title>Join a hostel · Ghonslo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;700;800;900&display=swap">
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
 <main>
-<header><span></span><a href="../">Hostelzy</a></header>
-<h1 id="h1">You're invited to your hostel on Hostelzy</h1>
+<header><span></span><a href="../">Ghonslo</a></header>
+<h1 id="h1">You're invited to your hostel on Ghonslo</h1>
 <!-- W2 (F29 Part 2): ?t=<token> is an owner's "Ask to join" link: fill your details in the app. -->
 <div class="box" id="join" hidden>
   <div class="mu">Ask to join</div>
-  <p>Your owner asked you to join their hostel on Hostelzy. Open the app, sign in with Google and fill your name, phone and move-in date (2 minutes). Your ID goes to your owner on WhatsApp, never to Hostelzy.</p>
+  <p>Your owner asked you to join their hostel on Ghonslo. Open the app, sign in with Google and fill your name, phone and move-in date (2 minutes). Your ID goes to your owner on WhatsApp, never to Ghonslo.</p>
   <p class="mu">The link works for 7 days, for one bed.</p>
 </div>
 <div class="box" id="box" hidden>
@@ -23,15 +23,15 @@
   <div class="code" id="code"></div>
 </div>
 <p id="none" class="mu" hidden>This link has no invite code.</p>
-<a class="cta" id="open" href="#" hidden>Open in Hostelzy</a>
+<a class="cta" id="open" href="#" hidden>Open in Ghonslo</a>
 <a class="cta ghost" href="https://github.com/abdulfarhath/hostelzy/releases/latest">Get the app (Android test build)</a>
-<p class="mu" id="hint">In the app: <b>I live in a Hostelzy PG</b></p>
+<p class="mu" id="hint">In the app: <b>I live in a Ghonslo PG</b></p>
 <script>
   const q = new URLSearchParams(location.search);
   const c = (q.get('c') || '').toUpperCase();
   const t = (q.get('t') || '').toUpperCase();
   if (/^[A-Z0-9-]{6,24}$/.test(t)) {
-    document.getElementById('h1').textContent = 'Join your hostel on Hostelzy';
+    document.getElementById('h1').textContent = 'Join your hostel on Ghonslo';
     document.getElementById('join').hidden = false;
     document.getElementById('hint').textContent = 'No app yet? Get it below, open the link again, and the form opens.';
     const o = document.getElementById('open');

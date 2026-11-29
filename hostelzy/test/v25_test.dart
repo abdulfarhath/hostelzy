@@ -37,7 +37,7 @@ void main() {
     // Strike 2 (no server dates in the demo: hidden).
     s.update(() => s.strikes['anjani'] = 2);
     await tester.pump();
-    expect(find.text('Hostelzy deals are paused for this hostel. Walk-in prices shown.'), findsOneWidget);
+    expect(find.text('Ghonslo deals are paused for this hostel. Walk-in prices shown.'), findsOneWidget);
     expect(find.byKey(const ValueKey('dealHeadline')), findsNothing);
     s.dispose();
   });

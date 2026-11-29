@@ -67,7 +67,7 @@
             </intent-filter>
         </receiver>
         <receiver android:exported="false" android:name="com.dexterous.flutterlocalnotifications.ActionBroadcastReceiver" />
-        <!-- Brand: pushes that Android draws itself (app closed) use the Hostelzy
+        <!-- Brand: pushes that Android draws itself (app closed) use the Ghonslo
              notification icon and red, like the reminders (docs/brand/app-assets.md). -->
         <meta-data android:name="com.google.firebase.messaging.default_notification_icon"
                    android:resource="@drawable/ic_stat_hostelzy"/>

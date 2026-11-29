@@ -52,7 +52,7 @@ void main() {
     expect(s.factors('saisri')['reply'], .5); // no replies yet: the middle, not the top
     s.update(() => s.hid = 'saisri');
     await tester.pump();
-    expect(find.text('Replies through Hostelzy'), findsOneWidget);
+    expect(find.text('Replies through Ghonslo'), findsOneWidget);
     expect(replyWords(150), '3 h');
     s.dispose();
   });

@@ -199,7 +199,7 @@ void main() {
     expect(text, startsWith('Hi ${late.name.split(' ').first}, '));
     expect(text, contains('rent ₹'));
     expect(text, contains('for bed ${late.bed} is ${late.note}'));
-    expect(text, contains('Pay in the Hostelzy app'));
+    expect(text, contains('Pay in the Ghonslo app'));
     await _tap(tester, find.byKey(ValueKey('rentWa-${late.bed}')));
     expect(s.lastLink.toString(), 'https://wa.me/91${late.phone}?text=${Uri.encodeComponent(text)}');
     await _tap(tester, find.byKey(ValueKey('rentCall-${due.bed}')));

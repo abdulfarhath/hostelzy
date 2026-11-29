@@ -6,7 +6,7 @@ import { LIMITS, chatId, cleanPhone, gapMs, limitHit, message, msUntilHourSlot, 
 test('F28 28-60: the message is word for word, with the STOP line', () => {
   assert.equal(
     message('Farhath', 'Sri Balaji Men’s PG'),
-    'Hi, this is Farhath from Hostelzy, a free app where tenants find PGs in Hyderabad. Sri Balaji Men’s PG is listed as unverified. Reply 1 to add your rent and get verified, 2 to remove it. – Hostelzy\nReply STOP to never hear from us',
+    'Hi, this is Farhath from Ghonslo, a free app where tenants find PGs in Hyderabad. Sri Balaji Men’s PG is listed as unverified. Reply 1 to add your rent and get verified, 2 to remove it. – Ghonslo\nReply STOP to never hear from us',
   );
 });
 

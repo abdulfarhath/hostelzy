@@ -11,7 +11,7 @@ begin
   if public.is_team() or public.is_server() then return new; end if;
   if old.status = 'paid' then raise exception 'this invoice is paid'; end if;
   if (to_jsonb(new) - 'utr' - 'status') <> (to_jsonb(old) - 'utr' - 'status') or new.status not in ('due', 'checking') then
-    raise exception 'only the Hostelzy team confirms an invoice';
+    raise exception 'only the Ghonslo team confirms an invoice';
   end if;
   return new;
 end $$;

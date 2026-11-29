@@ -51,8 +51,8 @@ String occCounts(AppState s) {
 List<HoldRequest> allRequests(AppState s) => [
   for (final h in s.holds.where((h) => h.hid == s.ownHid && h.status == 'waiting'))
     s.onServer
-        ? HoldRequest(id: h.id, name: 'Hostelzy tenant', bed: h.bed, type: 'Free hold', secs: s.holdSecsOf(h), start: h.start, note: 'Code ${h.ref ?? ''}', hold: h.id, trusted: h.trusted)
-        : HoldRequest(id: h.id, name: s.meName.isEmpty ? 'Hostelzy user' : s.meName, bed: h.bed, type: 'Free hold', secs: s.holdSecs, start: h.start, note: '', hold: h.id, trusted: s.level == 'trusted'),
+        ? HoldRequest(id: h.id, name: 'Ghonslo tenant', bed: h.bed, type: 'Free hold', secs: s.holdSecsOf(h), start: h.start, note: 'Code ${h.ref ?? ''}', hold: h.id, trusted: h.trusted)
+        : HoldRequest(id: h.id, name: s.meName.isEmpty ? 'Ghonslo user' : s.meName, bed: h.bed, type: 'Free hold', secs: s.holdSecs, start: h.start, note: '', hold: h.id, trusted: s.level == 'trusted'),
   if (s.ownHid == 'anjani' && !s.onServer) ...s.reqs,
 ];
 
@@ -328,14 +328,14 @@ Map<String, List<NeedItem>> needItems(AppState s, Pal p) {
           badge: null,
           extra: null,
         ),
-      // F12/F18: Hostelzy drew a new layout for a room; the owner checks and
+      // F12/F18: Ghonslo drew a new layout for a room; the owner checks and
       // publishes it (this was the "New layout" tag on the old Rooms list).
       for (final r in s.rooms[s.ownHid]!.where((r) => s.layoutOf(s.ownHid, r.n)?.pending == true))
         (
           key: 'newLayout-${r.n}',
           icon: 'room',
           title: 'New layout for Room ${r.label}',
-          sub: 'Drawn by Hostelzy',
+          sub: 'Drawn by Ghonslo',
           right: '',
           urgent: false,
           btns: <(String, String, VoidCallback)>[('Check', 'arrow', () => s.ownerLayout(r.n))],

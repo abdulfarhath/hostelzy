@@ -450,7 +450,7 @@ class OwnerMealsScreen extends StatelessWidget {
   }
 }
 
-/// F27-6: plates saved by you, your hostel and Hostelzy (Stay Rewards).
+/// F27-6: plates saved by you, your hostel and Ghonslo (Stay Rewards).
 class PlatesSavedCard extends StatelessWidget {
   const PlatesSavedCard({super.key});
   @override
@@ -483,7 +483,7 @@ class PlatesSavedCard extends StatelessWidget {
               T('${plates(b.saved.you)} plate${b.saved.you == 1 ? '' : 's'}', s: 34, w: 800, lh: 1.1, c: p.gn),
               const SizedBox(height: 8),
               line('${h.name} saved', b.saved.hostel),
-              line('Hostelzy saved', b.saved.hostelzy),
+              line('Ghonslo saved', b.saved.hostelzy),
             ],
           ),
         ),

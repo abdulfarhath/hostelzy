@@ -1,5 +1,5 @@
 
-/// F05: a tenant tapped "Ask on WhatsApp" / "WhatsApp owner". Hostelzy
+/// F05: a tenant tapped "Ask on WhatsApp" / "WhatsApp owner". Ghonslo
 /// records it (HZ code, OTP-verified phone, hostel, bed, time) before
 /// WhatsApp opens, so the owner can trust it whatever the tenant types.
 class Enquiry {
@@ -16,9 +16,9 @@ class Enquiry {
 }
 
 List<Enquiry> seedEnquiries(int now) => [
-  Enquiry(ref: 'HZ-4821', name: 'Ravi Teja', phone: '9000000029', hid: 'anjani', bed: '204-A', at: now - 6 * 60000, from: 'Hostel page · Ask on WhatsApp', msg: 'Can I come and see the rooms this evening?'),
-  Enquiry(ref: 'HZ-4817', name: 'Sandeep Kumar', phone: '9000000032', hid: 'anjani', bed: '201-C', at: now - 18 * 60000, from: 'Hold · WhatsApp owner', msg: 'Can I come and see it today at 6 pm?'),
-  Enquiry(ref: 'HZ-4809', name: 'Imran Shaikh', phone: '9000000033', hid: 'anjani', at: now - 2 * 3600000, from: 'Hostel page · Ask on WhatsApp', msg: 'Is there a bed free from 5 Oct?', contacted: true),
+  Enquiry(ref: 'GN-4821', name: 'Ravi Teja', phone: '9000000029', hid: 'anjani', bed: '204-A', at: now - 6 * 60000, from: 'Hostel page · Ask on WhatsApp', msg: 'Can I come and see the rooms this evening?'),
+  Enquiry(ref: 'GN-4817', name: 'Sandeep Kumar', phone: '9000000032', hid: 'anjani', bed: '201-C', at: now - 18 * 60000, from: 'Hold · WhatsApp owner', msg: 'Can I come and see it today at 6 pm?'),
+  Enquiry(ref: 'GN-4809', name: 'Imran Shaikh', phone: '9000000033', hid: 'anjani', at: now - 2 * 3600000, from: 'Hostel page · Ask on WhatsApp', msg: 'Is there a bed free from 5 Oct?', contacted: true),
 ];
 
 class HoldRequest {
@@ -38,8 +38,8 @@ const freeHoldSecs = 3600, memberHoldSecs = 7200;
 
 // ------------------------------------------------------------ F09 Stay Rewards
 
-/// ₹100 off the next Hostelzy hostel's first month (given by the owner,
-/// credited on the owner's next Hostelzy invoice) and ₹100 per referral.
+/// ₹100 off the next Ghonslo hostel's first month (given by the owner,
+/// credited on the owner's next Ghonslo invoice) and ₹100 per referral.
 const memberReward = 100, referralReward = 100;
 
 /// Trusted tenant after this many months, rent on time, no owner complaints.

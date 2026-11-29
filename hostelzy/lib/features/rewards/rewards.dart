@@ -3,18 +3,18 @@ part of '../../state.dart';
 // F09 rewards
 mixin _RewardsData {
 
-  /// Member after a first stay through Hostelzy.
+  /// Member after a first stay through Ghonslo.
   bool member = false;
   String memberSince = '';
 
   /// From the stay record (sample until the backend keeps it): months stayed
-  /// in Hostelzy hostels, months the rent was late, owner complaints.
+  /// in Ghonslo hostels, months the rent was late, owner complaints.
   int monthsOnTime = 0, lateRentMonths = 0, ownerComplaints = 0;
 
   /// The ₹100 Member reward has been used at a move-in.
   bool rewardUsed = false;
 
-  /// ₹100 credits for owners' next Hostelzy invoices (F10).
+  /// ₹100 credits for owners' next Ghonslo invoices (F10).
   final List<({String hid, String what, int amt})> ownerCredits = [];
   int friendsJoined = 1;
 
@@ -36,7 +36,7 @@ mixin _RewardsData {
 extension RewardsActions on AppState {
 
   /// none | member | trusted. Trusted tenant is earned, not given: 6 months in
-  /// Hostelzy hostels, rent always on time, no complaints from the owner (F09).
+  /// Ghonslo hostels, rent always on time, no complaints from the owner (F09).
   /// F24 #16: on the server the level comes from the server only.
   String get level => onServer && serverLevel != null
       ? serverLevel!
@@ -114,7 +114,7 @@ extension RewardsActions on AppState {
           : m.contains('already used')
           ? 'You already used a friend’s code.'
           : m.contains('first stay')
-          ? 'First Hostelzy stay only'
+          ? 'First Ghonslo stay only'
           : 'Couldn’t save. Check your internet.');
     }
   }
@@ -122,17 +122,17 @@ extension RewardsActions on AppState {
   void becomeMember(String hostelName) {
     if (isMember) return;
     member = true;
-    memberSince = 'Since ${dayMon(appToday.add(const Duration(days: 1)))} · first stay via Hostelzy at $hostelName';
+    memberSince = 'Since ${dayMon(appToday.add(const Duration(days: 1)))} · first stay via Ghonslo at $hostelName';
   }
 
   /// Move-in for a booked or confirmed hold: the Member reward comes off the
-  /// first month and is credited to the owner (no cash from Hostelzy).
+  /// first month and is credited to the owner (no cash from Ghonslo).
   void moveIn(Hold hold) {
     final h = hostelById(hold.hid);
     // S6: on Supabase the owner confirms the stay; the server then applies the
     // reward and credits the owner. Nothing is claimed here first.
     if (onServer) {
-      return toastMsg(isMember && !rewardUsed ? 'Pay what’s shown. ${h.owner} gives the ${fmt(memberReward)} off once they add you, and Hostelzy credits them.' : '${h.owner} adds you as a resident. Then My stay opens here.');
+      return toastMsg(isMember && !rewardUsed ? 'Pay what’s shown. ${h.owner} gives the ${fmt(memberReward)} off once they add you, and Ghonslo credits them.' : '${h.owner} adds you as a resident. Then My stay opens here.');
     }
     final useReward = isMember && !rewardUsed;
     update(() {

@@ -41,7 +41,7 @@ final seedDeals = <String, Deals>{
   'orchid': const Deals(on: {'monthly'}, target: 'non'),
 };
 
-/// Walk-in vs Hostelzy prices for one room type at one monthly [fee].
+/// Walk-in vs Ghonslo prices for one room type at one monthly [fee].
 class DealQuote {
   DealQuote(Terms t, this.fee, Set<String> on)
     : hzFee = fee - (on.contains('monthly') ? monthlyOff : 0),
@@ -74,7 +74,7 @@ class DealQuote {
       ? '${fmt(upfront)} less upfront'
       : moreBack > 0
       ? '${fmt(moreBack)} more back'
-      : 'Hostelzy deal';
+      : 'Ghonslo deal';
 }
 
 /// Perks locked into a booking, as the locked-deal card lists them (F04).

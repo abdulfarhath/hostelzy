@@ -2,7 +2,7 @@
 -- After a hold ends the tenant answers Yes / Not yet / Still deciding.
 --   join_answers   one answer per ended hold; the tenant may change it.
 --       Written only through answer_joined(hold, answer), for the tenant's own
---       released or expired hold. Read by the Hostelzy team (console Fair Play,
+--       released or expired hold. Read by the Ghonslo team (console Fair Play,
 --       next to the hostel's cases and reports) and by the tenant who wrote it
 --       (so the app doesn't ask again). Owners and managers never see it.
 -- Safe to run again.

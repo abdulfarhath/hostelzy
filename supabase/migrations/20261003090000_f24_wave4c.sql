@@ -59,7 +59,7 @@ language plpgsql security definer set search_path = ''
 as $$
 declare hid uuid := p_id; v_name text := trim(coalesce(p ->> 'name', '')); v_slug text; st text; rc jsonb; v_wa text;
 begin
-  if not public.is_team() then raise exception 'only the Hostelzy team adds hostels'; end if;
+  if not public.is_team() then raise exception 'only the Ghonslo team adds hostels'; end if;
   if v_name = '' then raise exception 'add the hostel name'; end if;
   if p ? 'lat' and ((p ->> 'lat')::double precision not between 17.0 and 18.0 or (p ->> 'lng')::double precision not between 78.0 and 79.0) then
     raise exception 'the map pin isn''t in Hyderabad';
@@ -76,7 +76,7 @@ begin
     returning id into hid;
   end if;
   select status into st from public.hostels where id = hid;
-  if st is null then raise exception 'that hostel isn''t on Hostelzy'; end if;
+  if st is null then raise exception 'that hostel isn''t on Ghonslo'; end if;
   update public.hostels set
     name = v_name,
     gender = coalesce(p ->> 'gender', gender),
@@ -117,8 +117,8 @@ language plpgsql security definer set search_path = ''
 as $$
 declare missing text;
 begin
-  if not public.is_team() then raise exception 'only the Hostelzy team puts hostels live'; end if;
-  if not exists (select 1 from public.hostels where id = h) then raise exception 'that hostel isn''t on Hostelzy'; end if;
+  if not public.is_team() then raise exception 'only the Ghonslo team puts hostels live'; end if;
+  if not exists (select 1 from public.hostels where id = h) then raise exception 'that hostel isn''t on Ghonslo'; end if;
   if not exists (select 1 from public.beds where hostel_id = h) then raise exception 'add at least one room with beds'; end if;
   select string_agg(distinct r.share || ' sharing' || case when r.ac then ' AC' else '' end, ', ') into missing
   from public.rooms r where r.hostel_id = h

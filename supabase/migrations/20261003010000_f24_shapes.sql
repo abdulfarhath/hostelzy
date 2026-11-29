@@ -1,4 +1,4 @@
--- F24 item 11: room shapes and "Ask Hostelzy to draw it" (done in 48 h).
+-- F24 item 11: room shapes and "Ask Ghonslo to draw it" (done in 48 h).
 --   layouts.shape / layouts.outline   the room's shape name and its walls as
 --       [[x, y], …] in feet (null = a plain w × h rectangle). Rows from before
 --       stay rectangles. put_layout, undo and approve keep them.
@@ -189,7 +189,7 @@ create or replace function public.start_shape_request(p_id uuid) returns void
 language plpgsql security definer set search_path = ''
 as $$
 begin
-  if not public.is_team() then raise exception 'only the Hostelzy team draws'; end if;
+  if not public.is_team() then raise exception 'only the Ghonslo team draws'; end if;
   update public.shape_requests set status = 'drawing' where id = p_id and status = 'requested';
   if not found then raise exception 'that request isn''t waiting any more'; end if;
 end $$;
@@ -199,7 +199,7 @@ language plpgsql security definer set search_path = ''
 as $$
 declare q record; o jsonb := p_drawing -> 'outline'; w double precision; h double precision;
 begin
-  if not public.is_team() then raise exception 'only the Hostelzy team draws'; end if;
+  if not public.is_team() then raise exception 'only the Ghonslo team draws'; end if;
   select * into q from public.shape_requests where id = p_id;
   if q is null or q.status not in ('requested', 'drawing', 'sent') then raise exception 'that request isn''t open any more'; end if;
   w := (p_drawing ->> 'w')::double precision; h := (p_drawing ->> 'h')::double precision;
@@ -217,7 +217,7 @@ begin
   end if;
   update public.shape_requests set status = 'sent', drawing = p_drawing, sent_by = public.uid(), sent_at = now() where id = p_id;
   insert into public.push_outbox (user_id, title, body, data)
-  select st.user_id, 'Hostelzy drew room ' || q.room, 'Check it and publish. Tenants see it straight away.', jsonb_build_object('screen', 'oLayout', 'room', q.room)
+  select st.user_id, 'Ghonslo drew room ' || q.room, 'Check it and publish. Tenants see it straight away.', jsonb_build_object('screen', 'oLayout', 'room', q.room)
   from public.hostel_staff st where st.hostel_id = q.hostel_id;
 end $$;
 

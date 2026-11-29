@@ -11,7 +11,7 @@ import 'package:hostelzy/state.dart';
 import 'package:hostelzy/ui/shell.dart';
 
 // F24 Wave 3b (item 18): Fair Play hardening. The rules "I agree" kept on the
-// server; "Joined before Hostelzy" only before go-live; strike 2 hides deals
+// server; "Joined before Ghonslo" only before go-live; strike 2 hides deals
 // for 30 days, then they come back; 3 fixes in 6 months = 1 warning; strike
 // labels say what each strike means.
 
@@ -167,13 +167,13 @@ void main() {
     await _done(tester);
   });
 
-  testWidgets('"Lived here before Hostelzy" only before go-live, and the server decides', (tester) async {
+  testWidgets('"Lived here before Ghonslo" only before go-live, and the server decides', (tester) async {
     final server = _Server()..hostels = [_hostel('real1', status: 'draft')];
     final s = await _owner(tester, server);
     expect(s.canMarkBefore, isTrue);
     s.openAddResident();
     await _settle(tester);
-    expect(find.text('Lived here before Hostelzy'), findsOneWidget);
+    expect(find.text('Lived here before Ghonslo'), findsOneWidget);
     s.update(() {
       s.rName = 'Old Timer';
       s.rPhone = '9000000001';
@@ -183,14 +183,14 @@ void main() {
     expect(find.textContaining('Direct.', findRichText: true), findsOneWidget);
     await _tap(tester, find.byKey(const ValueKey('rBefore')));
     expect(s.rBefore, isTrue);
-    expect(find.textContaining('Joined before Hostelzy.', findRichText: true), findsOneWidget);
+    expect(find.textContaining('Joined before Ghonslo.', findRichText: true), findsOneWidget);
     s.addResident();
     await _settle(tester);
     expect(server.calls, contains('stay real1 Old Timer before'));
-    expect(s.toast, 'Added · joined before Hostelzy · waits for Old’s invite');
+    expect(s.toast, 'Added · joined before Ghonslo · waits for Old’s invite');
 
     // The hostel went live meanwhile: the server says no, in plain words.
-    server.stayError = 'after go-live, only the Hostelzy team marks a resident as joined before Hostelzy';
+    server.stayError = 'after go-live, only the Ghonslo team marks a resident as joined before Ghonslo';
     s.openAddResident();
     s.update(() {
       s.rName = 'Second';
@@ -200,7 +200,7 @@ void main() {
     s.pickResidentBed('101-B');
     s.addResident();
     await _settle(tester);
-    expect(s.toast, 'Live hostel: ask the Hostelzy team');
+    expect(s.toast, 'Live hostel: ask the Ghonslo team');
 
     // A live hostel: no choice on the sheet; residents are Direct or from the app.
     final live = _Server()..hostels = [_hostel('real1')];
@@ -208,7 +208,7 @@ void main() {
     expect(l.canMarkBefore, isFalse);
     l.openAddResident();
     await _settle(tester);
-    expect(find.text('Lived here before Hostelzy'), findsNothing);
+    expect(find.text('Lived here before Ghonslo'), findsNothing);
     l.update(() {
       l.rName = 'New One';
       l.rPhone = '9000000003';
@@ -257,7 +257,7 @@ void main() {
     server.strikes = {'real1': 3};
     await s.refreshListings();
     expect(s.removed('real1'), isTrue);
-    expect(s.strikeLine('real1'), 'Removed from Hostelzy');
+    expect(s.strikeLine('real1'), 'Removed from Ghonslo');
     await _done(tester);
   });
 
@@ -268,7 +268,7 @@ void main() {
     ]);
     expect(st['h1']!.until!.toUtc(), DateTime.utc(2026, 11, 2, 10));
     expect((st['h2']!.removed, st['h2']!.why), (true, 'fixes'));
-    expect([for (var n = 1; n <= 3; n++) strikeDecision(n)], ['Strike 1 · warning', 'Strike 2 · deals hidden for 30 days', 'Strike 3 · removed from Hostelzy']);
+    expect([for (var n = 1; n <= 3; n++) strikeDecision(n)], ['Strike 1 · warning', 'Strike 2 · deals hidden for 30 days', 'Strike 3 · removed from Ghonslo']);
   });
 
   testWidgets('the third fix in 6 months is a warning, counted on the server', (tester) async {

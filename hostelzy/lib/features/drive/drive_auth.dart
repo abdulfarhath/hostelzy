@@ -1,6 +1,6 @@
 // F29 Part 3: Google's server auth code for the Drive scope, so the server
 // (drive-connect) can get a refresh token for the owner's Drive. Only the
-// `drive.file` scope is asked for: Google shows the owner that Hostelzy may
+// `drive.file` scope is asked for: Google shows the owner that Ghonslo may
 // see and change only files it makes itself.
 
 import 'package:flutter/foundation.dart';

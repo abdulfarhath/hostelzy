@@ -91,7 +91,7 @@ declare me text := public.uid(); who text; l record;
 begin
   if me is null or not (public.is_staff(p_hostel) or public.is_team()) then raise exception 'only this hostel''s staff can edit its rooms'; end if;
   select coalesce(nullif(split_part(trim(p.name), ' ', 1), ''), '') into who from public.profiles p where p.id = me;
-  who := coalesce(nullif(who, ''), case when public.is_owner(p_hostel) then 'The owner' when public.is_staff(p_hostel) then 'A manager' else 'The Hostelzy team' end);
+  who := coalesce(nullif(who, ''), case when public.is_owner(p_hostel) then 'The owner' when public.is_staff(p_hostel) then 'A manager' else 'The Ghonslo team' end);
   insert into public.layout_locks as k (hostel_id, room, user_id, name, until)
   values (p_hostel, p_room, me, who, now() + interval '10 minutes')
   on conflict (hostel_id, room) do update set user_id = excluded.user_id, name = excluded.name, until = excluded.until
@@ -144,7 +144,7 @@ as $$
 declare me text := public.uid();
 begin
   if not public.is_verified() then raise exception 'sign in with Google first'; end if;
-  if not public.is_live(p_hostel) then raise exception 'this hostel isn''t on Hostelzy now'; end if;
+  if not public.is_live(p_hostel) then raise exception 'this hostel isn''t on Ghonslo now'; end if;
   if not exists (select 1 from public.rooms r where r.hostel_id = p_hostel and r.number = p_room) then raise exception 'there is no room % here', p_room; end if;
   if exists (select 1 from public.layouts where hostel_id = p_hostel and room = p_room and stage = 'published') then raise exception 'this room''s layout is ready'; end if;
   if (select count(*) from public.layout_waits w where w.user_id = me and w.told_at is null) >= 30 then raise exception 'you''re waiting for 30 rooms already'; end if;

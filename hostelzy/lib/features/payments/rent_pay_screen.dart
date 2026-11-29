@@ -26,7 +26,7 @@ class RentPayScreen extends StatelessWidget {
           ),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16),
-            child: T('Your stay isn’t on Hostelzy yet. Once your owner adds you, your rent shows here.', s: 14, c: p.mu, lh: 1.45),
+            child: T('Your stay isn’t on Ghonslo yet. Once your owner adds you, your rent shows here.', s: 14, c: p.mu, lh: 1.45),
           ),
         ],
       );
@@ -52,7 +52,7 @@ class RentPayScreen extends StatelessWidget {
       'missing' => ('Not received', '$owner couldn’t find UPI reference ${utrSpaced(rent.utr ?? '')}. Check it in your UPI app.'),
       _ => ('$month rent', '${dueNote(terms, st.joinDay)} · ${dueLeft(terms, st.joinDay)}'),
     };
-    void remind() => s.whatsapp(s.stayOwnerPhone, 'Hi $owner, I paid ${fmt(rent.amt)} rent for bed ${st.bed} by UPI. UPI reference ${utrSpaced(rent.utr ?? '')}. Please confirm on Hostelzy.');
+    void remind() => s.whatsapp(s.stayOwnerPhone, 'Hi $owner, I paid ${fmt(rent.amt)} rent for bed ${st.bed} by UPI. UPI reference ${utrSpaced(rent.utr ?? '')}. Please confirm on Ghonslo.');
     final actions = <Widget>[
       if (rent.status == 'due') ...[
         Cta('Pay ${fmt(rent.amt)} by UPI', height: 54, px: 16, fs: 15, onTap: s.payMyRent),

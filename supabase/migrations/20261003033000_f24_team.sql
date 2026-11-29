@@ -1,5 +1,5 @@
 -- F24 item 29: the app's team mode reads real rows.
---   team_members            the Hostelzy team, as the app's Team members list
+--   team_members            the Ghonslo team, as the app's Team members list
 --       shows it. A team account appears (Active) the first time it opens
 --       team tools (team_hello). "Send invite" in the app adds a pending row
 --       by name and number; it turns Active when that person, signed in with
@@ -32,7 +32,7 @@ language plpgsql security definer set search_path = ''
 as $$
 declare me text := public.uid(); p record; inv uuid;
 begin
-  if me is null or not public.is_team() then raise exception 'for the Hostelzy team only'; end if;
+  if me is null or not public.is_team() then raise exception 'for the Ghonslo team only'; end if;
   select x.name, x.email, right(regexp_replace(coalesce(x.phone, ''), '\D', '', 'g'), 10) as phone into p from public.profiles x where x.id = me;
   if exists (select 1 from public.team_members t where t.user_id = me) then
     update public.team_members set joined_at = coalesce(joined_at, now()),
@@ -57,7 +57,7 @@ returns table (hostel_id uuid, name text, area text, stage int, next_step text, 
 language plpgsql stable security definer set search_path = ''
 as $$
 begin
-  if not public.is_team() then raise exception 'for the Hostelzy team only'; end if;
+  if not public.is_team() then raise exception 'for the Ghonslo team only'; end if;
   return query
   select h.id, h.name, h.area,
     case

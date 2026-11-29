@@ -1,4 +1,4 @@
--- B7: data only the Hostelzy team console uses. Where each hostel is in
+-- B7: data only the Ghonslo team console uses. Where each hostel is in
 -- onboarding, and the owner's phone and visit time (private: the public
 -- hostels table never shows them). Safe to run again.
 

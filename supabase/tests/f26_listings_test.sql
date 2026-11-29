@@ -85,7 +85,7 @@ select test.act('authenticated', 'fb-f26-t4');
 select test.rows($$select count(*) from public.claim_requests$$, 0);
 select test.rows($$select count(*) from public.verify_waitlist$$, 0);
 -- only the team lists; a range is needed; a photo before it goes public
-select test.fails($$select public.list_hostel(null, '{"name": "X", "rent_min": 7000, "rent_max": 9000}')$$, 'only the Hostelzy team');
+select test.fails($$select public.list_hostel(null, '{"name": "X", "rent_min": 7000, "rent_max": 9000}')$$, 'only the Ghonslo team');
 select test.act('authenticated', 'fb-f26-hq', true);
 select test.rows($$select count(*) from public.claim_requests where hostel_id = 'f2600000-0000-0000-0000-000000000002'$$, 1);
 select test.rows($$update public.claim_requests set status = 'done' where hostel_id = 'f2600000-0000-0000-0000-000000000002'$$, 1);
